@@ -1,0 +1,58 @@
+# WildLife: automated animal-facts video channel
+
+The owner gives an order like "make a video about the octopus" and Claude does **everything**: research, script (English + Hindi), visuals, voice, captions, editing and upload text. The owner does not create anything manually.
+
+## Channel strategy (agreed with the owner)
+- **Content:** shocking or surprising animal facts ("B"), for a **global** audience. Indian animals are welcome, but videos must not be India-only.
+- **Variety:** many different animals, plus wildlife sanctuaries and national parks around the world. Never build the channel around one animal.
+- **Language (decided):** ONE video per topic with a **Hindi voice and English subtitles/on-screen text** (`wild.py` defaults: `--voice hi --text en`). Every scene still needs both `en` and `hi` text.
+- **Format now:** YouTube Shorts, up to about 60 s. The owner disliked the plain fact-list look. Prefer **story-driven, cinematic** videos (`style`: captions `story`, grade `deep`/`warm`, transition `fade`, generated `music`, optional `counter`). See `topics/octopus_mother.json`.
+- **Monetization safety (YouTube inauthentic-content policy, July 2026):** every video needs its own story, facts and visuals. No near-identical template videos, no gore, nothing distressing.
+- **Discuss before building:** when the owner asks for ideas or strategy, propose and wait for approval. Build only when given an order or a topic.
+
+## Channels (2026-12-07)
+The owner has **two YouTube channels: one Hindi, one English.** The owner says which channel when giving each story. **English channel: English voice + English subtitles/on-screen text.** **Hindi channel: unchanged (Hindi Gemini Algenib voice + Hindi text).** The mandatory rules below apply to both. The English voice is not chosen yet: offer 2-3 samples on the first English order.
+
+## MANDATORY IN EVERY VIDEO (owner's standing order; the owner will not repeat these)
+1. **Format 9:16, 1080x1920.** `wildlib/anim.py` checks the final file and fails otherwise.
+2. **Voice: Gemini "Algenib"**, natural, frank and conversational, the whole script in one take, no long pauses (`MANDATORY_VOICE` in `wildlib/anim.py`, used automatically). Only change it if the owner asks.
+3. **Length 30-40 s.** A long take is time-stretched automatically (pitch unchanged, at most x1.15). If it's still too long, shorten the script.
+4. **On-screen text is never cut**, neither at the sides nor at the top or bottom (Hindi matras ि ी ं ँ and ु ू). Sizes are auto-fitted (`fitSize`, `paragraphSize`), and all gradient titles must use `gradientTitle()` in `Text.tsx` (its extra vertical room stops the matras being clipped). Text slightly smaller rather than bigger.
+5. **Before delivering, ALWAYS open `build/<slug>/text_check.png`** (full-size crops of every scene's title and narration and both thumbnails) and look at every word's top, bottom and sides. Fix any cut and re-render. Also look at `review.png`.
+6. **Fonts (Google Fonts, in `Text.tsx`):** titles, big numbers and thumbnails in **Baloo 2** ExtraBold (rounded, friendly, with extra word spacing). Narration, captions and labels in **Mukta**. Both have Hindi and English letters, so they're used for both channels. Don't switch back to sharp fonts.
+7. Never auto-play the video. Just give the path.
+
+## CURRENT FORMAT (decided 2026-12-07): 2D animated Hindi Shorts
+This replaces the footage-based format below for new videos.
+- 2D flat-vector animation drawn in code (Remotion, `anim/`), style: dark warm backgrounds, glowing sun, particles, teal title card per scene, typewriter narration at the top, gold-border caption box at the bottom. Original art only, so no copyright risk.
+- **Hindi voice + Hindi on-screen text**, **30 to 40 s** (owner-approved range; about 70-100 words, 6-9 scenes, hook in the first 3 s, comment question at the end).
+- Voice: Google Gemini TTS (key `GEMINI_API_KEY` in `.env`), owner wants a natural, frank, conversational voice. Use `style.voice.hi` from `topics/wild_dog_brothers.json`: `engine: "gemini"`, `voice: "Algenib"` (owner chose Algenib for the monarch video; Achird and Charon also tested), optional `tempo` (e.g. 1.08) to speed speech without changing pitch when a take runs long, `max_gap` 0.4. The whole script is read in one take; `wildlib/align.py` (faster-whisper, run in a separate process because it crashes Remotion otherwise) gives word timings. Fallback without a key: edge-tts Madhur with `whole: true`, rate +8%. Write the script conversationally, few commas, never "...".
+- On-screen text must never be cut: titles, narration and caption sizes are auto-fitted in `anim/src/parts/Text.tsx` (`fitSize`, `paragraphSize`). Still check `review.png` for any text touching the edges.
+- Topic file: `topics/serengeti_migration.json` is the template (`format: "anim"`, per scene `hi`, `title`, `sub`, `visual`, `mood`, `highlight`, optional `counter`, `sfx`; `thumbs` for the 2 thumbnails).
+- Visuals live in `anim/src/parts/Visuals.tsx` (`VISUALS` map). Animals in `Animal.tsx` (wildebeest, zebra, calf) and `Penguin.tsx`; Antarctic moods `ice`, `polar_night`, `polar_dusk`. A new animal or scene type means adding a component there; make each video's scenes different (inauthentic-content policy).
+- Commands: `.venv\Scripts\python wild.py preview topics/<slug>.json` (fast half-size check, then look at `build/<slug>/review.png`), then `wild.py anim topics/<slug>.json`.
+- Deliver `output/<slug>/`: `<slug>.mp4`, `subtitles.srt`, `thumbnail_1.png`, `thumbnail_2.png`, `youtube_metadata.md` (3 Hindi titles, description with sources and the AI line, tags), `credits.md`.
+
+## How to fulfil an order ("make a video about X") — old footage format
+1. **Research.** Use WebSearch. Each fact needs a reliable source (National Geographic, zoos, Wikipedia with citations, papers). Drop weak claims or soften them ("up to", "known to").
+2. **Write `topics/<slug>.json`**, using `topics/king_cobra.json` as the template:
+   - Scene 1 is the hook: the most surprising claim, under 3 s, with no intro.
+   - Then one fact per scene. The last scene asks a comment question.
+   - `head`: 1–3 word headline per language. `\n` makes a line break.
+   - `queries`: name → `search` (Pexels/Pixabay), `commons_search` (scientific name works best on Wikimedia Commons), `must` (words that must appear in the file title or URL, to avoid wrong species).
+   - `shots`: 1–2 per scene (2 for scenes over about 4 s). Optional per shot: `pick` (candidate index), `mode` (`cover`/`fit`), `focus` ([x,y] 0..1 crop point), `start` (seconds into a video clip).
+   - Hindi must be natural spoken Hindi (Devanagari), not a word-for-word translation.
+3. **Run `.venv\Scripts\python wild.py fetch topics/<slug>.json`**, then open `build/<slug>/candidates.png` and check every candidate is the right animal, good quality and not gory. Set `pick` to choose the best one for each shot.
+4. **Run `.venv\Scripts\python wild.py render topics/<slug>.json`**, then look at `build/<slug>/review.png`. Check the subject is visible and not cropped badly, and the subtitles are readable and in sync. Fix the problem (`pick`/`focus`/`mode`) and re-render; cached work is reused.
+5. **Deliver:** `output/<slug>/<slug>.mp4` and `metadata.md` (titles in both languages, description, hashtags, **required credits**, tags).
+
+## Copyright rules for visuals
+Only free-licence sources: Pexels, Pixabay, Wikimedia Commons (CC0, PD, CC BY, CC BY-SA). Prefer public-domain US government footage (NOAA, NPS, USFWS). `media.RISKY` filters out broadcaster/TV/archive material, which is the most likely to be in Content ID. Always keep the credits in the description. AI-generated clips need an API key (not set up yet) and YouTube's "altered or synthetic content" label.
+
+## Pipeline facts
+- `wild.py`: the command-line entry point. `wildlib/`: `media.py` (search and download), `voice.py` (edge-tts neural voice with word timings), `render.py` (photo camera motion, video crop, ASS captions, ffmpeg assembly).
+- Visual sources: Wikimedia Commons photos (no key; CC/PD only, with attribution written to the metadata). Pexels and Pixabay **videos** need free keys in `.env` (`PEXELS_API_KEY`, `PIXABAY_API_KEY`); they are skipped when missing.
+- Wikimedia rate-limits downloads (HTTP 429). `_download` backs off. Never reuse a downloaded file after the candidate list changes: delete `build/<slug>/media` instead.
+- Background music: drop royalty-free tracks (for example from the YouTube Audio Library) into `music/`. One is picked per video, or set `"music": "<file>"` in the topic.
+- Voices and fonts are set in `wildlib/config.py` (`LANGS`).
+- Python is in `.venv`. ffmpeg comes from `imageio-ffmpeg` (with libass, so Hindi text shapes correctly).

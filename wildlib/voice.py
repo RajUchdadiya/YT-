@@ -1,0 +1,222 @@
+"""AI voiceover with per-word timings (edge-tts neural voices)."""
+import asyncio, hashlib, json, os, subprocess, wave
+import numpy as np
+import edge_tts
+from .config import FFMPEG, SR, PAUSE, LANGS
+
+
+async def _synth(text, voice, rate, pitch="+0Hz"):
+    c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+    audio, words = bytearray(), []
+    async for ch in c.stream():
+        if ch["type"] == "audio":
+            audio += ch["data"]
+        elif ch["type"] == "WordBoundary":
+            words.append([ch["text"], ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7])
+    return bytes(audio), words
+
+
+def _synth_retry(text, cfg):
+    """The free voice service sometimes drops connections: retry, then fall back to the backup voice."""
+    import time
+    voices = [cfg["voice"]] * 3 + [cfg.get("backup_voice", cfg["voice"])] * 2
+    for i, v in enumerate(voices):
+        try:
+            audio, words = asyncio.run(_synth(text, v, cfg["rate"], cfg.get("pitch", "+0Hz")))
+            if audio and words:
+                if v != cfg["voice"]:
+                    print(f"  (used backup voice {v})")
+                return audio, words
+        except Exception as e:
+            print(f"  voice retry {i + 1}: {type(e).__name__}")
+        time.sleep(3 * (i + 1))
+    raise RuntimeError(f"Voice service failed for: {text[:60]}")
+
+
+def _pcm(mp3):
+    raw = subprocess.run([FFMPEG, "-v", "error", "-i", mp3, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16)
+
+
+def _trim(pcm, thr=300):
+    idx = np.where(np.abs(pcm) > thr)[0]
+    if not len(idx):
+        return pcm, 0.0
+    a, b = max(idx[0] - int(0.03 * SR), 0), min(idx[-1] + int(0.08 * SR), len(pcm))
+    return pcm[a:b], a / SR
+
+
+def _cap_gaps(pcm, words, max_gap, thr=300, win=0.02):
+    """Shorten silences inside a line (e.g. the long stop after '।' / '?') so speech flows naturally.
+    Word timings after each cut are shifted to stay in sync."""
+    hop = int(win * SR)
+    n = len(pcm) // hop
+    loud = np.array([np.abs(pcm[i * hop:(i + 1) * hop]).max() > thr for i in range(n)])
+    keep, cuts, i = [], [], 0          # cuts: (time_s, seconds_removed)
+    while i < n:
+        j = i
+        while j < n and not loud[j]:
+            j += 1
+        run = (j - i) * win
+        if j > i and run > max_gap and i > 0 and j < n:
+            drop = run - max_gap
+            a = i * hop + int((max_gap / 2) * SR)
+            keep.append(pcm[i * hop:a]); keep.append(pcm[a + int(drop * SR):j * hop])
+            cuts.append((i * win, drop))
+            i = j
+        else:
+            k = max(j, i + 1)
+            keep.append(pcm[i * hop:k * hop]); i = k
+    keep.append(pcm[n * hop:])
+    def shift(t):
+        return t - sum(d for at, d in cuts if t > at)
+    return np.concatenate(keep), [[w, shift(a), shift(b)] for w, a, b in words]
+
+
+def sc_pause(scene, default):
+    return scene.get("pause", default)
+
+
+def _letters(s):
+    import unicodedata
+    s = unicodedata.normalize("NFD", s)
+    return "".join(ch for ch in s if ch.isalnum() or "ऀ" <= ch <= "ॿ" and ch not in "।॥")
+
+
+def _narrate_whole(topic, lang, work, cfg):
+    """Read the WHOLE script in one take (natural flow like a person reading), then split it
+    into scenes using the word timings. No artificial silence is added between scenes."""
+    texts = [s[lang] for s in topic["scenes"]]
+    text = " ".join(texts)
+    pk = f"|{cfg['pitch']}" if cfg.get("pitch") else ""
+    key = hashlib.md5(f"whole|{cfg['voice']}|{cfg['rate']}{pk}|{text}".encode()).hexdigest()[:10]
+    mp3 = os.path.join(work, f"vo_{lang}_whole_{key}.mp3")
+    if not os.path.exists(mp3):
+        audio, words = _synth_retry(text, cfg)
+        open(mp3, "wb").write(audio)
+        json.dump(words, open(mp3 + ".json", "w", encoding="utf-8"), ensure_ascii=False)
+    words = json.load(open(mp3 + ".json", encoding="utf-8"))
+    pcm, lead = _trim(_pcm(mp3))
+    words = [[w, max(a - lead, 0), max(b - lead, 0)] for w, a, b in words]
+    if cfg.get("max_gap"):
+        pcm, words = _cap_gaps(pcm, words, cfg["max_gap"])
+    tail = topic["scenes"][-1].get("pause", 0.6)
+    pcm = np.concatenate([pcm, np.zeros(int(tail * SR), np.int16)])
+    total = len(pcm) / SR
+    # assign spoken words to scenes by matching letters
+    groups, wi = [], 0
+    for tx in texts:
+        need, got, g = len(_letters(tx)), 0, []
+        while wi < len(words) and (got < need or not g):
+            g.append(words[wi]); got += len(_letters(words[wi][0])); wi += 1
+        groups.append(g)
+    groups[-1] += words[wi:]
+    starts = [0.0] + [max(0.0, g[0][1] - 0.12) if g else 0.0 for g in groups[1:]]
+    segs = []
+    for i, g in enumerate(groups):
+        end = starts[i + 1] if i + 1 < len(groups) else total
+        segs.append(dict(start=starts[i], dur=end - starts[i], words=g))
+    wav = os.path.join(work, f"voice_{lang}.wav")
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+    return wav, segs, total
+
+
+GEMINI_STYLE = ("Read the following Hindi script aloud as a warm, natural Indian male storyteller talking frankly to a friend, "
+                "like a popular YouTube Shorts narrator: conversational, confident, a little suspense at the start, "
+                "smooth continuous flow with only short natural pauses. Speak only the script.")
+
+
+def _narrate_gemini(topic, lang, work, cfg):
+    """Natural Gemini voice for the whole script in one take; word timings via align.py."""
+    from . import gemini_tts, align
+    texts = [s[lang] for s in topic["scenes"]]
+    text = " ".join(texts)
+    style = cfg.get("style", GEMINI_STYLE)
+    model = cfg.get("model", gemini_tts.DEFAULT_MODEL)
+    tempo = cfg.get("tempo", 1.0)                  # >1 = faster speech, same pitch (time-stretch)
+    tk = f"|t{tempo}" if tempo != 1.0 else ""
+    key = hashlib.md5(f"gemini|{model}|{cfg['voice']}|{style}|{text}{tk}".encode()).hexdigest()[:10]
+    raw = os.path.join(work, f"vo_{lang}_gemini_{key}.wav")
+    wj = raw + ".json"
+    if not os.path.exists(wj):
+        pcm = gemini_tts.synth(text, voice=cfg["voice"], style=style, model=model)
+        with wave.open(raw, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(gemini_tts.SR)
+            w.writeframes(pcm)
+        if tempo != 1.0:
+            tmp = raw + ".tmp.wav"
+            subprocess.run([FFMPEG, "-y", "-v", "error", "-i", raw, "-af", f"atempo={tempo}", tmp], check=True)
+            os.replace(tmp, raw)
+        heard = align.transcribe(raw, lang)
+        tokens = text.split()
+        words = align.align(tokens, heard, len(pcm) / 2 / gemini_tts.SR / tempo)
+        json.dump(words, open(wj, "w", encoding="utf-8"), ensure_ascii=False)
+    words = json.load(open(wj, encoding="utf-8"))
+    pcm = _pcm(raw)                                   # resampled to SR
+    pcm, lead = _trim(pcm)
+    words = [[w, max(a - lead, 0), max(b - lead, 0)] for w, a, b in words]
+    if cfg.get("max_gap"):
+        pcm, words = _cap_gaps(pcm, words, cfg["max_gap"])
+    tail = topic["scenes"][-1].get("pause", 0.6)
+    pcm = np.concatenate([pcm, np.zeros(int(tail * SR), np.int16)])
+    total = len(pcm) / SR
+    groups, wi = [], 0
+    for tx in texts:                                  # script tokens map 1:1 onto aligned words
+        n = len(tx.split())
+        groups.append(words[wi:wi + n]); wi += n
+    starts = [0.0] + [max(0.0, g[0][1] - 0.12) for g in groups[1:]]
+    segs = [dict(start=starts[i], dur=(starts[i + 1] if i + 1 < len(groups) else total) - starts[i], words=g)
+            for i, g in enumerate(groups)]
+    wav = os.path.join(work, f"voice_{lang}.wav")
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+    return wav, segs, total
+
+
+def narrate(topic, lang, work):
+    """Returns (wav_path, scenes[{start,dur,words}], total_seconds)."""
+    cfg = {**LANGS[lang], **topic.get("style", {}).get("voice", {}).get(lang, {})}
+    pause = topic.get("style", {}).get("pause", PAUSE)
+    if cfg.get("engine") == "gemini" or cfg.get("whole"):
+        fn = _narrate_gemini if cfg.get("engine") == "gemini" else _narrate_whole
+        wav, segs, t = fn(topic, lang, work, cfg)
+        if cfg.get("fx"):
+            fx = os.path.join(work, f"voice_{lang}_fx.wav")
+            subprocess.run([FFMPEG, "-y", "-v", "error", "-i", wav, "-af", cfg["fx"], "-ar", str(SR), fx], check=True)
+            wav = fx
+        return wav, segs, t
+    segs, parts, t = [], [], 0.0
+    for i, s in enumerate(topic["scenes"]):
+        text = s[lang]
+        pk = f"|{cfg['pitch']}" if cfg.get("pitch") else ""
+        key = hashlib.md5(f"{cfg['voice']}|{cfg['rate']}{pk}|{text}".encode()).hexdigest()[:10]
+        mp3 = os.path.join(work, f"vo_{lang}_{i:02d}_{key}.mp3")
+        if not os.path.exists(mp3):
+            audio, words = _synth_retry(text, cfg)
+            open(mp3, "wb").write(audio)
+            json.dump(words, open(mp3 + ".json", "w", encoding="utf-8"), ensure_ascii=False)
+        words = json.load(open(mp3 + ".json", encoding="utf-8"))
+        pcm, lead = _trim(_pcm(mp3))
+        words = [[w, max(a - lead, 0), max(b - lead, 0)] for w, a, b in words]
+        lead = 0.0
+        if cfg.get("max_gap"):
+            pcm, words = _cap_gaps(pcm, words, cfg["max_gap"])
+        speech = len(pcm) / SR
+        dur = speech + sc_pause(s, pause)
+        segs.append(dict(start=t, dur=dur,
+                         words=[[w, max(a - lead, 0) + t, max(b - lead, 0) + t] for w, a, b in words]))
+        parts += [pcm, np.zeros(int(sc_pause(s, pause) * SR), np.int16)]
+        t += dur
+    wav = os.path.join(work, f"voice_{lang}.wav")
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(np.concatenate(parts).tobytes())
+    if cfg.get("fx"):  # voice colouring (EQ/compressor); must not change timing
+        fx = os.path.join(work, f"voice_{lang}_fx.wav")
+        subprocess.run([FFMPEG, "-y", "-v", "error", "-i", wav, "-af", cfg["fx"], "-ar", str(SR), fx], check=True)
+        wav = fx
+    return wav, segs, t

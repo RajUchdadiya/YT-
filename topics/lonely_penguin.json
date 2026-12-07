@@ -1,0 +1,169 @@
+{
+  "slug": "lonely_penguin",
+  "format": "anim",
+  "lang": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "whole": true,
+        "rate": "+4%",
+        "pitch": "-5Hz",
+        "max_gap": 0.4,
+        "fx": "highpass=f=60,equalizer=f=130:t=q:w=1:g=3,equalizer=f=3000:t=q:w=1.2:g=3,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150,loudnorm=I=-16:TP=-1.5"
+      }
+    },
+    "pause": 0.25,
+    "music": "deep",
+    "music_vol": 0.2,
+    "ambience": "wind",
+    "particles": "snow"
+  },
+  "title": {
+    "hi": "अकेला पेंगुइन",
+    "en": "The Lonely Penguin"
+  },
+  "scenes": [
+    {
+      "hi": "हज़ारों पेंगुइन समुद्र की तरफ़ जा रहे थे, लेकिन एक पेंगुइन अकेला उल्टी तरफ़ चल पड़ा।",
+      "title": "अकेला",
+      "sub": "अंटार्कटिका",
+      "visual": "p_hook",
+      "mood": "ice",
+      "highlight": [
+        "समुद्र",
+        "अकेला",
+        "उल्टी"
+      ],
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ],
+        [
+          2.6,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "hi": "ये एडेली पेंगुइन है, और इसका खाना समुद्र में है।",
+      "title": "एडेली पेंगुइन",
+      "sub": "बर्फ़ का पक्षी",
+      "visual": "p_intro",
+      "mood": "ice",
+      "highlight": [
+        "एडेली",
+        "समुद्र"
+      ]
+    },
+    {
+      "hi": "पर ये चल पड़ा पहाड़ों की तरफ़, सत्तर किलोमीटर दूर, जहाँ कुछ भी नहीं है।",
+      "title": "70 किमी",
+      "sub": "सिर्फ़ बर्फ़",
+      "visual": "p_trek",
+      "mood": "ice",
+      "highlight": [
+        "पहाड़ों",
+        "सत्तर",
+        "किलोमीटर"
+      ],
+      "sfx": [
+        [
+          0.0,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "hi": "इसे वापस लाओ, तो ये फिर से पहाड़ों की तरफ़ मुड़ जाता है।",
+      "title": "फिर से",
+      "sub": "वैज्ञानिकों के अनुसार",
+      "visual": "p_turn",
+      "mood": "ice",
+      "highlight": [
+        "वापस",
+        "फिर",
+        "मुड़"
+      ],
+      "sfx": [
+        [
+          1.6,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "hi": "शायद ये रास्ता भटक गया था, असली वजह आज तक कोई नहीं जानता।",
+      "title": "रहस्य",
+      "sub": "आज तक",
+      "visual": "p_mystery",
+      "mood": "polar_night",
+      "highlight": [
+        "भटक",
+        "असली",
+        "वजह"
+      ],
+      "sfx": [
+        [
+          0.3,
+          "chime"
+        ]
+      ]
+    },
+    {
+      "hi": "और इस साल ये पूरे इंटरनेट पर वायरल हो गया।",
+      "title": "वायरल",
+      "sub": "अपनी राह की निशानी",
+      "visual": "p_viral",
+      "mood": "polar_dusk",
+      "highlight": [
+        "इंटरनेट",
+        "वायरल"
+      ]
+    },
+    {
+      "hi": "आपके हिसाब से वो क्यों गया? कमेंट में बताइए।",
+      "title": "आप बताइए",
+      "sub": "वो क्यों गया?",
+      "visual": "p_outro",
+      "mood": "polar_dusk",
+      "highlight": [
+        "क्यों",
+        "कमेंट"
+      ],
+      "pause": 0.6
+    }
+  ],
+  "thumbs": [
+    {
+      "title": "अकेला पेंगुइन",
+      "sub": "ये कहाँ जा रहा था?",
+      "visual": "p_hook",
+      "mood": "ice"
+    },
+    {
+      "title": "उल्टी राह",
+      "sub": "असली वजह क्या थी?",
+      "visual": "p_mystery",
+      "mood": "polar_night"
+    }
+  ],
+  "sources": [
+    [
+      "Clip origin: Werner Herzog, Encounters at the End of the World (2007), Adélie penguin heading inland ~70 km toward the mountains",
+      "https://knowyourmeme.com/memes/penguin-walking-toward-mountain-nihilist-penguin"
+    ],
+    [
+      "Ainley: penguins get disoriented; won't go to feeding grounds or colony, heads for mountains ~70 km away",
+      "https://lwlies.com/article/werner-herzog-penguin-encounters-at-the-end-of-the-world"
+    ],
+    [
+      "Even if brought back to the colony it would head back to the mountains",
+      "https://www.aol.com/articles/tragic-true-story-behind-viral-160052167.html"
+    ],
+    [
+      "Went viral as 'nihilist penguin' meme in January 2026",
+      "https://tribune.com.pk/story/2588806/why-the-nihilist-penguin-meme-is-going-viral-in-2026"
+    ]
+  ]
+}
