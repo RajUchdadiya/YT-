@@ -8,7 +8,7 @@ import {TitleCard, CaptionBox} from './parts/Text';
 const XF = 0.5; // crossfade seconds
 const HOOK = 0.45; // seconds of camera punch-in at the very start (stops the scroll)
 
-export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.22, drums, total, particles}) => {
+export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.22, drums, total, particles, captions = true}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const time = frame / fps;
@@ -41,7 +41,7 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
       {particles !== 'none' && <Particles t={frame} snow={particles === 'snow'} color={particles === 'snow' ? '#ffffff' : undefined} n={particles === 'snow' ? 80 : 45} />}
       <Vignette />
       {/* no narration paragraph at the top: the caption box alone shows the spoken words (owner's order 2026-12-09) */}
-      <CaptionBox words={sc.words} time={time} />
+      {captions && <CaptionBox words={sc.words} time={time} />}
       {voice && <Audio src={staticFile(voice)} />}
       {music && <Audio src={staticFile(music)} volume={musicVol} />}
       {drums && <Audio src={staticFile(drums)} volume={musicVol * 0.9} />}

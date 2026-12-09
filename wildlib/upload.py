@@ -118,6 +118,7 @@ def write(topic, out, total=None):
 | **Schedule** | **{ch['time']}** (Visibility → Schedule, time zone India) |
 | **Video file** | `{slug}.mp4` ({length}9:16, 1080x1920) |
 | **Thumbnail** | `thumbnail_{thumb}.png` (other option: `thumbnail_{2 if thumb == 1 else 1}.png`) |
+| **📍 Location** | **{up['location']}** (Studio: Show more → Video location, type it and pick the match; in the mobile app: Add location) |
 
 ## 1. Title (copy the ⭐ one, hashtags included)
 {tlist}
@@ -141,7 +142,7 @@ Upload `thumbnail_{thumb}.png`. For Shorts this option is sometimes only in the 
 {', '.join(up['tags'])}
 ```
 - **Language:** {ch['lang']}
-- **Captions:** Subtitles → Upload file → With timing → `subtitles.srt`
+- **Captions:** {'None: the Hindi channel has no subtitles' if lang == 'hi' else 'Subtitles → Upload file → With timing → `subtitles.srt`'}
 - **Video location:** {up['location']}
 - **Category:** Education
 - **Comments:** On

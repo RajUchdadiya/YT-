@@ -11,7 +11,7 @@ The owner gives an order like "make a video about the octopus" and Claude does *
 - **Discuss before building:** when the owner asks for ideas or strategy, propose and wait for approval. Build only when given an order or a topic.
 
 ## Channels (2026-12-07)
-The owner has **two YouTube channels: one Hindi, one English.** The owner says which channel when giving each story. **English channel: English voice + English subtitles/on-screen text.** **Hindi channel: unchanged (Hindi Gemini Algenib voice + Hindi text).** The mandatory rules below apply to both. **Voice for BOTH channels: Gemini Algenib** (owner decided 2026-12-08; other voices removed, don't offer samples).
+The owner has **two YouTube channels: one Hindi, one English.** The owner says which channel when giving each story. **English channel: English voice + English subtitles/on-screen text.** **Hindi channel: Hindi Gemini Algenib voice + Hindi titles, and NO subtitles at all** (owner's order 2026-12-09, from ganga_dolphin_hi on; amur_falcon_hi was not redone): no caption box on screen, no subtitles.srt, no captions step in upload.md. `wildlib/anim.py` does this automatically for `lang: "hi"` (override with `style.captions`). The English channel keeps its bottom caption box and subtitles.srt. The mandatory rules below apply to both. **Voice for BOTH channels: Gemini Algenib** (owner decided 2026-12-08; other voices removed, don't offer samples).
 
 ## MANDATORY IN EVERY VIDEO (owner's standing order; the owner will not repeat these)
 1. **Format 9:16, 1080x1920.** `wildlib/anim.py` checks the final file and fails otherwise.
@@ -28,6 +28,20 @@ First upload results: the English wood-frog Short got 800 views but only **11.6%
 - Scene 1 = the shock in **2-4 words** as the `title`, **no `sub`**, the animal **big** (filling much of the frame) and doing something, a **bright, colourful** mood (not night), and the voice says the claim from 0.0 s.
 - The code does the rest automatically (`Story.tsx`): no scene has a narration paragraph at the top (owner's order 2026-12-09: the same words showed twice; only the caption box at the bottom shows the spoken words), the title is visible from frame 0 and slams in, the camera punches in from a close-up with a short shake, and a quick flash makes the first image pop. Text sizes, the safe zone and the caption position are unchanged (locked).
 - Scene 1 must not look like any other video's (no reused hook visual).
+
+## RETENTION + ENGAGEMENT RULES (owner's goal: views; set 2026-12-09, owner said "do what works")
+The owner's only measure is views and YouTube success. Learned from a strong dramatic script a friend shared (2026-12-09). Use in every new script:
+1. **Open loop in the hook.** Scene 1's spoken line = the shock + an unanswered question or promise ("...but that's not even the strangest part" / "...aakhir kaise?"). Pay it off only in the last 1-2 scenes, never in the middle.
+2. **One re-hook at ~15-18 s.** A line that turns the story ("But here's where it gets crazy..." / "Lekin yahin kahani palat jaati hai...") so viewers don't swipe mid-video. Short direct-address words work: "Socho...", "Imagine...", "Aur phir?".
+3. **Comment question = two options** the viewer can answer in one word ("Cheetah or pronghorn: who wins?" / "Aap kise chunoge, A ya B?"). Not open questions like "have you ever seen...".
+4. **Series follow line** at the very end, after the question, in a few words: Hindi "Aise hi jaanwaron ke raaz ke liye follow karo", English "Follow for more wild animal secrets". The 30-40 s length still applies (about 5 words for this line).
+5. **Myth vs truth twist** when it fits: "People think X... the truth is Y". It builds trust and gives a twist.
+6. **Versus topics** now and then (animal vs animal, e.g. honey badger vs king cobra, mantis shrimp vs crab, cheetah vs pronghorn): a natural conflict, an easy two-option comment question, and the answer at the end. Each one still needs its own story and visuals (inauthentic-content policy). Useful visuals: split-screen face-off, power/stat bars that fill up.
+7. **Visual change every 2-3 s.** Long scenes split into 2-3 visual beats inside one component (switch the drawing by `f / dur`), so the picture keeps moving.
+8. **Voice tone per topic:** `style.tone` = `dramatic` (suspense, danger, battles), `wonder` (amazing abilities, migrations) or `funny` (silly, weird behaviour). Presets are in `TONES` in `wildlib/voice.py`. Without a tone, the old default style is used.
+
+## Videos for other people (not our channels)
+When the owner asks for a video for someone else (e.g. a friend's script): don't add it to `topics/` or commit it. Put the topic file in `output/<slug>/_source/`, set `"external": true` (no 30-40 s cap, no upload pack; all other mandatory rules still apply), and put temporary scene code in `anim/src/parts/`, then move it to `_source/` and undo the `Visuals.tsx` import after rendering. Example: `output/hanuman_vs_bali/_source/` (2:32, 24 scenes, reusable vanara/Ravan/Brahma characters with IK poses).
 
 ## CURRENT FORMAT (decided 2026-12-07): 2D animated Hindi Shorts
 This replaces the footage-based format below for new videos.

@@ -20,9 +20,9 @@ MIN_LEN, MAX_LEN, MAX_TEMPO = 30.0, 40.0, 1.15
 #    text_check.png (full-size title + narration crops of every scene and thumbnail) must be inspected.
 
 
-def _fit_length(wav, segs, total, work):
+def _fit_length(wav, segs, total, work, external=False):
     """Speed the voice up just enough to end under MAX_LEN, scaling all timings with it."""
-    if total <= MAX_LEN:
+    if external or total <= MAX_LEN:  # a video for someone else keeps its own length
         return wav, segs, total
     k = min(MAX_TEMPO, total / (MAX_LEN - 1.0))
     out = os.path.join(work, "voice_fit.wav")
@@ -107,7 +107,9 @@ def do_anim(topic, preview=False):
     pub = os.path.join(ANIM, "public", slug)
     for p in (work, out, pub):
         os.makedirs(p, exist_ok=True)
-    if not preview:                       # fail early, before spending a voice request
+    # "external": true = a video for someone else (not our channels): any length, no upload pack.
+    external = bool(topic.get("external"))
+    if not preview and not external:      # fail early, before spending a voice request
         from . import upload
         errs = upload.check(topic)
         if errs:
@@ -120,8 +122,8 @@ def do_anim(topic, preview=False):
     vcfg[lang] = {**MANDATORY_VOICE, **vcfg.get(lang, {})}
     st = topic["style"]
     wav, segs, total = voice.narrate(topic, lang, work)
-    wav, segs, total = _fit_length(wav, segs, total, work)
-    if total < MIN_LEN:
+    wav, segs, total = _fit_length(wav, segs, total, work, external)
+    if total < MIN_LEN and not external:
         print(f"  NOTE: {total:.1f}s is under {MIN_LEN:.0f}s, consider a longer script")
     shutil.copy(wav, os.path.join(pub, "voice.wav"))
 
@@ -146,7 +148,7 @@ def do_anim(topic, preview=False):
                            counter=sc.get("counter"), sfx=sc.get("sfx", [])))
     props = dict(total=round(total + 0.3, 2), voice=f"{slug}/voice.wav", music=f"{slug}/music.wav",
                  musicVol=st.get("music_vol", 0.22), drums=drums, scenes=scenes, thumb=topic.get("thumb"),
-                 particles=st.get("particles", "ember"))
+                 particles=st.get("particles", "ember"), captions=st.get("captions", lang != "hi"))  # Hindi channel: no on-screen subtitles (owner 2026-12-09)
     pfile = os.path.join(work, "props.json")
     json.dump(props, open(pfile, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Script length {total:.1f}s, {len(scenes)} scenes")
@@ -164,7 +166,8 @@ def do_anim(topic, preview=False):
     sheet = render.review_sheet(video, mids, os.path.join(work, "review.png"), [f"{i + 1}: {t:.1f}s" for i, t in enumerate(mids)],
                                 safe=(SAFE_X, SAFE_TOP, FORMAT[0] - SAFE_X, SAFE_BOTTOM))
     if not preview:
-        write_srt(segs, os.path.join(out, "subtitles.srt"))
+        if lang != "hi":                              # Hindi channel: no subtitles at all (owner 2026-12-09)
+            write_srt(segs, os.path.join(out, "subtitles.srt"))
         for i, th in enumerate(topic.get("thumbs", [None])[:2]):
             p2 = dict(props, thumb=th) if th else props
             tf = os.path.join(work, f"thumb_props_{i}.json")
@@ -177,7 +180,7 @@ def do_anim(topic, preview=False):
         thumbs = [os.path.join(out, f"thumbnail_{i + 1}.png") for i in range(2)]
         tc = text_check(video, scenes, thumbs, os.path.join(work, "text_check.png"))
         print(f"  format {size[0]}x{size[1]} (9:16) OK\n  text check: {tc}")
-    if not preview:
+    if not preview and not external:
         from . import upload
         print(f"  upload pack: {upload.write(topic, out, total)}")
     print(f"{video} ({total:.1f}s)\n  review: {sheet}")

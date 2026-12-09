@@ -1,0 +1,165 @@
+{
+  "slug": "pronghorn_ghost_en",
+  "format": "anim",
+  "lang": "en",
+  "channel": "en",
+  "style": {
+    "voice": {
+      "en": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "tone": "dramatic",
+    "music": "deep",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 104,
+    "particles": "none"
+  },
+  "title": {
+    "en": "America's fastest animal is running from a ghost"
+  },
+  "scenes": [
+    {
+      "en": "America's fastest animal is running from a ghost.",
+      "title": "RUNNING FROM A GHOST",
+      "visual": "pr_hook",
+      "mood": "day",
+      "intensity": 0.85,
+      "sfx": [[0.0, "impact"], [0.3, "whoosh"]]
+    },
+    {
+      "en": "Meet the pronghorn. Fifty-five miles an hour.",
+      "title": "55 MPH",
+      "sub": "America's fastest land animal",
+      "visual": "pr_speed",
+      "mood": "day",
+      "intensity": 0.6,
+      "sfx": [[0.2, "whoosh"]]
+    },
+    {
+      "en": "It can hold forty-five for over a mile. Even a cheetah can't do that.",
+      "title": "45 MPH FOR A MILE",
+      "sub": "A cheetah quits way before",
+      "visual": "pr_mile",
+      "mood": "day",
+      "intensity": 0.65,
+      "sfx": [[0.3, "chime"]]
+    },
+    {
+      "en": "But nothing alive in America can outrun it. So why so fast?",
+      "title": "NOTHING KEEPS UP",
+      "sub": "So why run this fast?",
+      "visual": "pr_nobody",
+      "mood": "day",
+      "intensity": 0.7,
+      "sfx": [[0.2, "whoosh"]]
+    },
+    {
+      "en": "Imagine the Ice Age. A lean, long-legged cat hunts these plains.",
+      "title": "THE ICE AGE",
+      "sub": "A lean, long-legged hunter",
+      "visual": "pr_iceage",
+      "mood": "ice",
+      "intensity": 0.8,
+      "sfx": [[0.0, "impact"]]
+    },
+    {
+      "en": "Its fossil teeth show it ate pronghorn. Then it vanished.",
+      "title": "IT ATE PRONGHORN",
+      "sub": "Then it vanished",
+      "visual": "pr_teeth",
+      "mood": "ice",
+      "intensity": 0.6,
+      "sfx": [[0.4, "chime"]]
+    },
+    {
+      "en": "But here's the twist. New DNA shows this American cheetah wasn't a cheetah at all. It was a cousin of the mountain lion.",
+      "title": "NOT A CHEETAH!",
+      "sub": "The 2026 DNA twist",
+      "visual": "pr_dna",
+      "mood": "day",
+      "intensity": 1.0,
+      "sfx": [[0.0, "impact"], [1.6, "impact"]]
+    },
+    {
+      "en": "Some scientists think the pronghorn is still running from its ghost.",
+      "title": "STILL RUNNING",
+      "sub": "From a ghost",
+      "visual": "pr_ghost",
+      "mood": "golden",
+      "intensity": 0.75,
+      "sfx": [[0.2, "whoosh"]]
+    },
+    {
+      "en": "Pronghorn versus cheetah over one mile. Who wins? Follow for more wild animal secrets.",
+      "title": "WHO WINS?",
+      "sub": "Pronghorn or cheetah, 1 mile",
+      "visual": "pr_versus",
+      "mood": "day",
+      "intensity": 0.5,
+      "sfx": [[0.1, "impact"]],
+      "pause": 0.8
+    }
+  ],
+  "thumbs": [
+    {
+      "title": "RUNNING FROM A GHOST",
+      "sub": "America's fastest animal",
+      "visual": "pr_hook",
+      "mood": "day"
+    },
+    {
+      "title": "NOT A CHEETAH!",
+      "sub": "The ghost that made it fast",
+      "visual": "pr_dna",
+      "mood": "day"
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pronghorn",
+    "https://www.guinnessworldrecords.com/world-records/71163-fastest-mammal-on-land-long-distances",
+    "https://www.nwf.org/Educational-Resources/Wildlife-Guide/Mammals/Pronghorn",
+    "https://www.nationalgeographic.com/science/article/did-false-cheetahs-give-pronghorn-a-need-for-speed",
+    "https://cowboystatedaily.com/2026/05/03/ice-age-american-cheetah-chased-pronghorn-across-wyoming-thousands-of-years-ago/",
+    "https://news.ucsc.edu/2026/09/american-cheetah-ancient-dna/",
+    "Byers, J. A. (1997), American Pronghorn: Social Adaptations and the Ghosts of Predators Past, University of Chicago Press"
+  ],
+  "upload": {
+    "titles": [
+      "America's Fastest Animal Is Running From a Ghost 👻",
+      "Nothing in America Can Catch It. So Why Run?",
+      "The American Cheetah Wasn't a Cheetah at All 🐆"
+    ],
+    "title_hashtags": ["#shorts", "#pronghorn", "#wildlife"],
+    "hashtags": ["#Pronghorn", "#AnimalFacts", "#Shorts", "#Wildlife", "#IceAge", "#Wyoming", "#Cheetah", "#Yellowstone", "#NatureFacts"],
+    "tags": [
+      "pronghorn",
+      "pronghorn antelope",
+      "fastest animal in america",
+      "fastest land animal in north america",
+      "pronghorn speed",
+      "american cheetah",
+      "miracinonyx",
+      "ghosts of predators past",
+      "pronghorn vs cheetah",
+      "cheetah vs pronghorn",
+      "ice age animals",
+      "extinct animals",
+      "mountain lion",
+      "wyoming wildlife",
+      "grand teton",
+      "yellowstone wildlife",
+      "animal facts",
+      "wild animal secrets",
+      "unbelievable animal facts",
+      "shorts"
+    ],
+    "location": "Grand Teton National Park, Wyoming, United States",
+    "playlist": "Wild Animal Secrets",
+    "pinned_comment": "Pronghorn or cheetah over one mile: who wins? One word below 👇🐆",
+    "thumbnail": 1
+  }
+}

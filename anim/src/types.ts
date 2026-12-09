@@ -7,5 +7,5 @@ export type Scene = {
 };
 export type StoryProps = {
   total: number; voice: string; music?: string; musicVol?: number; drums?: string;
-  scenes: Scene[]; particles?: 'ember' | 'snow' | 'none'; thumb?: {title: string; sub: string; visual: string; mood: string};
+  scenes: Scene[]; particles?: 'ember' | 'snow' | 'none'; captions?: boolean; thumb?: {title: string; sub: string; visual: string; mood: string};
 };

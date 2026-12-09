@@ -133,12 +133,43 @@ GEMINI_STYLE_EN = ("Say this like a warm, natural American storyteller talking f
                    "continuous flow with only short natural pauses:")
 
 
+# Per-topic delivery: topic["style"]["tone"]. Unset = the default styles above (old takes stay cached).
+# "dramatic" was tested on a mythology story (2026-12-09) and sounded more gripping for suspense stories.
+TONES = {
+    "dramatic": {
+        "hi": ("Read the following Hindi script aloud as a dramatic, gripping Indian male storyteller, like a popular "
+               "YouTube Shorts narrator: confident, full of suspense and wonder, conversational, smooth continuous flow "
+               "with only short natural pauses. Speak only the script."),
+        "en": ("Say this like a dramatic, gripping American storyteller, the way a popular YouTube Shorts narrator would: "
+               "confident, full of suspense and wonder, conversational, smooth continuous flow with only short natural pauses:"),
+    },
+    "wonder": {
+        "hi": ("Read the following Hindi script aloud as a warm Indian male storyteller who is amazed by what he is telling, "
+               "like a popular YouTube Shorts narrator: excited, curious, conversational, smooth continuous flow with only "
+               "short natural pauses. Speak only the script."),
+        "en": ("Say this like a warm American storyteller who is amazed by what he is telling, the way a popular YouTube "
+               "Shorts narrator would: excited, curious, conversational, smooth continuous flow with only short natural pauses:"),
+    },
+    "funny": {
+        "hi": ("Read the following Hindi script aloud as a playful, witty Indian male storyteller talking to a friend, like a "
+               "popular YouTube Shorts narrator: light, amused, a little cheeky, smooth continuous flow with only short "
+               "natural pauses. Speak only the script."),
+        "en": ("Say this like a playful, witty American storyteller talking to a friend, the way a popular YouTube Shorts "
+               "narrator would: light, amused, a little cheeky, smooth continuous flow with only short natural pauses:"),
+    },
+}
+
+
 def _narrate_gemini(topic, lang, work, cfg):
     """Natural Gemini voice for the whole script in one take; word timings via align.py."""
     from . import gemini_tts, align
     texts = [s[lang] for s in topic["scenes"]]
     text = " ".join(texts)
-    style = cfg.get("style", GEMINI_STYLE if lang == "hi" else GEMINI_STYLE_EN)
+    tone = topic.get("style", {}).get("tone")
+    if tone and tone not in TONES:
+        raise ValueError(f"unknown tone {tone!r}, use one of {sorted(TONES)}")
+    default = TONES[tone][lang if lang == "hi" else "en"] if tone else (GEMINI_STYLE if lang == "hi" else GEMINI_STYLE_EN)
+    style = cfg.get("style", default)
     model = cfg.get("model", gemini_tts.DEFAULT_MODEL)
     tempo = cfg.get("tempo", 1.0)                  # >1 = faster speech, same pitch (time-stretch)
     tk = f"|t{tempo}" if tempo != 1.0 else ""
