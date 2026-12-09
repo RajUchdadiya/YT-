@@ -1,0 +1,266 @@
+{
+  "slug": "amur_falcon_hi",
+  "format": "anim",
+  "lang": "hi",
+  "channel": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "music": "wonder",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 96,
+    "particles": "none"
+  },
+  "title": {
+    "hi": "लाखों बाज़ और एक गाँव जिसने इन्हें बचाया",
+    "en": "Millions of falcons and the village that saved them"
+  },
+  "scenes": [
+    {
+      "hi": "हर साल नागालैंड का आसमान लाखों बाज़ों से भर जाता है।",
+      "en": "Every year, Nagaland's sky fills with lakhs of falcons.",
+      "title": "लाखों बाज़!",
+      "visual": "a_hook",
+      "mood": "sunset",
+      "intensity": 0.7,
+      "highlight": [
+        "नागालैंड",
+        "लाखों",
+        "बाज़ों"
+      ],
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ],
+        [
+          0.5,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "hi": "ये हैं अमूर फाल्कन। कबूतर जितने छोटे, और ये रूस और चीन से आते हैं।",
+      "en": "These are Amur falcons. Pigeon-sized, flying in from Russia and China.",
+      "title": "अमूर फाल्कन",
+      "sub": "कबूतर जितना छोटा",
+      "visual": "a_intro",
+      "mood": "golden",
+      "intensity": 0.4,
+      "highlight": [
+        "अमूर",
+        "फाल्कन",
+        "कबूतर",
+        "रूस",
+        "चीन"
+      ],
+      "sfx": [
+        [
+          0.2,
+          "chime"
+        ]
+      ]
+    },
+    {
+      "hi": "पर दो हज़ार बारह में यहीं सिर्फ़ दस दिन में एक लाख से ज़्यादा का शिकार हुआ।",
+      "en": "But in 2012, over one lakh were hunted here in just ten days.",
+      "title": "2012",
+      "sub": "सिर्फ़ 10 दिन में",
+      "visual": "a_2012",
+      "mood": "dark",
+      "intensity": 0.75,
+      "highlight": [
+        "दस",
+        "दिन",
+        "एक",
+        "लाख"
+      ],
+      "counter": {
+        "to": 100000,
+        "label": "बाज़ों का शिकार"
+      },
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "hi": "फिर पांगटी गाँव ने फ़ैसला किया। जो शिकारी थे वही इनके रक्षक बन गए।",
+      "en": "Then Pangti village decided. The hunters became their protectors.",
+      "title": "शिकारी बने रक्षक",
+      "sub": "पांगटी गाँव, नागालैंड",
+      "visual": "a_village",
+      "mood": "dawn",
+      "intensity": 0.85,
+      "highlight": [
+        "पांगटी",
+        "शिकारी",
+        "रक्षक"
+      ],
+      "sfx": [
+        [
+          0.3,
+          "chime"
+        ]
+      ]
+    },
+    {
+      "hi": "आज ये यहाँ आराम से दीमक खाकर ताकत जमा करते हैं।",
+      "en": "Today they rest here and feast on termites to build up strength.",
+      "title": "दीमक की दावत",
+      "sub": "लंबी उड़ान की तैयारी",
+      "visual": "a_termites",
+      "mood": "golden",
+      "intensity": 0.6,
+      "highlight": [
+        "दीमक",
+        "ताकत"
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "hi": "क्योंकि आगे अरब सागर है, जिसे ये चार दिन में बिना रुके पार करते हैं।",
+      "en": "Because ahead lies the Arabian Sea, which they cross in four days without stopping.",
+      "title": "बिना रुके",
+      "sub": "4 दिन, 3,000+ किमी",
+      "visual": "a_sea",
+      "mood": "sea",
+      "intensity": 0.9,
+      "highlight": [
+        "अरब",
+        "सागर",
+        "चार",
+        "बिना",
+        "रुके"
+      ],
+      "sfx": [
+        [
+          0.0,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "hi": "और पूरा सफ़र? हर साल बीस हज़ार किलोमीटर से भी ज़्यादा।",
+      "en": "And the whole journey? More than twenty thousand kilometres every year.",
+      "title": "हर साल",
+      "sub": "पूरा सफ़र",
+      "visual": "a_total",
+      "mood": "space",
+      "intensity": 1.0,
+      "highlight": [
+        "पूरा",
+        "बीस",
+        "हज़ार"
+      ],
+      "counter": {
+        "to": 20000,
+        "label": "किलोमीटर से ज़्यादा"
+      },
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "hi": "आपने कभी आसमान में इतने पक्षी एक साथ देखे हैं? कमेंट में बताइए।",
+      "en": "Have you ever seen this many birds in the sky at once? Tell me in the comments.",
+      "title": "आपने देखा है?",
+      "sub": "कमेंट में बताइए",
+      "visual": "a_outro",
+      "mood": "sunset",
+      "intensity": 0.45,
+      "highlight": [
+        "इतने",
+        "पक्षी",
+        "कमेंट"
+      ],
+      "pause": 0.8
+    }
+  ],
+  "thumbs": [
+    {
+      "title": "लाखों बाज़!",
+      "sub": "नागालैंड का आसमान",
+      "visual": "a_hook",
+      "mood": "sunset"
+    },
+    {
+      "title": "शिकारी बने रक्षक",
+      "sub": "एक गाँव की सच्ची कहानी",
+      "visual": "a_village",
+      "mood": "dawn"
+    }
+  ],
+  "sources": [
+    "https://india.mongabay.com/2018/05/a-naga-villages-journey-from-hunting-ground-to-safe-haven-for-the-amur-falcon/",
+    "https://www.cms.int/raptors/sites/default/files/document/Inf.14_Satellite%20Tracking%20of%20Amur%20Falcon%20Falco%20Amurensis.pdf",
+    "https://phys.org/news/2024-09-billion-termites-weeks-amur-falcons.html",
+    "https://www.freepressjournal.in/amp/india/radio-tagged-amur-falcon-chiuluan-2-reaches-western-odisha-after-3800-km-nonstop-flight-over-arabian-sea",
+    "https://www.allaboutbirds.org/news/?p=35437"
+  ],
+  "upload": {
+    "titles": [
+      "Lakhon Baaz Se Bhara Nagaland Ka Aasmaan 🦅",
+      "Jahan 10 Din Mein 1 Lakh Baaz Maare Gaye, Aaj Wahi Rakshak Hain",
+      "Kabootar Jitna Baaz, 4 Din Bina Ruke Samundar Paar 🦅"
+    ],
+    "description": "हर साल अक्टूबर-नवंबर में लाखों अमूर फाल्कन (Amur Falcon) रूस और चीन से उड़कर नागालैंड के दोयांग जलाशय (Doyang Reservoir) के पास रुकते हैं। ये कबूतर जितने छोटे बाज़ हैं।\n\n2012 में यहाँ सिर्फ़ 10 दिन में करीब 1.2 से 1.4 लाख बाज़ों का शिकार हुआ था। इसके बाद पांगटी (Pangti) गाँव के लोगों ने शिकार छोड़ दिया और आज यही गाँव खुद को 'Amur Falcon Capital' कहता है और इन पक्षियों की रक्षा करता है।\n\nयहाँ ये दीमक खाकर ताकत जमा करते हैं, क्योंकि आगे अरब सागर है। सैटेलाइट टैग वाले फाल्कन करीब 4 दिन (93-101 घंटे) बिना रुके 3,000 किमी से ज़्यादा समंदर पार करके सोमालिया पहुँचे। पूरा सालाना सफ़र 20,000 किमी से भी ज़्यादा है।\n\nरिसर्च: Wildlife Institute of India (WII) सैटेलाइट ट्रैकिंग, CMS रिपोर्ट, Mongabay India, Cornell Lab of Ornithology.",
+    "hashtags": [
+      "#AmurFalcon",
+      "#Nagaland",
+      "#Shorts",
+      "#JaanwarKeRaaz",
+      "#Wildlife",
+      "#Birds",
+      "#AnimalFacts",
+      "#India",
+      "#BirdMigration"
+    ],
+    "tags": [
+      "amur falcon",
+      "amur falcon nagaland",
+      "pangti village",
+      "doyang reservoir",
+      "nagaland",
+      "baaz",
+      "baaz ka safar",
+      "pakshi pravas",
+      "bird migration",
+      "falcon migration india",
+      "arabian sea nonstop flight",
+      "jaanwar ke raaz",
+      "janwaron ki kahani",
+      "animal facts hindi",
+      "wildlife india",
+      "northeast india",
+      "conservation story",
+      "amazing birds",
+      "shorts"
+    ],
+    "location": "Pangti, Wokha, Nagaland, India",
+    "playlist": "भारत के जंगल की कहानियाँ",
+    "pinned_comment": "क्या आपने कभी आसमान में हज़ारों पक्षी एक साथ देखे हैं? कहाँ? 👇🦅",
+    "thumbnail": 1,
+    "title_hashtags": [
+      "#shorts",
+      "#amurfalcon",
+      "#nagaland"
+    ]
+  }
+}

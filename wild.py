@@ -6,6 +6,7 @@ WildLife video pipeline (see CLAUDE.md for the full workflow).
   python wild.py all    topics/<slug>.json      # both
   python wild.py anim   topics/<slug>.json      # 2D animated Short (Remotion), Hindi voice + Hindi text
   python wild.py preview topics/<slug>.json     # same, quick low-res preview
+  python wild.py upload topics/<slug>.json      # (re)write output/<slug>/upload.md: titles, tags, location...
   options: --voice hi --text en   (default: Hindi voice + English subtitles, ONE video)
 """
 import argparse, hashlib, json, os, sys, time
@@ -133,7 +134,7 @@ def do_render(topic, voice_lang="hi", text_lang="en"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "render", "all", "anim", "preview"])
+    ap.add_argument("cmd", choices=["fetch", "render", "all", "anim", "preview", "upload"])
     ap.add_argument("topic")
     ap.add_argument("--voice", default="hi", help="spoken language (default hi)")
     ap.add_argument("--text", default="en", help="subtitle/on-screen language (default en)")
@@ -141,6 +142,11 @@ def main():
     load_env()
     topic = json.load(open(a.topic, encoding="utf-8"))
     t0 = time.time()
+    if a.cmd == "upload":
+        from wildlib import upload
+        out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", topic["slug"])
+        os.makedirs(out, exist_ok=True)
+        print(upload.write(topic, out))
     if a.cmd in ("anim", "preview"):
         from wildlib import anim
         anim.do_anim(topic, preview=a.cmd == "preview")

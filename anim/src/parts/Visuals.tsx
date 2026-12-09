@@ -7,6 +7,10 @@ import {Scene} from '../types';
 import {PENGUIN_VISUALS} from './PenguinScenes';
 import {DOG_VISUALS} from './DogScenes';
 import {BUTTERFLY_VISUALS} from './ButterflyScenes';
+import {OCTOPUS_VISUALS} from './OctopusScenes';
+import {FROG_VISUALS} from './FrogScenes';
+import {FALCON_VISUALS} from './FalconScenes';
+import {SHRIMP_VISUALS} from './ShrimpScenes';
 
 type V = {f: number; dur: number; sc: Scene; fps: number};
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
@@ -200,4 +204,4 @@ export const Outro: React.FC<V> = ({f, sc}) => (
   </AbsoluteFill>
 );
 
-export const VISUALS: Record<string, React.FC<V>> = {...PENGUIN_VISUALS, ...DOG_VISUALS, ...BUTTERFLY_VISUALS, hook: Hook, intro: Intro, rain: Rain, map: MapScene, counter: Counter, calf: Calf, outro: Outro};
+export const VISUALS: Record<string, React.FC<V>> = {...PENGUIN_VISUALS, ...DOG_VISUALS, ...BUTTERFLY_VISUALS, ...OCTOPUS_VISUALS, ...FROG_VISUALS, ...FALCON_VISUALS, ...SHRIMP_VISUALS, hook: Hook, intro: Intro, rain: Rain, map: MapScene, counter: Counter, calf: Calf, outro: Outro};

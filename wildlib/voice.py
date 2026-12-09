@@ -127,6 +127,10 @@ def _narrate_whole(topic, lang, work, cfg):
 GEMINI_STYLE = ("Read the following Hindi script aloud as a warm, natural Indian male storyteller talking frankly to a friend, "
                 "like a popular YouTube Shorts narrator: conversational, confident, a little suspense at the start, "
                 "smooth continuous flow with only short natural pauses. Speak only the script.")
+# English channel. Gemini may still read this aloud; _narrate_gemini cuts anything before the script.
+GEMINI_STYLE_EN = ("Say this like a warm, natural American storyteller talking frankly to a friend, the way a popular "
+                   "YouTube Shorts narrator would: conversational, confident, a little suspense at the start, smooth "
+                   "continuous flow with only short natural pauses:")
 
 
 def _narrate_gemini(topic, lang, work, cfg):
@@ -134,7 +138,7 @@ def _narrate_gemini(topic, lang, work, cfg):
     from . import gemini_tts, align
     texts = [s[lang] for s in topic["scenes"]]
     text = " ".join(texts)
-    style = cfg.get("style", GEMINI_STYLE)
+    style = cfg.get("style", GEMINI_STYLE if lang == "hi" else GEMINI_STYLE_EN)
     model = cfg.get("model", gemini_tts.DEFAULT_MODEL)
     tempo = cfg.get("tempo", 1.0)                  # >1 = faster speech, same pitch (time-stretch)
     tk = f"|t{tempo}" if tempo != 1.0 else ""
@@ -142,17 +146,34 @@ def _narrate_gemini(topic, lang, work, cfg):
     raw = os.path.join(work, f"vo_{lang}_gemini_{key}.wav")
     wj = raw + ".json"
     if not os.path.exists(wj):
-        pcm = gemini_tts.synth(text, voice=cfg["voice"], style=style, model=model)
-        with wave.open(raw, "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(gemini_tts.SR)
-            w.writeframes(pcm)
-        if tempo != 1.0:
-            tmp = raw + ".tmp.wav"
-            subprocess.run([FFMPEG, "-y", "-v", "error", "-i", raw, "-af", f"atempo={tempo}", tmp], check=True)
-            os.replace(tmp, raw)
+        if os.path.exists(raw):                       # voice already made (e.g. alignment failed last time): no new request
+            print("  reusing the saved Gemini take (no new voice request)")
+            with wave.open(raw, "rb") as w:
+                n_samples = w.getnframes() / (w.getframerate() / gemini_tts.SR)
+            pcm_len = int(n_samples * 2 * tempo)      # file is already tempo-adjusted
+        else:
+            pcm = gemini_tts.synth(text, voice=cfg["voice"], style=style, model=model)
+            with wave.open(raw, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(gemini_tts.SR)
+                w.writeframes(pcm)
+            pcm_len = len(pcm)
+            if tempo != 1.0:
+                tmp = raw + ".tmp.wav"
+                subprocess.run([FFMPEG, "-y", "-v", "error", "-i", raw, "-af", f"atempo={tempo}", tmp], check=True)
+                os.replace(tmp, raw)
         heard = align.transcribe(raw, lang)
         tokens = text.split()
-        words = align.align(tokens, heard, len(pcm) / 2 / gemini_tts.SR / tempo)
+        dur = pcm_len / 2 / gemini_tts.SR / tempo
+        i0 = align.script_start(tokens, heard)
+        if i0 > 0:                                    # the model read the instructions first: cut them off
+            cut = max(0.0, heard[i0][1] - 0.08)
+            tmp = raw + ".cut.wav"
+            subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{cut:.3f}", "-i", raw, tmp], check=True)
+            os.replace(tmp, raw)
+            heard = [(w, a - cut, b - cut) for w, a, b in heard[i0:]]
+            dur -= cut
+            print(f"  cut {cut:.1f}s of read-aloud instructions before the script")
+        words = align.align(tokens, heard, dur)
         json.dump(words, open(wj, "w", encoding="utf-8"), ensure_ascii=False)
     words = json.load(open(wj, encoding="utf-8"))
     pcm = _pcm(raw)                                   # resampled to SR

@@ -1,0 +1,252 @@
+{
+  "slug": "pistol_shrimp_en",
+  "format": "anim",
+  "lang": "en",
+  "channel": "en",
+  "style": {
+    "voice": {
+      "en": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "music": "deep",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 100,
+    "particles": "none"
+  },
+  "title": {
+    "en": "The shrimp that snaps almost as hot as the sun"
+  },
+  "scenes": [
+    {
+      "en": "This tiny shrimp can heat water almost as hot as the sun. With one snap.",
+      "title": "HOT AS THE SUN",
+      "visual": "p_hook",
+      "mood": "reef",
+      "intensity": 0.8,
+      "highlight": [
+        "tiny",
+        "shrimp",
+        "sun",
+        "snap"
+      ],
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ],
+        [
+          0.35,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "en": "Meet the pistol shrimp. It's smaller than your finger.",
+      "title": "PISTOL SHRIMP",
+      "sub": "Smaller than your finger",
+      "visual": "p_intro",
+      "mood": "reef",
+      "intensity": 0.4,
+      "highlight": [
+        "pistol",
+        "shrimp",
+        "finger"
+      ],
+      "sfx": [
+        [
+          0.2,
+          "chime"
+        ]
+      ]
+    },
+    {
+      "en": "But one claw is huge. Up to half the size of its whole body.",
+      "title": "ONE GIANT CLAW",
+      "sub": "Up to half its body",
+      "visual": "p_claw",
+      "mood": "reef",
+      "intensity": 0.5,
+      "highlight": [
+        "claw",
+        "huge",
+        "half"
+      ],
+      "sfx": [
+        [
+          0.3,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "en": "When it snaps shut, a jet of water shoots out at sixty miles an hour.",
+      "title": "SNAP!",
+      "sub": "A water jet at ~60 mph",
+      "visual": "p_snap",
+      "mood": "reef",
+      "intensity": 0.7,
+      "highlight": [
+        "snaps",
+        "jet",
+        "sixty",
+        "miles"
+      ],
+      "sfx": [
+        [
+          0.6,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "en": "That makes a bubble. When it pops, it hits over eight thousand degrees. It even flashes light.",
+      "title": "THE BUBBLE",
+      "sub": "For a split second",
+      "visual": "p_heat",
+      "mood": "deep",
+      "intensity": 0.9,
+      "highlight": [
+        "bubble",
+        "eight",
+        "thousand",
+        "light"
+      ],
+      "counter": {
+        "to": 8000,
+        "label": "HOTTER THAN LAVA"
+      },
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "en": "The bang is louder than a gunshot. It knocks out small fish cold.",
+      "title": "LOUDER THAN A GUN",
+      "sub": "Over 200 decibels underwater",
+      "visual": "p_bang",
+      "mood": "reef",
+      "intensity": 1.0,
+      "highlight": [
+        "louder",
+        "gunshot",
+        "knocks"
+      ],
+      "sfx": [
+        [
+          0.1,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "en": "Millions snapping together are so loud they can mess with navy sonar.",
+      "title": "SONAR JAMMERS",
+      "sub": "The ocean crackles",
+      "visual": "p_sonar",
+      "mood": "deep",
+      "intensity": 0.8,
+      "highlight": [
+        "Millions",
+        "loud",
+        "sonar"
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "en": "What's the loudest animal you've ever heard? Tell me below.",
+      "title": "LOUDEST ANIMAL?",
+      "sub": "Tell me in the comments",
+      "visual": "p_outro",
+      "mood": "reef",
+      "intensity": 0.45,
+      "highlight": [
+        "loudest",
+        "animal"
+      ],
+      "pause": 0.8
+    }
+  ],
+  "thumbs": [
+    {
+      "title": "HOT AS THE SUN",
+      "sub": "From one tiny snap",
+      "visual": "p_hook",
+      "mood": "reef"
+    },
+    {
+      "title": "LOUDER THAN A GUN",
+      "sub": "This shrimp's secret weapon",
+      "visual": "p_bang",
+      "mood": "reef"
+    }
+  ],
+  "sources": [
+    "https://www.whoi.edu/oceanus/feature/snap-chat-eavesdropping-on-snapping-shrimp-communication/",
+    "https://sanctuaries.noaa.gov/news/dec21/oh-snap.html",
+    "https://en.wikipedia.org/wiki/Alpheidae",
+    "Versluis et al. (2000), How snapping shrimp snap: through cavitating bubbles, Science 289",
+    "Lohse et al. (2001), Snapping shrimp make flashing bubbles, Nature 413"
+  ],
+  "upload": {
+    "titles": [
+      "This Shrimp's Snap Is Almost as Hot as the Sun 🦐",
+      "The Loudest Snap in the Ocean Comes From a Tiny Shrimp",
+      "This Tiny Shrimp Fires a Bubble Hotter Than Lava 🦐"
+    ],
+    "description": "The pistol shrimp (snapping shrimp, family Alpheidae) is smaller than your finger, but one of its claws can be up to half the size of its body. When the claw snaps shut, it shoots out a jet of water at about 60 mph (25 m/s). That jet creates a cavitation bubble. When the bubble collapses, it gives off a tiny flash of light, and scientists estimate it reaches over 8,000°F (about 4,700°C), close to the temperature of the sun's surface, for a split second.\n\nThe snap is one of the loudest sounds in the ocean, measured at roughly 200-210 decibels underwater, and it can stun small fish. Colonies of millions of snapping shrimp make so much crackling noise that they have interfered with navy sonar.\n\nResearch: Versluis et al., Science (2000); Lohse et al., Nature (2001); Woods Hole Oceanographic Institution; NOAA National Marine Sanctuaries.",
+    "hashtags": [
+      "#PistolShrimp",
+      "#OceanFacts",
+      "#Shorts",
+      "#AnimalFacts",
+      "#Wildlife",
+      "#Ocean",
+      "#ScienceFacts",
+      "#Nature",
+      "#SeaCreatures"
+    ],
+    "tags": [
+      "pistol shrimp",
+      "snapping shrimp",
+      "pistol shrimp snap",
+      "hotter than the sun",
+      "loudest animal in the ocean",
+      "cavitation bubble",
+      "shrimpoluminescence",
+      "ocean facts",
+      "sea creatures",
+      "marine biology",
+      "animal superpowers",
+      "amazing animals",
+      "weird animals",
+      "unbelievable facts",
+      "science facts",
+      "florida keys",
+      "coral reef",
+      "navy sonar",
+      "wildlife",
+      "shorts"
+    ],
+    "location": "Florida Keys National Marine Sanctuary, Florida, United States",
+    "playlist": "Ocean Superpowers",
+    "pinned_comment": "A shrimp smaller than your finger, hotter than lava for a split second. What's the loudest animal you've ever heard? 👇 Follow for a new wild fact every day!",
+    "thumbnail": 1,
+    "title_hashtags": [
+      "#shorts",
+      "#pistolshrimp",
+      "#oceanfacts"
+    ]
+  }
+}

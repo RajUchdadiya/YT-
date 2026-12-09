@@ -272,7 +272,7 @@ def assemble(work, lang, shot_list, wav, total, music, out, style=None):
     run(cmd, cwd=work)
 
 
-def review_sheet(video, times, out, labels=None):
+def review_sheet(video, times, out, labels=None, safe=None):
     f = ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", 26)
     tiles = []
     for t in times:
@@ -288,6 +288,8 @@ def review_sheet(video, times, out, labels=None):
     for i, im in enumerate(tiles):
         x, y = (i % cols) * 270, (i // cols) * 510
         sheet.paste(im, (x, y))
+        if safe:  # phone safe zone (1080x1920 coords), drawn at 1/4 scale
+            d.rectangle([x + safe[0] // 4, y + safe[1] // 4, x + safe[2] // 4, y + safe[3] // 4], outline=(255, 40, 40), width=1)
         d.text((x + 6, y + 482), labels[i] if labels else f"{times[i]:.1f}s", font=f, fill=(255, 220, 0))
     sheet.save(out)
     return out

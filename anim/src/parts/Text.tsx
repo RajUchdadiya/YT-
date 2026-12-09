@@ -16,6 +16,15 @@ export const CREAM = '#f6e9cc';
 export const GOLD = '#f5b942';
 export const TEAL = '#5ee0c8';
 
+// Phone safe zone. Tall phones (20:9) zoom a Short to fill the screen and cut ~110 px off each side,
+// and YouTube's own buttons sit on the right and its title/channel bar at the bottom.
+// All on-screen text stays inside x = SAFE_X .. 1080 - SAFE_X and above SAFE_BOTTOM. Never widen this.
+// LOCKED: owner approved this layout on a phone (2026-12-08). Do not change these numbers unless the owner asks.
+export const SAFE_X = 170;
+export const SAFE_W = 1080 - 2 * SAFE_X; // 740
+export const SAFE_TOP = 190;
+export const SAFE_BOTTOM = 1490; // caption box bottom edge
+
 const clean = (w: string) => w.replace(/[।,?!.]/g, '');
 
 // Width of a text in px (real font metrics), so nothing on screen is ever cut at the edges.
@@ -53,22 +62,23 @@ export const gradientTitle = (fontSize: number): React.CSSProperties => ({
 });
 
 // Big teal scene name + small cream subtitle; scales in with a soft spring.
-export const TitleCard: React.FC<{title: string; sub?: string; f: number; y?: number; size?: number}> = ({title, sub, f, y = 450, size = 120}) => {
+// instant (the hook scene): fully visible from frame 0 and slams in, so a scroller sees it at once.
+export const TitleCard: React.FC<{title: string; sub?: string; f: number; y?: number; size?: number; instant?: boolean}> = ({title, sub, f, y = 450, size = 120, instant}) => {
   const {fps} = useVideoConfig();
-  const k = spring({frame: f - 4, fps, config: {damping: 14, mass: 0.7}});
-  const op = interpolate(f, [4, 16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const tSize = fitSize(title, size, 860);
-  const sSize = sub ? fitSize(sub, 44, 880, '600', 28, bodyFont) : 44;
+  const k = instant ? spring({frame: f, fps, config: {damping: 11, mass: 0.4}}) : spring({frame: f - 4, fps, config: {damping: 14, mass: 0.7}});
+  const op = instant ? 1 : interpolate(f, [4, 16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const tSize = fitSize(title, size, SAFE_W - 90);
+  const sSize = sub ? fitSize(sub, 44, SAFE_W - 20, '600', 28, bodyFont) : 44;
   return (
     <AbsoluteFill style={{top: y, height: 'auto', alignItems: 'center', fontFamily: FONT, opacity: op}}>
       <div style={{
-        ...gradientTitle(tSize), transform: `scale(${0.7 + 0.3 * k})`,
+        ...gradientTitle(tSize), transform: `scale(${instant ? 0.85 + 0.15 * k : 0.7 + 0.3 * k})`,
         filter: 'drop-shadow(0 0 22px rgba(94,224,200,0.45)) drop-shadow(0 6px 0 rgba(0,0,0,0.55))',
       }}>{title}</div>
       {sub && (
         <div style={{
           marginTop: 2, fontSize: sSize, fontWeight: 600, whiteSpace: 'nowrap', color: CREAM, letterSpacing: 1,
-          opacity: interpolate(f, [12, 24], [0, 0.92], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+          opacity: instant ? 0.92 : interpolate(f, [12, 24], [0, 0.92], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
           textShadow: '0 3px 8px rgba(0,0,0,0.8)',
         }}>{sub}</div>
       )}
@@ -79,9 +89,9 @@ export const TitleCard: React.FC<{title: string; sub?: string; f: number; y?: nu
 // Narration at the top, typed word by word in sync with the voice. Key words in gold/teal.
 export const Typewriter: React.FC<{words: Word[]; time: number; highlight?: string[]; fadeOut?: number}> = ({words, time, highlight = [], fadeOut = 1}) => {
   const hl = new Set(highlight.map(clean));
-  const fs = paragraphSize(words.map(w => w[0]), 48, 880, 3, 34);
+  const fs = paragraphSize(words.map(w => w[0]), 46, SAFE_W - 20, 3, 30);
   return (
-    <AbsoluteFill style={{top: 165, height: 'auto', padding: '0 90px', fontFamily: FONT, opacity: fadeOut}}>
+    <AbsoluteFill style={{top: SAFE_TOP, height: 'auto', padding: `0 ${SAFE_X}px`, fontFamily: FONT, opacity: fadeOut}}>
       <div style={{fontSize: fs, fontWeight: 700, lineHeight: 1.45, textAlign: 'center', color: CREAM, textShadow: '0 3px 10px rgba(0,0,0,0.9)'}}>
         {words.map(([w, a], i) => {
           const o = interpolate(time, [a - 0.05, a + 0.12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -107,13 +117,13 @@ export const CaptionBox: React.FC<{words: Word[]; time: number}> = ({words, time
   const N = 4;
   const start = Math.floor(cur / N) * N;
   const chunk = words.slice(start, start + N);
-  const capFs = Math.min(44, Math.floor(44 * 840 / Math.max(1, textWidth(chunk.map(c => c[0]).join(' '), 44) + 14 * chunk.length)));
+  const capFs = Math.min(44, Math.floor(44 * (SAFE_W - 80) / Math.max(1, textWidth(chunk.map(c => c[0]).join(' '), 44) + 14 * chunk.length)));
   return (
-    <AbsoluteFill style={{top: 1500, height: 'auto', alignItems: 'center', fontFamily: FONT}}>
+    <AbsoluteFill style={{top: SAFE_BOTTOM - 105, height: 'auto', alignItems: 'center', fontFamily: FONT}}>
       <div style={{
         background: 'rgba(22,11,4,0.86)', border: '3px solid #c9983c', borderRadius: 20,
         padding: '10px 30px 14px', fontSize: capFs, fontWeight: 700, color: CREAM, whiteSpace: 'nowrap',
-        boxShadow: '0 0 24px rgba(201,152,60,0.35), 0 8px 20px rgba(0,0,0,0.6)', maxWidth: 940, textAlign: 'center',
+        boxShadow: '0 0 24px rgba(201,152,60,0.35), 0 8px 20px rgba(0,0,0,0.6)', maxWidth: SAFE_W, textAlign: 'center',
       }}>
         {chunk.map(([w], i) => (
           <span key={i} style={{color: start + i === cur ? GOLD : CREAM, marginRight: i < chunk.length - 1 ? 14 : 0}}>{w}</span>

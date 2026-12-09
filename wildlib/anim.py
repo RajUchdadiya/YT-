@@ -41,6 +41,10 @@ def _probe(video):
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
+# Phone safe zone, same numbers as SAFE_* in anim/src/parts/Text.tsx.
+SAFE_X, SAFE_TOP, SAFE_BOTTOM = 170, 190, 1490
+
+
 def text_check(video, scenes, thumbs, out):
     """Full-size crops of every scene's title + narration (and the thumbnails' titles) for inspection."""
     from PIL import Image
@@ -57,6 +61,11 @@ def text_check(video, scenes, thumbs, out):
             tiles.append(Image.open(p).convert("RGB").resize(FORMAT).crop((0, 150, 1080, 780)))
     if not tiles:
         return None
+    from PIL import ImageDraw
+    for tl in tiles:  # phone safe-zone edges (SAFE_X in Text.tsx): no letter may cross the red lines
+        d = ImageDraw.Draw(tl)
+        for x in (SAFE_X, FORMAT[0] - SAFE_X):
+            d.line([(x, 0), (x, tl.height)], fill=(255, 40, 40), width=3)
     sheet = Image.new("RGB", (1080 * 2, 630 * ((len(tiles) + 1) // 2)), (255, 0, 255))
     for i, tl in enumerate(tiles):
         sheet.paste(tl, ((i % 2) * 1080, (i // 2) * 630))
@@ -98,6 +107,11 @@ def do_anim(topic, preview=False):
     pub = os.path.join(ANIM, "public", slug)
     for p in (work, out, pub):
         os.makedirs(p, exist_ok=True)
+    if not preview:                       # fail early, before spending a voice request
+        from . import upload
+        errs = upload.check(topic)
+        if errs:
+            raise RuntimeError("Fix the topic's \"upload\" block first: " + "; ".join(errs))
     st = topic.get("style", {})
     lang = topic.get("lang", "hi")
 
@@ -139,7 +153,7 @@ def do_anim(topic, preview=False):
 
     raw = os.path.join(work, "render_raw.mp4")
     scale = " --scale=0.5" if preview else ""
-    cores = max(1, (os.cpu_count() or 4) // 2)
+    cores = int(os.environ.get("WILD_CONCURRENCY") or max(1, (os.cpu_count() or 4) // 2))
     print("Rendering animation (Remotion)...")
     _npx(f'remotion render src/index.ts Story "{raw}" --props="{pfile}" --concurrency={cores}{scale} --crf=18 --log=warn')
 
@@ -147,7 +161,8 @@ def do_anim(topic, preview=False):
     subprocess.run([FFMPEG, "-y", "-v", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", video], check=True)
     mids = [s["start"] + s["dur"] * 0.6 for s in scenes]
-    sheet = render.review_sheet(video, mids, os.path.join(work, "review.png"), [f"{i + 1}: {t:.1f}s" for i, t in enumerate(mids)])
+    sheet = render.review_sheet(video, mids, os.path.join(work, "review.png"), [f"{i + 1}: {t:.1f}s" for i, t in enumerate(mids)],
+                                safe=(SAFE_X, SAFE_TOP, FORMAT[0] - SAFE_X, SAFE_BOTTOM))
     if not preview:
         write_srt(segs, os.path.join(out, "subtitles.srt"))
         for i, th in enumerate(topic.get("thumbs", [None])[:2]):
@@ -162,5 +177,8 @@ def do_anim(topic, preview=False):
         thumbs = [os.path.join(out, f"thumbnail_{i + 1}.png") for i in range(2)]
         tc = text_check(video, scenes, thumbs, os.path.join(work, "text_check.png"))
         print(f"  format {size[0]}x{size[1]} (9:16) OK\n  text check: {tc}")
+    if not preview:
+        from . import upload
+        print(f"  upload pack: {upload.write(topic, out, total)}")
     print(f"{video} ({total:.1f}s)\n  review: {sheet}")
     return video, total

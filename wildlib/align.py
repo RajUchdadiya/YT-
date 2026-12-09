@@ -18,9 +18,13 @@ def transcribe(wav, lang="hi", size="small"):
     """Runs whisper in a separate process: its native libraries otherwise crash the later Remotion render."""
     import json, os, subprocess, sys
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    r = subprocess.run([sys.executable, "-m", "wildlib.align", os.path.abspath(wav), lang, size], capture_output=True,
-                       text=True, encoding="utf-8", cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       env=env)
+    run = lambda sz: subprocess.run([sys.executable, "-m", "wildlib.align", os.path.abspath(wav), lang, sz], capture_output=True,
+                                    text=True, encoding="utf-8", cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                    env=env)
+    r = run(size)
+    if r.returncode and "alloc" in r.stderr and size != "base":   # low RAM: the smaller model needs much less
+        print("  whisper ran out of memory, retrying with the smaller 'base' model")
+        r = run("base")
     if r.returncode:
         raise RuntimeError("whisper failed: " + r.stderr[-800:])
     return [tuple(x) for x in json.loads(r.stdout.strip().splitlines()[-1])]
@@ -32,6 +36,21 @@ def _transcribe_here(wav, lang, size):
         _MODEL[size] = WhisperModel(size, device="cpu", compute_type="int8")
     segs, _ = _MODEL[size].transcribe(wav, language=lang, word_timestamps=True, beam_size=5, vad_filter=False)
     return [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
+
+
+def script_start(script_words, heard, k=4):
+    """Index of the heard word where the script begins (0 if it begins at once).
+
+    Gemini TTS sometimes reads its style instructions aloud before the script, mostly when both are in
+    the same language (English). The script starts where at least k-1 of k heard words match its first words.
+    """
+    want = [_norm(w).lower() for w in script_words[:k]]
+    got = [_norm(w[0]).lower() for w in heard]
+    for i in range(len(got)):
+        hits = sum(1 for a, b in zip(want, got[i:i + k]) if a and a == b)
+        if hits >= min(k, len(want)) - 1:
+            return i
+    return 0
 
 
 def align(script_words, heard, total):
