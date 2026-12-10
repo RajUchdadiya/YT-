@@ -11,7 +11,6 @@ import {OCTOPUS_VISUALS} from './OctopusScenes';
 import {FROG_VISUALS} from './FrogScenes';
 import {FALCON_VISUALS} from './FalconScenes';
 import {SHRIMP_VISUALS} from './ShrimpScenes';
-import {DOLPHIN_VISUALS} from './DolphinScenes';
 import {EAGLE_VISUALS} from './EagleScenes';
 import {GHARIAL_VISUALS} from './GharialScenes';
 import {BAYA_VISUALS} from './BayaScenes';
@@ -210,4 +209,4 @@ export const Outro: React.FC<V> = ({f, sc}) => (
   </AbsoluteFill>
 );
 
-export const VISUALS: Record<string, React.FC<V>> = {...PENGUIN_VISUALS, ...DOG_VISUALS, ...BUTTERFLY_VISUALS, ...OCTOPUS_VISUALS, ...FROG_VISUALS, ...FALCON_VISUALS, ...SHRIMP_VISUALS, ...DOLPHIN_VISUALS, ...EAGLE_VISUALS, ...GHARIAL_VISUALS, ...BAYA_VISUALS, ...PURPLE_FROG_VISUALS, ...PRONGHORN_VISUALS, hook: Hook, intro: Intro, rain: Rain, map: MapScene, counter: Counter, calf: Calf, outro: Outro};
+export const VISUALS: Record<string, React.FC<V>> = {...PENGUIN_VISUALS, ...DOG_VISUALS, ...BUTTERFLY_VISUALS, ...OCTOPUS_VISUALS, ...FROG_VISUALS, ...FALCON_VISUALS, ...SHRIMP_VISUALS, ...EAGLE_VISUALS, ...GHARIAL_VISUALS, ...BAYA_VISUALS, ...PURPLE_FROG_VISUALS, ...PRONGHORN_VISUALS, hook: Hook, intro: Intro, rain: Rain, map: MapScene, counter: Counter, calf: Calf, outro: Outro};

@@ -92,6 +92,19 @@ def titles(topic):
     return out
 
 
+def instagram(topic):
+    """Instagram Reels caption for the Hindi page (owner's order 2026-12-10, Hindi only): the hook line, the
+    comment question and 3-5 hashtags (more no longer help on Instagram). Override with upload.instagram."""
+    up = topic.get("upload", {})
+    ig = up.get("instagram", {})
+    tags = ig.get("hashtags") or [h for h in title_tags(topic) if h != "#shorts"]
+    if "#jaanwarkeraaz" not in tags:
+        tags = tags[:4] + ["#jaanwarkeraaz"]
+    tags = tags[:5]
+    line = ig.get("caption") or up.get("titles", [""])[0].strip()
+    return f"{line}\n\n{up.get('pinned_comment', '')}\n\n{' '.join(tags)}"
+
+
 def _footage_credits(topic):
     """Credit lines for the real clips a hybrid topic uses (read from the fetch manifests in build/<slug>/media)."""
     import json
@@ -166,6 +179,23 @@ Upload `thumbnail_{thumb}.png`. For Shorts this option is sometimes only in the 
 {up['pinned_comment']}
 ```
 Reply to every comment in the first hour.
+"""
+    if lang == "hi":
+        md += f"""
+---
+
+# Instagram Reel (Hindi page)
+Post the same `{slug}.mp4` (no watermark) **1-2 hours after the YouTube upload**, same day.
+
+1. **New → Reel**, pick `{slug}.mp4`. Keep the original audio; don't add music.
+2. **Cover:** "Edit cover" → "Add from camera roll" → `thumbnail_{thumb}.png`
+3. **Caption** (copy all of it):
+```
+{instagram(topic)}
+```
+4. **Add location:** {up['location']}
+5. **Share to Facebook:** off. **Also share to feed:** on.
+6. After it goes live, pin the same comment question and reply to every comment in the first hour.
 """
     path = os.path.join(out, "upload.md")
     open(path, "w", encoding="utf-8").write(md)
