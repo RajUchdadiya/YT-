@@ -43,6 +43,12 @@ The owner's only measure is views and YouTube success. Learned from a strong dra
 ## Videos for other people (not our channels)
 When the owner asks for a video for someone else (e.g. a friend's script): don't add it to `topics/` or commit it. Put the topic file in `output/<slug>/_source/`, set `"external": true` (no 30-40 s cap, no upload pack; all other mandatory rules still apply), and put temporary scene code in `anim/src/parts/`, then move it to `_source/` and undo the `Visuals.tsx` import after rendering. Example: `output/hanuman_vs_bali/_source/` (2:32, 24 scenes, reusable vanara/Ravan/Brahma characters with IK poses).
 
+## HYBRID FORMAT (English channel test, 2026-12-10)
+Both 2D-cartoon English Shorts stalled at ~15% viewed (wood frog 15.1%, pistol shrimp 14.3%) even with the stronger hook, so the English channel now tests **hybrid** videos: real free-licensed footage for the hook and the big moments, our own animation for the explainer parts. Template: `topics/bald_eagle_en.json`.
+- Add `"queries"` (like the old footage format, with `"only": ["pixabay", "commons_video"]`), run `wild.py fetch topics/<slug>.json`, open `build/<slug>/candidates.png` and pick clips. A scene with `"clip": {"q", "pick", "start", "focus"}` plays that clip (cut, looped, cropped to 9:16 and muted by `_prep_clips` in `wildlib/anim.py`) under its `visual`, which is then a transparent overlay (e.g. `e_shade` = nothing, `e_count_*` = counter). `Footage.tsx` adds a dark band behind the title.
+- Sources: Pixabay (key in `.env`) and Wikimedia Commons. Pexels has paused new API keys (2026-12-10). **Never use a clip tagged "ai generated"** (`_prep_clips` refuses it); YouTube would need the altered-content label for realistic AI footage. `upload.py` writes every clip's credit, licence and page into credits.md.
+- Don't make a second video on an animal the channel already covered (e.g. pronghorn: `pronghorn_ghost_en`).
+
 ## CURRENT FORMAT (decided 2026-12-07): 2D animated Hindi Shorts
 This replaces the footage-based format below for new videos.
 - 2D flat-vector animation drawn in code (Remotion, `anim/`), style: dark warm backgrounds, glowing sun, particles, teal title card per scene, gold-border caption box (the only place the spoken words appear; no narration at the top) at the bottom. Original art only, so no copyright risk.

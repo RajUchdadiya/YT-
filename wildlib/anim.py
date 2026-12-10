@@ -101,6 +101,33 @@ def _npx(args, tries=3):
     raise RuntimeError("Remotion failed: " + args[:80])
 
 
+def _prep_clips(topic, segs, work, pub, slug):
+    """Hybrid videos: scenes with "clip": {"q": query, "pick": n, "start": s, "focus": x} play real, free-licensed
+    footage (Pixabay / Wikimedia Commons, fetched by `wild.py fetch`) under the scene's overlay drawing.
+    Each clip is cut to the scene length (looped if short), cropped to 9:16 around `focus` and made silent.
+    Returns {scene index: public path}. Credits are written by upload.py from the same manifests."""
+    from . import media
+    clips = {}
+    for i, (sg, sc) in enumerate(zip(segs, topic["scenes"])):
+        c = sc.get("clip")
+        if not c:
+            continue
+        items = media.fetch_query(c["q"], topic["queries"][c["q"]], os.path.join(work, "media"))
+        it = items[c.get("pick", 0)]
+        if "ai generated" in it.get("title", "").lower():
+            raise RuntimeError(f"scene {i + 1}: clip {c['q']}[{c.get('pick', 0)}] is AI-generated, pick another")
+        need = sg["dur"] + 1.2
+        fx = c.get("focus", 0.5)
+        dst = os.path.join(pub, f"clip_{i}.mp4")
+        vf = (f"scale=-2:1920:flags=lanczos,crop=1080:1920:'max(0,min(iw-1080,iw*{fx}-540))':0,"
+              f"scale=1080:1920,setsar=1,fps=30")
+        subprocess.run([FFMPEG, "-y", "-v", "error", "-stream_loop", "-1", "-ss", str(c.get("start", 0)), "-i", it["path"],
+                        "-t", f"{need:.2f}", "-vf", vf, "-an", "-c:v", "libx264", "-crf", "18", "-preset", "fast",
+                        "-pix_fmt", "yuv420p", dst], check=True)
+        clips[i] = f"{slug}/clip_{i}.mp4"
+    return clips
+
+
 def do_anim(topic, preview=False):
     slug = topic["slug"]
     work = os.path.join(ROOT, "build", slug); out = os.path.join(ROOT, "output", slug)
@@ -140,12 +167,14 @@ def do_anim(topic, preview=False):
         sfx.wind_loop(total, os.path.join(pub, "wind.wav"))
         drums = f"{slug}/wind.wav"
 
+    clips = _prep_clips(topic, segs, work, pub, slug)
     scenes = []
     for sg, sc in zip(segs, topic["scenes"]):
         scenes.append(dict(start=sg["start"], dur=sg["dur"], text=sc[lang], words=sg["words"],
                            title=sc.get("title"), sub=sc.get("sub"), visual=sc.get("visual", "outro"),
                            mood=sc.get("mood", "dusk"), highlight=sc.get("highlight", []),
-                           counter=sc.get("counter"), sfx=sc.get("sfx", [])))
+                           counter=sc.get("counter"), sfx=sc.get("sfx", []),
+                           clip=clips.get(len(scenes))))
     props = dict(total=round(total + 0.3, 2), voice=f"{slug}/voice.wav", music=f"{slug}/music.wav",
                  musicVol=st.get("music_vol", 0.22), drums=drums, scenes=scenes, thumb=topic.get("thumb"),
                  particles=st.get("particles", "ember"), captions=st.get("captions", lang != "hi"))  # Hindi channel: no on-screen subtitles (owner 2026-12-09)
@@ -182,6 +211,6 @@ def do_anim(topic, preview=False):
         print(f"  format {size[0]}x{size[1]} (9:16) OK\n  text check: {tc}")
     if not preview and not external:
         from . import upload
-        print(f"  upload pack: {upload.write(topic, out, total)}")
+        print(f"  upload pack: {upload.write(topic, out, total)}")  # also credits every real clip
     print(f"{video} ({total:.1f}s)\n  review: {sheet}")
     return video, total

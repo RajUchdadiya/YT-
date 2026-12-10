@@ -4,6 +4,7 @@ import {StoryProps} from './types';
 import {VISUALS} from './parts/Visuals';
 import {Particles, Vignette} from './parts/Scenery';
 import {TitleCard, CaptionBox} from './parts/Text';
+import {Footage} from './parts/Footage';
 
 const XF = 0.5; // crossfade seconds
 const HOOK = 0.45; // seconds of camera punch-in at the very start (stops the scroll)
@@ -28,6 +29,7 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
               {(f: number) => (
                 <>
                   <AbsoluteFill style={{transform: camera(i, f, len, fps)}}>
+                    {s.clip && <Footage src={s.clip} />}
                     <Vis f={f} dur={len} sc={s} fps={fps} />
                   </AbsoluteFill>
                   {i === 0 && <HookFlash f={f} fps={fps} />}

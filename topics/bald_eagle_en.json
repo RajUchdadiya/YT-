@@ -1,0 +1,285 @@
+{
+  "slug": "bald_eagle_en",
+  "format": "anim",
+  "lang": "en",
+  "channel": "en",
+  "style": {
+    "voice": {
+      "en": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "tone": "dramatic",
+    "music": "deep",
+    "music_vol": 0.18,
+    "drums": true,
+    "bpm": 96,
+    "particles": "none"
+  },
+  "title": {
+    "en": "America's bird almost vanished, and it wasn't even official until 2024"
+  },
+  "queries": {
+    "eagle_fly": {
+      "search": "bald eagle flying",
+      "must": [
+        "eagle"
+      ],
+      "only": [
+        "pixabay",
+        "commons_video"
+      ],
+      "commons_search": "Haliaeetus leucocephalus flight",
+      "n": 12
+    },
+    "eagle_perch": {
+      "search": "bald eagle",
+      "must": [
+        "eagle"
+      ],
+      "only": [
+        "pixabay",
+        "commons_video"
+      ],
+      "commons_search": "Haliaeetus leucocephalus",
+      "n": 12
+    },
+    "eagle_fish": {
+      "search": "eagle fishing",
+      "must": [
+        "eagle"
+      ],
+      "only": [
+        "pixabay"
+      ],
+      "n": 8
+    }
+  },
+  "scenes": [
+    {
+      "en": "This bird almost vanished from America forever. And the reason was hiding inside its eggs.",
+      "title": "ALMOST GONE",
+      "clip": {
+        "q": "eagle_fly",
+        "pick": 1,
+        "start": 0.0
+      },
+      "visual": "e_shade",
+      "mood": "day",
+      "intensity": 0.7,
+      "highlight": [
+        "vanished",
+        "forever",
+        "eggs"
+      ],
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "en": "By 1963, only about 417 nesting pairs were left in the lower 48 states.",
+      "title": "1963",
+      "sub": "Lower 48 states",
+      "clip": {
+        "q": "eagle_fly",
+        "pick": 6,
+        "start": 2.0
+      },
+      "visual": "e_count_low",
+      "mood": "day",
+      "intensity": 0.5,
+      "highlight": [
+        "1963",
+        "417",
+        "pairs"
+      ],
+      "counter": {
+        "to": 417,
+        "label": "NESTING PAIRS LEFT"
+      }
+    },
+    {
+      "en": "A pesticide called DDT got into the fish they ate. It made their eggshells so thin they cracked.",
+      "title": "THIN SHELLS",
+      "sub": "Poisoned by DDT",
+      "visual": "e_ddt",
+      "mood": "day",
+      "intensity": 0.6,
+      "highlight": [
+        "DDT",
+        "fish",
+        "thin",
+        "cracked"
+      ],
+      "sfx": [
+        [
+          2.2,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "en": "Then America did something bold. It banned DDT in 1972 and protected the eagle.",
+      "title": "THE BAN",
+      "sub": "DDT banned in 1972",
+      "clip": {
+        "q": "eagle_perch",
+        "pick": 1,
+        "start": 1.0
+      },
+      "visual": "e_shade",
+      "mood": "day",
+      "intensity": 0.75,
+      "highlight": [
+        "bold",
+        "banned",
+        "1972",
+        "protected"
+      ],
+      "sfx": [
+        [
+          0.0,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "en": "Today there are more than 316,000 bald eagles.",
+      "title": "THE COMEBACK",
+      "clip": {
+        "q": "eagle_fish",
+        "pick": 2,
+        "start": 0.0
+      },
+      "visual": "e_count_high",
+      "mood": "day",
+      "intensity": 0.9,
+      "highlight": [
+        "316,000",
+        "bald",
+        "eagles"
+      ],
+      "counter": {
+        "to": 316700,
+        "label": "BALD EAGLES TODAY"
+      },
+      "sfx": [
+        [
+          0.2,
+          "chime"
+        ]
+      ]
+    },
+    {
+      "en": "But here's the crazy part. It only became the official national bird in December 2024.",
+      "title": "OFFICIAL IN 2024?",
+      "sub": "Signed into law Dec 2024",
+      "clip": {
+        "q": "eagle_fly",
+        "pick": 8,
+        "start": 0.0
+      },
+      "visual": "e_shade",
+      "mood": "day",
+      "intensity": 1.0,
+      "highlight": [
+        "crazy",
+        "official",
+        "2024"
+      ],
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "en": "Eagle or turkey: who deserved it more? Follow for more wild animal secrets.",
+      "title": "EAGLE OR TURKEY?",
+      "sub": "Tell me in the comments",
+      "visual": "e_versus",
+      "mood": "day",
+      "intensity": 0.5,
+      "highlight": [
+        "Eagle",
+        "turkey",
+        "Follow"
+      ],
+      "pause": 0.8
+    }
+  ],
+  "thumbs": [
+    {
+      "title": "ALMOST GONE",
+      "sub": "America's bird nearly vanished",
+      "visual": "e_shade",
+      "mood": "day"
+    },
+    {
+      "title": "OFFICIAL IN 2024?",
+      "sub": "The bald eagle's secret",
+      "visual": "e_shade",
+      "mood": "day",
+      "scene": 5
+    }
+  ],
+  "sources": [
+    "https://www.fws.gov/species/bald-eagle-haliaeetus-leucocephalus",
+    "https://fws.gov/press-release/2021-03/americas-bald-eagle-population-continues-soar",
+    "https://abcbirds.org/news/bald-eagle-the-ultimate-endangered-species-act-success-story/",
+    "https://www.pbs.org/newshour/politics/biden-signs-bill-officially-anointing-bald-eagle-as-national-bird-of-u-s"
+  ],
+  "upload": {
+    "titles": [
+      "America's Bird Almost Vanished Forever 🦅",
+      "The Bald Eagle Wasn't Official Until 2024?!",
+      "How 417 Pairs Became 316,000 Eagles 🦅"
+    ],
+    "hashtags": [
+      "#BaldEagle",
+      "#Wildlife",
+      "#Shorts",
+      "#AnimalFacts",
+      "#America",
+      "#Birds",
+      "#Nature",
+      "#USA"
+    ],
+    "title_hashtags": [
+      "#shorts",
+      "#baldeagle",
+      "#animalfacts"
+    ],
+    "tags": [
+      "bald eagle",
+      "american bald eagle",
+      "national bird",
+      "bald eagle national bird 2024",
+      "bald eagle comeback",
+      "ddt",
+      "endangered species act",
+      "eagle facts",
+      "bird facts",
+      "animal facts",
+      "wildlife",
+      "amazing animals",
+      "usa",
+      "american history",
+      "conservation success",
+      "eagle vs turkey",
+      "benjamin franklin turkey",
+      "nature",
+      "shorts"
+    ],
+    "location": "United States",
+    "playlist": "Animal Comebacks",
+    "pinned_comment": "Eagle 🦅 or turkey 🦃: which one deserved to be America's national bird? Vote below 👇 Follow for more wild animal secrets!",
+    "thumbnail": 1
+  }
+}

@@ -92,6 +92,20 @@ def titles(topic):
     return out
 
 
+def _footage_credits(topic):
+    """Credit lines for the real clips a hybrid topic uses (read from the fetch manifests in build/<slug>/media)."""
+    import json
+    from .config import ROOT
+    out = []
+    for sc in topic.get("scenes", []):
+        c = sc.get("clip")
+        man = c and os.path.join(ROOT, "build", topic["slug"], "media", f"{c['q']}.json")
+        if man and os.path.exists(man):
+            it = json.load(open(man, encoding="utf-8"))["items"][c.get("pick", 0)]
+            out.append(f"{it['credit']} ({it['license']}): {it['page']}")
+    return sorted(set(out))
+
+
 def _sources(topic):
     """Fact sources, kept in credits.md. Shorts go up with no description (owner's choice 2026-12-09)."""
     # a source is a URL or a [note, URL] pair
@@ -136,7 +150,7 @@ Upload `thumbnail_{thumb}.png`. For Shorts this option is sometimes only in the 
 **No, it's not made for kids**
 
 ## 6. Show more
-- **Altered content:** No (cartoon animation, not realistic)
+- **Altered content:** No ({'real wildlife footage, not AI-made; the rest is cartoon animation' if any(s.get('clip') for s in topic['scenes']) else 'cartoon animation, not realistic'})
 - **Tags** (copy the line, {tl}/500 characters):
 ```
 {', '.join(up['tags'])}
@@ -162,6 +176,10 @@ Reply to every comment in the first hour.
                "- Music: original, generated in code. Sound effects: synthesised in code.\n"
                "- Fonts: Baloo 2 and Mukta (Google Fonts, SIL Open Font License).\n"
                "- Fact sources:\n" + _sources(topic) + "\n")
+    foot = _footage_credits(topic)
+    if foot:                              # hybrid video: credit every real clip (licence + page)
+        credits = credits.replace("No third-party images or footage.", "Real footage only where listed below.")
+        credits += "- Real footage (free licence, no AI-tagged clips):\n" + "".join(f"  - {c}\n" for c in foot)
     open(os.path.join(out, "credits.md"), "w", encoding="utf-8").write(credits)
     old = os.path.join(out, "youtube_metadata.md")
     if os.path.exists(old):
