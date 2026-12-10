@@ -1,0 +1,147 @@
+{
+  "slug": "baya_ghar_hi",
+  "format": "anim",
+  "lang": "hi",
+  "channel": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "tone": "funny",
+    "music": "wonder",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 100,
+    "particles": "none"
+  },
+  "title": {
+    "hi": "बया का घर: बीवी ने ठुकरा दिया",
+    "en": "The baya weaver's nest: rejected by the wife"
+  },
+  "scenes": [
+    {
+      "hi": "इस बेचारे ने चोंच से पूरा घर बुना, और मैडम ने एक नज़र में ठुकरा दिया! पर घर के अंदर ये कीचड़ क्यों?",
+      "title": "बीवी ने घर ठुकराया",
+      "visual": "by_hook",
+      "mood": "day",
+      "intensity": 0.8,
+      "highlight": ["चोंच", "घर", "ठुकरा", "कीचड़"],
+      "sfx": [[0.0, "impact"], [2.6, "impact"]]
+    },
+    {
+      "hi": "ये बया है। नर घास की पतली पट्टियाँ चीरता है, और सिर्फ़ चोंच से पूरा घर बुनता है।",
+      "title": "चोंच से बुनाई",
+      "sub": "घास की पट्टियाँ",
+      "visual": "by_weave",
+      "mood": "day",
+      "intensity": 0.6,
+      "highlight": ["बया", "पट्टियाँ", "चोंच"],
+      "sfx": [[0.5, "whoosh"]]
+    },
+    {
+      "hi": "आधा घर बनते ही वो उस पर लटककर पंख फड़फड़ाता है, मादा को बुलाने के लिए।",
+      "title": "आधा घर, पूरा शो",
+      "sub": "पंख फड़फड़ाओ, मादा बुलाओ",
+      "visual": "by_show",
+      "mood": "warm",
+      "intensity": 0.7,
+      "highlight": ["आधा", "पंख", "मादा"],
+      "sfx": [[1.0, "chime"]]
+    },
+    {
+      "hi": "और यहीं असली परीक्षा होती है। मादा अंदर घुसकर हर कोना चेक करती है। पसंद नहीं आया, तो नर नया घर बनाता है।",
+      "title": "मादा का इंस्पेक्शन",
+      "sub": "पसंद नहीं तो नया घर",
+      "visual": "by_inspect",
+      "mood": "day",
+      "intensity": 0.85,
+      "highlight": ["परीक्षा", "चेक", "नया"],
+      "sfx": [[0.0, "impact"], [3.0, "whoosh"]]
+    },
+    {
+      "hi": "अब कीचड़ का राज़। लोग कहते हैं बया इसमें जुगनू चिपकाता है, रोशनी के लिए।",
+      "title": "जुगनू वाली लाइट?",
+      "sub": "लोग ऐसा कहते हैं",
+      "visual": "by_myth",
+      "mood": "dusk",
+      "intensity": 0.7,
+      "highlight": ["कीचड़", "जुगनू", "रोशनी"],
+      "sfx": [[1.0, "chime"]]
+    },
+    {
+      "hi": "पर वैज्ञानिक मानते हैं कि ये कीचड़ घर को तेज़ हवा में संभालता है।",
+      "title": "असली वजह: हवा",
+      "sub": "वैज्ञानिकों का अंदाज़ा",
+      "visual": "by_wind",
+      "mood": "day",
+      "intensity": 0.8,
+      "highlight": ["वैज्ञानिक", "कीचड़", "हवा"],
+      "sfx": [[0.0, "whoosh"]]
+    },
+    {
+      "hi": "आप बताओ, घर बनाने में बेहतर कौन, बया या इंसान? ऐसे ही जानवरों के राज़ के लिए फ़ॉलो करो।",
+      "title": "बया या इंसान?",
+      "sub": "कमेंट में बताइए",
+      "visual": "by_outro",
+      "mood": "warm",
+      "intensity": 0.5,
+      "highlight": ["बया", "इंसान", "फ़ॉलो"],
+      "pause": 0.6
+    }
+  ],
+  "thumbs": [
+    {
+      "title": "बीवी ने घर ठुकराया",
+      "sub": "बया पक्षी का दर्द",
+      "visual": "by_hook",
+      "mood": "day"
+    },
+    {
+      "title": "जुगनू वाली लाइट?",
+      "sub": "बया के घर का राज़",
+      "visual": "by_myth",
+      "mood": "dusk"
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Baya_weaver",
+    "https://nparks.gov.sg/nparksbuzz/issue-16-vol-1-2013/conservation/baya-weavers-nature-s-amazing-architects",
+    "https://besgroup.org/?p=61087",
+    "https://indianbirds.in/pdfs/IB_15_6_PrakashETAL_StreakedWeaverNest.pdf"
+  ],
+  "upload": {
+    "titles": [
+      "Biwi Ne Ghar Thukra Diya! Baya Ki Kahani 🐦",
+      "Ye Pakshi Sirf Chonch Se Poora Ghar Bunta Hai 🐦",
+      "Baya Ke Ghar Mein Jugnu? Sach Kya Hai"
+    ],
+    "hashtags": ["#BayaWeaver", "#Baya", "#Shorts", "#JaanwarKeRaaz", "#Birds", "#Wildlife", "#AnimalFacts", "#India", "#BirdNest"],
+    "title_hashtags": ["#shorts", "#baya", "#bayaweaver"],
+    "tags": [
+      "baya weaver",
+      "baya pakshi",
+      "baya bird",
+      "baya ka ghonsla",
+      "weaver bird nest",
+      "bird nest india",
+      "baya weaver nest building",
+      "jugnu baya",
+      "baya weaver fireflies",
+      "ploceus philippinus",
+      "jaanwar ke raaz",
+      "janwaron ki kahani",
+      "animal facts hindi",
+      "birds of india",
+      "wildlife india",
+      "shorts"
+    ],
+    "location": "India",
+    "playlist": "भारत के जंगल की कहानियाँ",
+    "pinned_comment": "घर बनाने में बेहतर कौन? बया 🐦 या इंसान 🏠 एक शब्द में कमेंट करो 👇",
+    "thumbnail": 1
+  }
+}

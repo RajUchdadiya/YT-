@@ -1,0 +1,157 @@
+{
+  "slug": "purple_frog_hi",
+  "format": "anim",
+  "lang": "hi",
+  "channel": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "tone": "wonder",
+    "music": "deep",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 90,
+    "particles": "none"
+  },
+  "title": {
+    "hi": "साल भर ज़मीन के नीचे रहने वाला बैंगनी मेंढक",
+    "en": "The purple frog that lives underground all year"
+  },
+  "scenes": [
+    {
+      "hi": "ये मेंढक साल भर ज़मीन के नीचे रहता है। और इसके रिश्तेदार समुद्र पार रहते हैं। पर कैसे?",
+      "title": "साल भर ज़मीन में",
+      "visual": "pf_hook",
+      "mood": "day",
+      "intensity": 0.8,
+      "highlight": ["ज़मीन", "नीचे", "समुद्र", "कैसे"],
+      "sfx": [[0.0, "impact"], [0.3, "whoosh"]]
+    },
+    {
+      "hi": "ये है बैंगनी मेंढक। फूला हुआ शरीर, और सूअर जैसी नुकीली नाक।",
+      "title": "बैंगनी मेंढक",
+      "sub": "पश्चिमी घाट, भारत",
+      "visual": "pf_body",
+      "mood": "day",
+      "intensity": 0.55,
+      "highlight": ["बैंगनी", "फूला", "नाक"],
+      "sfx": [[0.4, "chime"]]
+    },
+    {
+      "hi": "इसी नाक से ये मिट्टी खोदता है, और नीचे दीमक खाता है।",
+      "title": "नाक से खुदाई",
+      "sub": "खाना: दीमक",
+      "visual": "pf_dig",
+      "mood": "day",
+      "intensity": 0.65,
+      "highlight": ["नाक", "खोदता", "दीमक"],
+      "sfx": [[2.2, "whoosh"]]
+    },
+    {
+      "hi": "पर साल में एक बार सब बदल जाता है। मानसून की बारिश में ये बस दो हफ्ते के लिए बाहर आता है।",
+      "title": "बस 2 हफ्ते बाहर",
+      "sub": "मानसून की बारिश में",
+      "visual": "pf_rain",
+      "mood": "rain",
+      "intensity": 0.85,
+      "highlight": ["बदल", "मानसून", "दो", "हफ्ते"],
+      "sfx": [[0.0, "impact"]]
+    },
+    {
+      "hi": "बरसाती पानी में अंडे देता है, और फिर वापस ज़मीन के अंदर।",
+      "title": "अंडे, फिर गायब",
+      "sub": "बरसाती पानी में",
+      "visual": "pf_eggs",
+      "mood": "day",
+      "intensity": 0.6,
+      "highlight": ["अंडे", "वापस"],
+      "sfx": [[2.0, "whoosh"]]
+    },
+    {
+      "hi": "अब जवाब। इसके सबसे करीबी रिश्तेदार भारत में नहीं, सेशेल्स द्वीपों पर मिलते हैं।",
+      "title": "रिश्तेदार: सेशेल्स",
+      "sub": "हिंद महासागर के द्वीप",
+      "visual": "pf_map",
+      "mood": "day",
+      "intensity": 0.8,
+      "highlight": ["जवाब", "रिश्तेदार", "सेशेल्स"],
+      "sfx": [[0.0, "impact"], [2.0, "chime"]]
+    },
+    {
+      "hi": "क्योंकि करोड़ों साल पहले ये ज़मीनें आपस में जुड़ी थीं, और फिर अलग हो गईं।",
+      "title": "कभी जुड़े थे",
+      "sub": "करोड़ों साल पुरानी कहानी",
+      "visual": "pf_drift",
+      "mood": "day",
+      "intensity": 1.0,
+      "highlight": ["करोड़ों", "जुड़ी", "अलग"],
+      "sfx": [[0.6, "whoosh"]]
+    },
+    {
+      "hi": "आपने इसके बारे में पहले सुना था, हाँ या ना? ऐसे ही जानवरों के राज़ के लिए फ़ॉलो करो।",
+      "title": "पहले सुना था?",
+      "sub": "हाँ या ना, कमेंट करो",
+      "visual": "pf_outro",
+      "mood": "warm",
+      "intensity": 0.5,
+      "highlight": ["हाँ", "ना", "फ़ॉलो"],
+      "pause": 0.6
+    }
+  ],
+  "thumbs": [
+    {
+      "title": "साल भर ज़मीन में",
+      "sub": "भारत का बैंगनी मेंढक",
+      "visual": "pf_hook",
+      "mood": "day"
+    },
+    {
+      "title": "रिश्तेदार: सेशेल्स",
+      "sub": "समुद्र पार का परिवार",
+      "visual": "pf_map",
+      "mood": "day"
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Purple_frog",
+    "https://amphibiaweb.org/species/6197",
+    "https://www.edgeofexistence.org/species/purple-frog/",
+    "https://www.nationalgeographic.com/animals/article/purple-frog-new-species-discovery-india-monsoon"
+  ],
+  "upload": {
+    "titles": [
+      "Saal Bhar Zameen Ke Neeche Rehne Wala Mendhak 🐸",
+      "Is Mendhak Ke Rishtedaar Samundar Paar Hain 🐸",
+      "Bharat Ka Baingani Mendhak: Bas 2 Hafte Bahar"
+    ],
+    "hashtags": ["#PurpleFrog", "#WesternGhats", "#Shorts", "#JaanwarKeRaaz", "#Frog", "#Wildlife", "#AnimalFacts", "#India", "#Kerala"],
+    "title_hashtags": ["#shorts", "#purplefrog", "#westernghats"],
+    "tags": [
+      "purple frog",
+      "baingani mendhak",
+      "mahabali frog",
+      "pignose frog",
+      "underground frog",
+      "frog india",
+      "western ghats",
+      "nasikabatrachus sahyadrensis",
+      "seychelles frog",
+      "mendhak",
+      "monsoon frog",
+      "jaanwar ke raaz",
+      "janwaron ki kahani",
+      "animal facts hindi",
+      "wildlife india",
+      "shorts"
+    ],
+    "location": "Western Ghats, Kerala, India",
+    "playlist": "भारत के जंगल की कहानियाँ",
+    "pinned_comment": "आपने बैंगनी मेंढक के बारे में पहले सुना था? हाँ या ना 👇🐸",
+    "thumbnail": 1
+  }
+}

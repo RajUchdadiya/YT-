@@ -1,0 +1,161 @@
+{
+  "slug": "gharial_papa_hi",
+  "format": "anim",
+  "lang": "hi",
+  "channel": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "tone": "wonder",
+    "music": "wonder",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 94,
+    "particles": "none"
+  },
+  "title": {
+    "hi": "घड़ियाल पापा की पीठ पर 100 बच्चे",
+    "en": "A gharial dad with 100 babies on his back"
+  },
+  "scenes": [
+    {
+      "hi": "इस पापा की पीठ पर सौ से ज़्यादा बच्चे! पर इन्हें मुँह में क्यों नहीं उठाया?",
+      "title": "पीठ पर 100 बच्चे",
+      "visual": "gh_hook",
+      "mood": "day",
+      "intensity": 0.8,
+      "highlight": ["पापा", "सौ", "बच्चे", "क्यों"],
+      "sfx": [[0.0, "impact"], [0.3, "whoosh"]]
+    },
+    {
+      "hi": "लोग इसे मगरमच्छ समझते हैं, पर ये घड़ियाल है।",
+      "title": "मगर नहीं, घड़ियाल",
+      "sub": "चंबल नदी का शिकारी",
+      "visual": "gh_notcroc",
+      "mood": "day",
+      "intensity": 0.6,
+      "highlight": ["मगरमच्छ", "घड़ियाल"],
+      "sfx": [[0.9, "impact"]]
+    },
+    {
+      "hi": "इसका मुँह बहुत पतला है, बस मछली पकड़ने के लिए।",
+      "title": "पतला मुँह",
+      "sub": "मछली पकड़ने की मशीन",
+      "visual": "gh_fish",
+      "mood": "day",
+      "intensity": 0.6,
+      "highlight": ["पतला", "मछली"],
+      "sfx": [[1.2, "whoosh"]]
+    },
+    {
+      "hi": "और यहीं कहानी पलटती है। नर की नाक पर एक घड़ा उग आता है।",
+      "title": "नाक पर घड़ा!",
+      "sub": "सिर्फ़ नर घड़ियाल के",
+      "visual": "gh_ghara",
+      "mood": "sunrise",
+      "intensity": 0.85,
+      "highlight": ["पलटती", "नाक", "घड़ा"],
+      "sfx": [[0.0, "impact"], [1.6, "chime"]]
+    },
+    {
+      "hi": "इसी घड़े से वो भिनभिनाकर मादा को बुलाता है। और इसी से नाम पड़ा, घड़ियाल।",
+      "title": "घड़ा से घड़ियाल",
+      "sub": "नाम का असली राज़",
+      "visual": "gh_buzz",
+      "mood": "day",
+      "intensity": 0.75,
+      "highlight": ["भिनभिनाकर", "मादा", "घड़ियाल"],
+      "sfx": [[2.4, "chime"]]
+    },
+    {
+      "hi": "अब जवाब। पतले मुँह में बच्चे आते नहीं, तो पापा उन्हें पीठ पर बिठाकर बचाता है।",
+      "title": "इसलिए पीठ पर",
+      "sub": "पापा का पहरा",
+      "visual": "gh_back",
+      "mood": "day",
+      "intensity": 0.8,
+      "highlight": ["जवाब", "पापा", "पीठ"],
+      "sfx": [[0.0, "whoosh"]]
+    },
+    {
+      "hi": "दुनिया के लगभग अस्सी प्रतिशत घड़ियाल बस चंबल में बचे हैं।",
+      "title": "बस चंबल में",
+      "sub": "दुनिया के ज़्यादातर घड़ियाल",
+      "visual": "gh_count",
+      "mood": "sunset",
+      "intensity": 1.0,
+      "highlight": ["अस्सी", "प्रतिशत", "चंबल"],
+      "counter": {"to": 80, "label": "घड़ियाल सिर्फ़ चंबल में"},
+      "sfx": [[0.0, "impact"]]
+    },
+    {
+      "hi": "बच्चे पालने में बेहतर कौन, घड़ियाल पापा या मगर मम्मी? ऐसे ही जानवरों के राज़ के लिए फ़ॉलो करो।",
+      "title": "पापा या मम्मी?",
+      "sub": "कमेंट में बताइए",
+      "visual": "gh_outro",
+      "mood": "sunset",
+      "intensity": 0.5,
+      "highlight": ["पापा", "मम्मी", "फ़ॉलो"],
+      "pause": 0.6
+    }
+  ],
+  "thumbs": [
+    {
+      "title": "पीठ पर 100 बच्चे",
+      "sub": "घड़ियाल पापा",
+      "visual": "gh_hook",
+      "mood": "day"
+    },
+    {
+      "title": "नाक पर घड़ा!",
+      "sub": "इसी से नाम पड़ा घड़ियाल",
+      "visual": "gh_ghara",
+      "mood": "sunrise"
+    }
+  ],
+  "sources": [
+    "https://www.livescience.com/gharial-crocodile-papa-photo.html",
+    "https://petapixel.com/2022/05/15/crocodile-dad-gives-over-100-babies-a-ride-on-his-back/",
+    "https://www.livescience.com/animals/alligators-crocodiles/gharial-the-prehistoric-crocodilian-that-buzzes-and-blows-bubbles-to-find-a-mate",
+    "https://nationalzoo.si.edu/animals/gharial",
+    "https://en.wikipedia.org/wiki/Gharial",
+    "https://www.sanctuarynaturefoundation.org/article/gharials:-living-on-the-riverine-edge"
+  ],
+  "upload": {
+    "titles": [
+      "Is Papa Ki Peeth Par 100 Bachche 🐊",
+      "Naak Par Ghada? Isi Se Naam Pada Ghariyal",
+      "Magar Nahi, Ghariyal: Chambal Ka Anokha Papa 🐊"
+    ],
+    "hashtags": ["#Gharial", "#Chambal", "#Shorts", "#JaanwarKeRaaz", "#Ghariyal", "#Wildlife", "#AnimalFacts", "#India", "#MadhyaPradesh"],
+    "title_hashtags": ["#shorts", "#gharial", "#chambal"],
+    "tags": [
+      "gharial",
+      "ghariyal",
+      "gharial babies",
+      "gharial papa",
+      "gharial ghara",
+      "magarmachh",
+      "crocodile india",
+      "gharial vs crocodile",
+      "chambal river",
+      "national chambal sanctuary",
+      "chambal gharial",
+      "gavialis gangeticus",
+      "jaanwar ke raaz",
+      "janwaron ki kahani",
+      "animal facts hindi",
+      "wildlife india",
+      "shorts"
+    ],
+    "location": "National Chambal Sanctuary, Morena, Madhya Pradesh, India",
+    "playlist": "भारत के जंगल की कहानियाँ",
+    "pinned_comment": "बच्चे पालने में बेहतर कौन? घड़ियाल पापा 🐊 या मगर मम्मी 🐊 कमेंट में एक शब्द लिखो 👇",
+    "thumbnail": 1
+  }
+}
