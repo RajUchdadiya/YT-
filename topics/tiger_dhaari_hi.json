@@ -1,0 +1,147 @@
+{
+  "slug": "tiger_dhaari_hi",
+  "format": "anim",
+  "lang": "hi",
+  "channel": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "tone": "dramatic",
+    "music": "deep",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 100,
+    "particles": "none"
+  },
+  "title": {
+    "hi": "टाइगर की चमड़ी पर भी धारियाँ, और नारंगी रंग का राज़",
+    "en": "A tiger's skin is striped too, and the secret of its orange coat"
+  },
+  "scenes": [
+    {
+      "hi": "टाइगर की धारियाँ सिर्फ़ बालों पर नहीं, चमड़ी पर भी होती हैं! पर असली राज़ तो उसके नारंगी रंग में छुपा है।",
+      "title": "Chamdi Par Bhi Dhaari!",
+      "visual": "tg_hook",
+      "mood": "day",
+      "intensity": 0.95,
+      "sfx": [[0.0, "impact"], [0.3, "whoosh"]]
+    },
+    {
+      "hi": "बाल हटाओ, तो नीचे चमड़ी पर भी वही धारियाँ दिखती हैं।",
+      "title": "Baal Hatao, Dhaari Wahi",
+      "visual": "tg_skin",
+      "mood": "day",
+      "intensity": 0.65,
+      "sfx": [[0.2, "whoosh"]]
+    },
+    {
+      "hi": "और हर टाइगर की धारियाँ अलग होती हैं, बिल्कुल आपके फ़िंगरप्रिंट जैसी।",
+      "title": "Tiger Ka Fingerprint",
+      "visual": "tg_print",
+      "mood": "day",
+      "intensity": 0.7,
+      "sfx": [[0.1, "whoosh"]]
+    },
+    {
+      "hi": "भारत के जंगल-कैमरे इन्हीं धारियों से हर टाइगर को पहचानते हैं!",
+      "title": "Camera Ne Pehchana",
+      "visual": "tg_camera",
+      "mood": "day",
+      "intensity": 0.8,
+      "counter": {"to": 3080, "label": "Tiger Pehchane (2022)"},
+      "sfx": [[0.9, "impact"]]
+    },
+    {
+      "hi": "लेकिन यहीं कहानी पलटती है। हरे जंगल में ये नारंगी जानवर छुपता कैसे है?",
+      "title": "Narangi Kyun?",
+      "visual": "tg_twist",
+      "mood": "day",
+      "intensity": 0.95,
+      "fg": "grass",
+      "sfx": [[0.0, "impact"]]
+    },
+    {
+      "hi": "क्योंकि हिरण लाल और नारंगी रंग ठीक से देख ही नहीं पाता।",
+      "title": "Hiran Ki Aankh",
+      "visual": "tg_eye",
+      "mood": "day",
+      "intensity": 0.75,
+      "sfx": [[0.3, "chime"]]
+    },
+    {
+      "hi": "हिरण को टाइगर लगभग घास जैसा हरा दिखता है, धारियों के साथ बिल्कुल गायब!",
+      "title": "Hiran Ko Hara Dikhta",
+      "visual": "tg_green",
+      "mood": "day",
+      "intensity": 1.0,
+      "sfx": [[0.0, "whoosh"], [1.2, "chime"]]
+    },
+    {
+      "hi": "आपको ये पता था, हाँ या ना? ऐसे ही जानवरों के राज़ के लिए फ़ॉलो करो।",
+      "title": "Pata Tha? Haan Ya Naa",
+      "sub": "Comment Mein Bataiye",
+      "visual": "tg_outro",
+      "mood": "sunset",
+      "intensity": 0.5,
+      "pause": 0.6
+    }
+  ],
+  "sources": [
+    "https://wwf.ca/stories/19-amazing-tiger-facts-global-tiger-day/",
+    "https://www.livescience.com/why-are-tigers-orange",
+    "https://royalsocietypublishing.org/doi/10.1098/rsif.2019.0183",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=1943922",
+    "https://www.downtoearth.org.in/wildlife-biodiversity/why-do-tigers-have-stripes--74393"
+  ],
+  "upload": {
+    "titles": [
+      "Tiger Ki Chamdi Par Bhi Dhaariyaan 🐯",
+      "Hiran Ko Tiger Hara Dikhta Hai! Sach Jaano",
+      "Har Tiger Ka Apna Fingerprint: Dhaari Ka Raaz"
+    ],
+    "hashtags": [
+      "#Tiger",
+      "#Baagh",
+      "#JaanwarKeRaaz",
+      "#Ranthambore",
+      "#SaveTigers",
+      "#Wildlife",
+      "#AnimalFacts",
+      "#India"
+    ],
+    "title_hashtags": [
+      "#shorts",
+      "#tiger",
+      "#baagh"
+    ],
+    "tags": [
+      "tiger",
+      "baagh",
+      "bengal tiger",
+      "tiger stripes",
+      "tiger ki dhaariyan",
+      "tiger skin stripes",
+      "why are tigers orange",
+      "tiger orange deer green",
+      "hiran ko rang nahi dikhta",
+      "tiger fingerprint",
+      "camera trap tiger",
+      "tiger census india",
+      "ranthambore",
+      "jaanwar ke raaz",
+      "janwaron ki kahani",
+      "animal facts hindi",
+      "wildlife india",
+      "shorts"
+    ],
+    "location": "Ranthambore National Park, Rajasthan, India",
+    "playlist": "भारत के जंगल की कहानियाँ",
+    "pinned_comment": "आपको ये पहले से पता था? हाँ ✅ या ना ❌ कमेंट में एक शब्द लिखो 👇",
+    "thumbnail": 1
+  }
+}

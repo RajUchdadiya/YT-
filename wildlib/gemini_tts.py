@@ -31,7 +31,7 @@ def synth(text, voice="Charon", style="", model=DEFAULT_MODEL, tries=4):
             part = r["candidates"][0]["content"]["parts"][0]
             return base64.b64decode(part["inlineData"]["data"])
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}: {e.read()[:300].decode('utf-8', 'replace')}"
+            last = f"HTTP {e.code}: {e.read()[:2000].decode('utf-8', 'replace')}"
             if e.code not in (429, 500, 503):
                 break
         except Exception as e:  # network hiccup / empty answer

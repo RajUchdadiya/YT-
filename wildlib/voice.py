@@ -1,5 +1,5 @@
 """AI voiceover with per-word timings (edge-tts neural voices)."""
-import asyncio, hashlib, json, os, subprocess, wave
+import asyncio, hashlib, json, os, shutil, subprocess, wave
 import numpy as np
 import edge_tts
 from .config import FFMPEG, SR, PAUSE, LANGS
@@ -198,6 +198,7 @@ def _narrate_gemini(topic, lang, work, cfg):
         i0 = align.script_start(tokens, heard)
         if i0 > 0:                                    # the model read the instructions first: cut them off
             cut = max(0.0, heard[i0][1] - 0.08)
+            shutil.copy(raw, raw + ".orig.wav")       # keep the full take: a wrong cut must never lose the voice
             tmp = raw + ".cut.wav"
             subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{cut:.3f}", "-i", raw, tmp], check=True)
             os.replace(tmp, raw)

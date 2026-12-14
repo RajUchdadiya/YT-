@@ -73,7 +73,8 @@ export const TitleCard: React.FC<{title: string; sub?: string; f: number; y?: nu
     <AbsoluteFill style={{top: y, height: 'auto', alignItems: 'center', fontFamily: FONT, opacity: op}}>
       <div style={{
         ...gradientTitle(tSize), transform: `scale(${instant ? 0.85 + 0.15 * k : 0.7 + 0.3 * k})`,
-        filter: 'drop-shadow(0 0 22px rgba(94,224,200,0.45)) drop-shadow(0 6px 0 rgba(0,0,0,0.55))',
+        // dark halo (was a teal glow): teal on a blue sky was hard to read; size/position unchanged (locked)
+        filter: 'drop-shadow(0 0 3px rgba(0,0,0,0.85)) drop-shadow(0 0 16px rgba(0,0,0,0.45)) drop-shadow(0 6px 0 rgba(0,0,0,0.55))',
       }}>{title}</div>
       {sub && (
         <div style={{

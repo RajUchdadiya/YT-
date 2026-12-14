@@ -1,0 +1,145 @@
+{
+  "slug": "oont_koobad_hi",
+  "format": "anim",
+  "lang": "hi",
+  "channel": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "tone": "wonder",
+    "music": "wonder",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 96,
+    "particles": "none"
+  },
+  "title": {
+    "hi": "ऊँट के कूबड़ में पानी नहीं, तो फिर क्या?",
+    "en": "A camel's hump holds no water, so what's inside?"
+  },
+  "scenes": [
+    {
+      "hi": "ऊँट के कूबड़ में एक बूँद पानी नहीं होता! तो फिर ये रेगिस्तान में ज़िंदा कैसे रहता है?",
+      "title": "Paani Nahi Hai!",
+      "visual": "cm_hook",
+      "mood": "day",
+      "intensity": 0.9,
+      "sfx": [[0.0, "impact"], [0.4, "whoosh"]]
+    },
+    {
+      "hi": "सब सोचते हैं कि कूबड़ पानी की टंकी है।",
+      "title": "Paani Ki Tanki?",
+      "visual": "cm_tank",
+      "mood": "day",
+      "intensity": 0.6,
+      "sfx": [[0.9, "impact"]]
+    },
+    {
+      "hi": "सच ये है कि इसमें चर्बी भरी होती है, यानी खाने का स्टॉक।",
+      "title": "Asal Mein Charbi",
+      "visual": "cm_fat",
+      "mood": "day",
+      "intensity": 0.7,
+      "sfx": [[0.2, "whoosh"]]
+    },
+    {
+      "hi": "खाना न मिले तो चर्बी घटती है, और कूबड़ ढीला होकर लटक जाता है!",
+      "title": "Koobad Latak Gaya",
+      "visual": "cm_flop",
+      "mood": "day",
+      "intensity": 0.7,
+      "fg": "rocks"
+    },
+    {
+      "hi": "लेकिन यहीं कहानी पलटती है। असली जादू इसके खून में छुपा है।",
+      "title": "Asli Jaadu: Khoon",
+      "visual": "cm_blood",
+      "mood": "day",
+      "intensity": 0.95,
+      "sfx": [[0.0, "impact"]]
+    },
+    {
+      "hi": "इसके खून के सेल अंडे जैसे लंबे होते हैं, जो पानी से फूल जाते हैं पर फटते नहीं।",
+      "title": "Ande Jaise Cell",
+      "visual": "cm_cells",
+      "mood": "day",
+      "intensity": 0.75,
+      "sfx": [[0.3, "chime"]]
+    },
+    {
+      "hi": "इसीलिए प्यासा ऊँट सिर्फ़ तेरह मिनट में सौ लीटर से ज़्यादा पानी पी जाता है!",
+      "title": "Gat Gat Gat!",
+      "visual": "cm_drink",
+      "mood": "day",
+      "intensity": 1.0,
+      "counter": {"to": 100, "label": "Litre, Sirf 13 Minute"},
+      "sfx": [[0.0, "impact"]]
+    },
+    {
+      "hi": "आप क्या सोचते थे, पानी या चर्बी? ऐसे ही जानवरों के राज़ के लिए फ़ॉलो करो।",
+      "title": "Paani Ya Charbi?",
+      "sub": "Comment Mein Bataiye",
+      "visual": "cm_outro",
+      "mood": "sunset",
+      "intensity": 0.5,
+      "pause": 0.6
+    }
+  ],
+  "sources": [
+    "https://www.britannica.com/story/do-camels-store-water-in-their-humps",
+    "https://www.loc.gov/everyday-mysteries/zoology/item/how-much-water-does-a-camels-hump-hold/",
+    "https://www.livescience.com/32366-why-do-camels-have-humps.html",
+    "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+    "https://www.nature.com/articles/200272a0.pdf"
+  ],
+  "upload": {
+    "titles": [
+      "Oont Ke Koobad Mein Paani Nahi Hota 🐪",
+      "Koobad Mein Paani Ya Charbi? Sach Jaano",
+      "100 Litre 13 Minute Mein: Oont Ka Raaz"
+    ],
+    "hashtags": [
+      "#Oont",
+      "#Camel",
+      "#JaanwarKeRaaz",
+      "#Rajasthan",
+      "#Thar",
+      "#Wildlife",
+      "#AnimalFacts",
+      "#India"
+    ],
+    "title_hashtags": [
+      "#shorts",
+      "#camel",
+      "#oont"
+    ],
+    "tags": [
+      "camel",
+      "oont",
+      "camel hump",
+      "oont ka koobad",
+      "camel hump water myth",
+      "koobad mein kya hota hai",
+      "camel facts",
+      "dromedary camel",
+      "thar desert",
+      "rajasthan",
+      "jaisalmer",
+      "registaan ka jahaz",
+      "jaanwar ke raaz",
+      "janwaron ki kahani",
+      "animal facts hindi",
+      "wildlife india",
+      "shorts"
+    ],
+    "location": "Thar Desert, Jaisalmer, Rajasthan, India",
+    "playlist": "भारत के जंगल की कहानियाँ",
+    "pinned_comment": "आप क्या सोचते थे? पानी 💧 या चर्बी 🟡 कमेंट में एक शब्द लिखो 👇",
+    "thumbnail": 1
+  }
+}

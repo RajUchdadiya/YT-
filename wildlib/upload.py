@@ -1,8 +1,8 @@
 """Upload pack for every video: output/<slug>/upload.md (owner's standing order, 2026-12-08).
 
 Everything the owner pastes into YouTube Studio, in one file, in Studio's order: channel, schedule time,
-titles, thumbnail, playlist, audience, tags, location, category, language, subtitles,
-pinned comment. YouTube's limits are checked here so nothing gets rejected or silently cut.
+titles, playlist, audience, tags, location, category, language, pinned comment, Instagram Reel.
+Only <slug>.mp4 + upload.md are delivered (owner 2026-12-11): no thumbnails, credits.md or subtitles.srt. YouTube's limits are checked here so nothing gets rejected or silently cut.
 
 Topic JSON needs an "upload" block:
   "upload": {
@@ -11,8 +11,7 @@ Topic JSON needs an "upload" block:
     "tags": ["octopus", "deep sea", ...],
     "location": "Monterey Canyon, California, USA",         # where the story happened
     "playlist": "Ocean Weirdos",
-    "pinned_comment": "Would you wait 53 months for anything? 👇",
-    "thumbnail": 1                                          # which thumbnail_N.png to use
+    "pinned_comment": "Would you wait 53 months for anything? 👇"
   }
 """
 import os
@@ -93,13 +92,14 @@ def titles(topic):
 
 
 def instagram(topic):
-    """Instagram Reels caption for the Hindi page (owner's order 2026-12-10, Hindi only): the hook line, the
+    """Instagram Reels caption (Hindi page 2026-12-10, English page too since 2026-12-11): the hook line, the
     comment question and 3-5 hashtags (more no longer help on Instagram). Override with upload.instagram."""
     up = topic.get("upload", {})
     ig = up.get("instagram", {})
     tags = ig.get("hashtags") or [h for h in title_tags(topic) if h != "#shorts"]
-    if "#jaanwarkeraaz" not in tags:
-        tags = tags[:4] + ["#jaanwarkeraaz"]
+    series = "#jaanwarkeraaz" if topic.get("lang", "hi") == "hi" else "#unbelievablywild"
+    if series not in tags:
+        tags = tags[:4] + [series]
     tags = tags[:5]
     line = ig.get("caption") or up.get("titles", [""])[0].strip()
     return f"{line}\n\n{up.get('pinned_comment', '')}\n\n{' '.join(tags)}"
@@ -120,23 +120,26 @@ def _footage_credits(topic):
 
 
 def _sources(topic):
-    """Fact sources, kept in credits.md. Shorts go up with no description (owner's choice 2026-12-09)."""
+    """Fact sources, listed at the end of upload.md. Shorts go up with no description (owner's choice 2026-12-09)."""
     # a source is a URL or a [note, URL] pair
     return "\n".join(f"  - {s[-1] if isinstance(s, (list, tuple)) else s}" for s in topic.get("sources", []))
 
 
 def write(topic, out, total=None):
-    """Writes out/upload.md and out/credits.md. Returns the path, or raises if a YouTube limit is broken."""
+    """Writes out/upload.md (the only file next to the mp4). Returns the path, or raises if a YouTube limit is broken."""
     errs = check(topic)
     if errs:
         raise RuntimeError("upload pack: " + "; ".join(errs))
     slug, lang = topic["slug"], topic.get("lang", "hi")
     up, ch = topic["upload"], CHANNELS[lang]
-    thumb = up.get("thumbnail", 1)
     length = f"{total:.0f} s, " if total else ""
     tlist = "\n".join(f"{i + 1}. {t}  ({ylen(t)}/100 chars){'  ⭐ recommended' if i == 0 else ''}"
                       for i, t in enumerate(titles(topic)))
     tl = _tags_len(up["tags"])
+    foot = _footage_credits(topic)                   # hybrid: real clips; CC BY / BY-SA ones must be credited
+    by = [c for c in foot if re.search(r"\bCC[- ]?BY\b", c, re.I)]
+    cc_note = (" **Except:** this video uses CC BY footage, so paste these lines as the description:\n```\n"
+               + "\n".join(by) + "\n```") if by else ""
     md = f"""# Upload pack: {slug}
 
 | | |
@@ -144,17 +147,16 @@ def write(topic, out, total=None):
 | **Channel** | {ch['name']} |
 | **Schedule** | **{ch['time']}** (Visibility → Schedule, time zone India) |
 | **Video file** | `{slug}.mp4` ({length}9:16, 1080x1920) |
-| **Thumbnail** | `thumbnail_{thumb}.png` (other option: `thumbnail_{2 if thumb == 1 else 1}.png`) |
 | **📍 Location** | **{up['location']}** (Studio: Show more → Video location, type it and pick the match; in the mobile app: Add location) |
 
 ## 1. Title (copy the ⭐ one, hashtags included)
 {tlist}
 
 ## 2. Description
-Leave it empty. Shorts don't need one (owner's choice). Fact sources are in `credits.md`.
+Leave it empty. Shorts don't need one (owner's choice).{cc_note}
 
 ## 3. Thumbnail
-Upload `thumbnail_{thumb}.png`. For Shorts this option is sometimes only in the YouTube mobile app; if neither shows it, skip it.
+Skip it. YouTube picks the frame for Shorts.
 
 ## 4. Playlist
 {up['playlist']}
@@ -169,7 +171,7 @@ Upload `thumbnail_{thumb}.png`. For Shorts this option is sometimes only in the 
 {', '.join(up['tags'])}
 ```
 - **Language:** {ch['lang']}
-- **Captions:** {'None: the Hindi channel has no subtitles' if lang == 'hi' else 'Subtitles → Upload file → With timing → `subtitles.srt`'}
+- **Captions:** Skip ({'the Hindi channel has no subtitles' if lang == 'hi' else 'the words are already on screen'})
 - **Video location:** {up['location']}
 - **Category:** Education
 - **Comments:** On
@@ -180,15 +182,14 @@ Upload `thumbnail_{thumb}.png`. For Shorts this option is sometimes only in the 
 ```
 Reply to every comment in the first hour.
 """
-    if lang == "hi":
-        md += f"""
+    md += f"""
 ---
 
-# Instagram Reel (Hindi page)
+# Instagram Reel ({'Hindi' if lang == 'hi' else 'English'} page)
 Post the same `{slug}.mp4` (no watermark) **1-2 hours after the YouTube upload**, same day.
 
 1. **New → Reel**, pick `{slug}.mp4`. Keep the original audio; don't add music.
-2. **Cover:** "Edit cover" → "Add from camera roll" → `thumbnail_{thumb}.png`
+2. **Cover:** "Edit cover" → slide to the first second (the hook frame with the big title)
 3. **Caption** (copy all of it):
 ```
 {instagram(topic)}
@@ -197,21 +198,13 @@ Post the same `{slug}.mp4` (no watermark) **1-2 hours after the YouTube upload**
 5. **Share to Facebook:** off. **Also share to feed:** on.
 6. After it goes live, pin the same comment question and reply to every comment in the first hour.
 """
+    if foot:
+        md += "\n---\n\n# Footage credits\n" + "".join(f"- {c}\n" for c in foot)
+    if topic.get("sources"):
+        md += "\n---\n\n# Fact sources (in case a comment asks)\n" + _sources(topic).replace("  - ", "- ") + "\n"
     path = os.path.join(out, "upload.md")
     open(path, "w", encoding="utf-8").write(md)
-    voice = topic.get("style", {}).get("voice", {}).get(lang, {})
-    credits = (f"# Credits: {slug}\n"
-               "- Animation and character art: original, drawn in code (React/SVG with Remotion). No third-party images or footage.\n"
-               f"- Voice: Google Gemini TTS, voice \"{voice.get('voice', 'Algenib')}\", whole script in one take.\n"
-               "- Music: original, generated in code. Sound effects: synthesised in code.\n"
-               "- Fonts: Baloo 2 and Mukta (Google Fonts, SIL Open Font License).\n"
-               "- Fact sources:\n" + _sources(topic) + "\n")
-    foot = _footage_credits(topic)
-    if foot:                              # hybrid video: credit every real clip (licence + page)
-        credits = credits.replace("No third-party images or footage.", "Real footage only where listed below.")
-        credits += "- Real footage (free licence, no AI-tagged clips):\n" + "".join(f"  - {c}\n" for c in foot)
-    open(os.path.join(out, "credits.md"), "w", encoding="utf-8").write(credits)
-    old = os.path.join(out, "youtube_metadata.md")
-    if os.path.exists(old):
-        os.remove(old)          # replaced by upload.md
+    for f in ("youtube_metadata.md", "credits.md", "subtitles.srt", "thumbnail_1.png", "thumbnail_2.png"):
+        if os.path.exists(os.path.join(out, f)):
+            os.remove(os.path.join(out, f))  # owner 2026-12-11: only the mp4 and upload.md
     return path

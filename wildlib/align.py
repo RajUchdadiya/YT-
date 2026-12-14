@@ -14,7 +14,34 @@ def _norm(s):
     return "".join(ch for ch in s if (ch.isalnum() or "ऀ" <= ch <= "ॿ") and ch not in "।॥़")
 
 
+CHUNK = 30.0  # seconds; longer takes drift (makaradhwaj_janm 2:26, 2026-12-11: ~5 s late over 68-82 s, 25 min run)
+
+
 def transcribe(wav, lang="hi", size="small"):
+    """Word timings. A long take (> 45 s) is cut into 30 s pieces, timed in parallel processes and joined:
+    whisper drifts and loops on long audio, the pieces are both accurate and faster."""
+    import os, subprocess, wave as _w
+    from concurrent.futures import ThreadPoolExecutor
+    with _w.open(wav, "rb") as w:
+        total = w.getnframes() / w.getframerate()
+    if total <= 45:
+        return _transcribe_proc(wav, lang, size)
+    from .config import FFMPEG
+    parts, t = [], 0.0
+    while t < total - 0.5:
+        out = f"{wav}.part{len(parts)}.wav"
+        subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{t:.3f}", "-t", f"{CHUNK:.3f}", "-i", wav, out], check=True)
+        parts.append((t, out)); t += CHUNK
+    with ThreadPoolExecutor(max_workers=1) as ex:   # one piece at a time: keeps half the PC free (owner 2026-12-14)
+        res = list(ex.map(lambda p: _transcribe_proc(p[1], lang, size), parts))
+    heard = []
+    for (t0, f), ws in zip(parts, res):
+        heard += [(w, a + t0, b + t0) for w, a, b in ws]
+        os.remove(f)
+    return heard
+
+
+def _transcribe_proc(wav, lang="hi", size="small"):
     """Runs whisper in a separate process: its native libraries otherwise crash the later Remotion render."""
     import json, os, subprocess, sys
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
@@ -33,24 +60,37 @@ def transcribe(wav, lang="hi", size="small"):
 def _transcribe_here(wav, lang, size):
     from faster_whisper import WhisperModel
     if size not in _MODEL:
-        _MODEL[size] = WhisperModel(size, device="cpu", compute_type="int8")
-    segs, _ = _MODEL[size].transcribe(wav, language=lang, word_timestamps=True, beam_size=5, vad_filter=False)
+        _MODEL[size] = WhisperModel(size, device="cpu", compute_type="int8", cpu_threads=4)
+    segs, _ = _MODEL[size].transcribe(wav, language=lang, word_timestamps=True, beam_size=5, vad_filter=False,
+                                     condition_on_previous_text=False)  # no repeat loops
     return [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
 
 
-def script_start(script_words, heard, k=4):
+def script_start(script_words, heard, k=8):
     """Index of the heard word where the script begins (0 if it begins at once).
 
     Gemini TTS sometimes reads its style instructions aloud before the script, mostly when both are in
-    the same language (English). The script starts where at least k-1 of k heard words match its first words.
+    the same language (English). Compares the script's first k words with every window of k heard words,
+    letter by letter (fuzzy: whisper often misspells Hindi, e.g. टाइगर -> तैगर, which broke the old exact
+    match and put the voice start at 11 s on tiger_dhaari_hi). Keeps 0 unless the start clearly doesn't match.
     """
-    want = [_norm(w).lower() for w in script_words[:k]]
+    want = "".join(_norm(w).lower() for w in script_words[:k])
     got = [_norm(w[0]).lower() for w in heard]
-    for i in range(len(got)):
-        hits = sum(1 for a, b in zip(want, got[i:i + k]) if a and a == b)
-        if hits >= min(k, len(want)) - 1:
-            return i
-    return 0
+    if not want or not got:
+        return 0
+    score = lambda i: difflib.SequenceMatcher(None, want, "".join(got[i:i + k]), autojunk=False).ratio()
+    s0 = score(0)
+    if s0 >= 0.55:
+        return 0
+    # a read-aloud preamble comes BEFORE the whole script, so enough heard words must be left after the cut.
+    # (makaradhwaj_janm, 2026-12-11: the hook line came back later in the story, the old check matched it there
+    # and cut 105 s of the real script.)
+    need = int(len(script_words) * 0.8)
+    ok = [i for i in range(len(got)) if len(got) - i >= need]
+    if not ok:
+        return 0
+    best = max(ok, key=score)
+    return best if score(best) > s0 + 0.15 else 0
 
 
 def align(script_words, heard, total):

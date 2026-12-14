@@ -1,0 +1,206 @@
+{
+  "slug": "bijju_cobra_hi",
+  "format": "anim",
+  "lang": "hi",
+  "channel": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.4
+      }
+    },
+    "tone": "dramatic",
+    "music": "deep",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 100,
+    "particles": "none"
+  },
+  "title": {
+    "hi": "बिज्जू बनाम कोबरा: ज़हर इसे मारता क्यों नहीं?",
+    "en": "Honey badger vs cobra: why the venom fails"
+  },
+  "scenes": [
+    {
+      "hi": "ये छोटा सा जानवर कोबरा को भी खा जाता है! पर ज़हर इसे मारता क्यों नहीं?",
+      "title": "Cobra Ka Kaal",
+      "visual": "bd_hook",
+      "mood": "day",
+      "intensity": 0.9,
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ],
+        [
+          0.3,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "hi": "ये है हनी बैजर, भारत में इसे बिज्जू कहते हैं।",
+      "title": "Honey Badger",
+      "sub": "Africa Se Bharat Tak",
+      "visual": "globe",
+      "mood": "day",
+      "intensity": 0.55,
+      "map": {
+        "lat": 22.5,
+        "lon": 79,
+        "label": "Bharat Mein: Bijju",
+        "zoom": 2.4
+      },
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "hi": "गिनीज़ बुक ने इसे दुनिया का सबसे निडर जानवर कहा था।",
+      "title": "Sabse Nidar",
+      "sub": "Guinness World Records",
+      "visual": "bd_nidar",
+      "mood": "day",
+      "intensity": 0.75,
+      "sfx": [
+        [
+          0.3,
+          "impact"
+        ],
+        [
+          0.5,
+          "chime"
+        ]
+      ]
+    },
+    {
+      "hi": "इसकी खाल मोटी और ढीली है, पकड़ो तो अंदर ही घूमकर पलटवार!",
+      "title": "Dheeli Khaal",
+      "sub": "Andar Hi Ghoom Jaata Hai",
+      "visual": "bd_skin",
+      "mood": "day",
+      "intensity": 0.8,
+      "fg": "grass",
+      "sfx": [
+        [
+          0.4,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "hi": "लेकिन यहीं कहानी पलटती है। कभी कभी ज़हर इसे बेहोश कर देता है, और कुछ देर बाद ये फिर उठ खड़ा होता है!",
+      "title": "Behosh... Phir Utha!",
+      "visual": "bd_knock",
+      "mood": "day",
+      "intensity": 0.95,
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ]
+      ]
+    },
+    {
+      "hi": "राज़ इसके शरीर में है। कोबरा का ज़हर जिस ताले पर लगता है, वो ताला इसमें बदला हुआ है।",
+      "title": "Taala Hi Alag",
+      "sub": "Isliye Zehar Fail",
+      "visual": "bd_lock",
+      "mood": "day",
+      "intensity": 1.0,
+      "sfx": [
+        [
+          0.0,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "hi": "तो जीत किसकी, बिज्जू या कोबरा? ऐसे ही जानवरों के राज़ के लिए फ़ॉलो करो।",
+      "title": "Bijju Ya Cobra?",
+      "sub": "Comment Mein Batao",
+      "visual": "bd_outro",
+      "mood": "sunset",
+      "intensity": 0.6,
+      "pause": 0.6,
+      "sfx": [
+        [
+          0.0,
+          "impact"
+        ]
+      ]
+    }
+  ],
+  "thumbs": [
+    {
+      "title": "Cobra Ka Kaal",
+      "sub": "Honey Badger (Bijju)",
+      "visual": "bd_hook",
+      "mood": "day"
+    },
+    {
+      "title": "Zehar Fail!",
+      "sub": "Bijju Ka Asli Raaz",
+      "visual": "bd_lock",
+      "mood": "day"
+    }
+  ],
+  "sources": [
+    "https://www.ifaw.org/animals/honey-badgers",
+    "https://www.discoverwildlife.com/animal-facts/mammals/honey-badger-facts",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7892412",
+    "https://www.pubmed.gov/25796346/",
+    "https://www.livescience.com/honey-badger.html",
+    "https://en.wikipedia.org/wiki/Honey_badger"
+  ],
+  "upload": {
+    "titles": [
+      "Cobra Ko Bhi Kha Jaata Hai Ye Bijju 🐍",
+      "Zehar Bhi Fail! Honey Badger Ka Raaz",
+      "Sabse Nidar Jaanwar: Bijju vs Cobra"
+    ],
+    "hashtags": [
+      "#Bijju",
+      "#Shorts",
+      "#JaanwarKeRaaz",
+      "#Wildlife",
+      "#AnimalFacts",
+      "#Versus",
+      "#India",
+      "#Cobra"
+    ],
+    "title_hashtags": [
+      "#shorts",
+      "#honeybadger",
+      "#bijju"
+    ],
+    "tags": [
+      "honey badger",
+      "bijju",
+      "honey badger vs cobra",
+      "ratel",
+      "cobra",
+      "naag",
+      "honey badger venom",
+      "honey badger immune",
+      "most fearless animal",
+      "guinness world record animal",
+      "kalahari",
+      "honey badger india",
+      "mellivora capensis",
+      "jaanwar ke raaz",
+      "janwaron ki kahani",
+      "animal facts hindi",
+      "shorts"
+    ],
+    "location": "Kgalagadi Transfrontier Park, South Africa",
+    "playlist": "जानवरों की टक्कर",
+    "pinned_comment": "जीत किसकी? बिज्जू 🦡 या कोबरा 🐍 कमेंट में एक शब्द लिखो 👇",
+    "thumbnail": 1
+  }
+}

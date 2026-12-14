@@ -1,21 +1,40 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {StoryProps} from './types';
+import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {StoryProps, Scene} from './types';
 import {VISUALS} from './parts/Visuals';
 import {Particles, Vignette} from './parts/Scenery';
 import {TitleCard, CaptionBox} from './parts/Text';
 import {Footage} from './parts/Footage';
+import {Finish, Foreground} from './parts/Finish';
 
-const XF = 0.5; // crossfade seconds
+const XF = 0.5; // transition seconds
 const HOOK = 0.45; // seconds of camera punch-in at the very start (stops the scroll)
+const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
+type In = NonNullable<Scene['in']>;
+type Move = NonNullable<Scene['cam']>;
+// Cinematic camera (2026-12-10): the camera never stands still, and the move changes from scene to scene.
+const CYCLE: Move[] = ['push', 'left', 'pull', 'right'];
 
-export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.22, drums, total, particles, captions = true}) => {
+// The re-hook beat (~15-18 s, RETENTION rule 2) gets a light-burst transition and a small punch-in,
+// unless the topic sets "in" on any scene itself.
+const rehookScene = (scenes: Scene[]) => {
+  if (scenes.some(s => s.in)) return -1;
+  let best = -1, gap = 99;
+  scenes.forEach((s, i) => {
+    if (i >= 2 && s.start >= 12 && s.start <= 20 && Math.abs(s.start - 16) < gap) { gap = Math.abs(s.start - 16); best = i; }
+  });
+  return best;
+};
+
+export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.22, drums, total, particles, captions = true, finish = true}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const time = frame / fps;
   const N = scenes.length;
   const cur = Math.max(0, scenes.findIndex(s => time >= s.start && time < s.start + s.dur));
   const sc = scenes[cur] || scenes[N - 1];
+  const rehook = rehookScene(scenes);
+  const kind = (i: number): In => (i === 0 ? 'cut' : scenes[i].in || (i === rehook ? 'light' : 'zoom'));
   return (
     <AbsoluteFill style={{backgroundColor: '#140a04'}}>
       {scenes.map((s, i) => {
@@ -23,16 +42,18 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
         const b = Math.min(total, s.start + s.dur + (i < N - 1 ? XF / 2 : 0));
         const from = Math.round(a * fps), len = Math.max(1, Math.round((b - a) * fps));
         const Vis = VISUALS[s.visual] || VISUALS.outro;
+        const move: Move = s.cam || (i === 0 ? 'push' : CYCLE[i % CYCLE.length]);
         return (
           <Sequence key={i} from={from} durationInFrames={len}>
-            <SceneView idx={i} n={N} len={len} fps={fps}>
+            <SceneView idx={i} n={N} len={len} fps={fps} kin={kind(i)} kout={i < N - 1 ? kind(i + 1) : 'fade'}>
               {(f: number) => (
                 <>
-                  <AbsoluteFill style={{transform: camera(i, f, len, fps)}}>
+                  <AbsoluteFill style={{transform: camera(i, f, len, fps, move, i === rehook), filter: i === 0 ? hookPop(f, fps) : undefined}}>
                     {s.clip && <Footage src={s.clip} />}
                     <Vis f={f} dur={len} sc={s} fps={fps} />
                   </AbsoluteFill>
-                  {i === 0 && <HookFlash f={f} fps={fps} />}
+                  {s.fg && <Foreground kind={s.fg} f={f} len={len} />}
+                  {i === 0 && <HookGleam f={f} fps={fps} />}
                   {s.title && <TitleCard title={s.title} sub={s.sub} f={f} instant={i === 0} />}
                 </>
               )}
@@ -41,6 +62,7 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
         );
       })}
       {particles !== 'none' && <Particles t={frame} snow={particles === 'snow'} color={particles === 'snow' ? '#ffffff' : undefined} n={particles === 'snow' ? 80 : 45} />}
+      {finish && <Finish frame={frame} fps={fps} />}
       <Vignette />
       {/* no narration paragraph at the top: the caption box alone shows the spoken words (owner's order 2026-12-09) */}
       {captions && <CaptionBox words={sc.words} time={time} />}
@@ -56,9 +78,21 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
   );
 };
 
-// Slow push-in on every scene; the hook scene first slams in from a close-up with a short shake.
-const camera = (i: number, f: number, len: number, fps: number) => {
-  const drift = `scale(${1 + 0.08 * (f / len)}) translateY(${-10 * (f / len)}px)`;
+// Each scene drifts the whole time (max 8% zoom / 15 px pan, same range as before, so labels stay in the safe zone).
+// The hook scene first slams in from a close-up with a short shake; the re-hook scene gets a smaller punch.
+const camera = (i: number, f: number, len: number, fps: number, move: Move, rehook: boolean) => {
+  const p = f / len;
+  const drift = {
+    push: `scale(${1 + 0.08 * p}) translateY(${-10 * p}px)`,
+    pull: `scale(${1.08 - 0.08 * p}) translateY(${-10 * (1 - p)}px)`,
+    left: `scale(1.05) translateX(${15 - 30 * p}px)`,
+    right: `scale(1.05) translateX(${-15 + 30 * p}px)`,
+    rise: `scale(1.05) translateY(${20 - 40 * p}px)`,
+  }[move];
+  if (rehook) {
+    const t = Math.min(1, f / (0.6 * fps));
+    return `scale(${1 + 0.12 * Math.pow(1 - t, 3)}) ${drift}`;
+  }
   if (i !== 0) return drift;
   const t = Math.min(1, f / (HOOK * fps));
   const punch = 1 + 0.3 * Math.pow(1 - t, 3);
@@ -66,16 +100,57 @@ const camera = (i: number, f: number, len: number, fps: number) => {
   return `translate(${shake}px, ${-shake * 0.6}px) scale(${punch}) ${drift}`;
 };
 
-// A white flash over the first few frames, so the very first image pops out of the feed.
-const HookFlash: React.FC<{f: number; fps: number}> = ({f, fps}) => {
-  const op = interpolate(f, [0, 0.2 * fps], [0.55, 0], {extrapolateRight: 'clamp'});
-  return op > 0 ? <AbsoluteFill style={{backgroundColor: '#fff6e0', opacity: op}} /> : null;
+// Hook "pop": the first image starts extra vivid and settles in 0.4 s. (Until 2026-12-10 a white flash
+// washed frame 0 out to grey, saturation 0.17 instead of 0.65, title hard to read: measured on our videos.)
+const hookPop = (f: number, fps: number) => {
+  const k = interpolate(f, [0, 0.4 * fps], [1, 0], clamp);
+  return k > 0 ? `saturate(${1 + 0.35 * k}) brightness(${1 + 0.1 * k}) contrast(${1 + 0.08 * k})` : undefined;
 };
 
-const SceneView: React.FC<{idx: number; n: number; len: number; fps: number; children: (f: number) => React.ReactNode}> = ({idx, n, len, fps, children}) => {
+// A bright diagonal gleam sweeps across the hook in its first 0.35 s: motion that catches the eye
+// without washing the colours out.
+const HookGleam: React.FC<{f: number; fps: number}> = ({f, fps}) => {
+  const t = f / (0.35 * fps);
+  if (t >= 1) return null;
+  const x = -500 + 2100 * Easing.out(Easing.quad)(t);
+  return (
+    <AbsoluteFill style={{
+      mixBlendMode: 'screen', opacity: 0.55 * (1 - t * 0.5),
+      background: `linear-gradient(115deg, rgba(0,0,0,0) ${x - 260}px, rgba(255,246,224,0.9) ${x}px, rgba(0,0,0,0) ${x + 260}px)`,
+    }} />
+  );
+};
+
+// Transitions: 'zoom' (default) = the outgoing scene pushes forward and blurs while the next one
+// settles in from slightly larger, like a camera moving through; 'light' = the same with a warm burst
+// and a light slit (re-hook); 'fade' = plain crossfade (the old look); 'cut' = hard cut.
+const SceneView: React.FC<{idx: number; n: number; len: number; fps: number; kin: In; kout: In; children: (f: number) => React.ReactNode}> = ({idx, n, len, fps, kin, kout, children}) => {
   const f = useCurrentFrame();
   const xf = XF * fps;
-  // the incoming scene fades in over the outgoing one (no dip to black)
-  const op = idx === 0 ? 1 : interpolate(f, [0, xf], [0, 1], {extrapolateRight: 'clamp'});
-  return <AbsoluteFill style={{opacity: op}}>{children(f)}</AbsoluteFill>;
+  let op = 1, scale = 1, blur = 0;
+  if (idx > 0) {
+    const k = interpolate(f, [0, xf], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+    if (kin === 'cut') op = f >= xf / 2 ? 1 : 0;
+    else op = kin === 'fade' ? interpolate(f, [0, xf], [0, 1], clamp) : k;
+    if (kin === 'zoom' || kin === 'light') { scale = 1.07 - 0.07 * k; blur = 8 * (1 - k); }
+  }
+  if (idx < n - 1 && (kout === 'zoom' || kout === 'light')) {
+    const k = interpolate(f, [len - xf, len], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
+    scale *= 1 + 0.06 * k; blur += 6 * k;
+  }
+  const flash = idx > 0 && kin === 'light' ? Math.sin(Math.PI * Math.min(1, f / (xf * 1.4))) : 0;
+  return (
+    <>
+      <AbsoluteFill style={{opacity: op, transform: scale !== 1 ? `scale(${scale})` : undefined, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined}}>
+        {children(f)}
+      </AbsoluteFill>
+      {flash > 0.01 && (
+        <AbsoluteFill style={{mixBlendMode: 'screen', opacity: 0.75 * flash}}>
+          <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(255,214,150,0.75) 0%, rgba(255,170,90,0.25) 35%, rgba(0,0,0,0) 70%)'}} />
+          <div style={{position: 'absolute', top: 0, bottom: 0, left: 540 - 6 - 160 * flash, width: 12 + 320 * flash,
+            background: 'linear-gradient(90deg, rgba(0,0,0,0), rgba(255,236,190,0.9), rgba(0,0,0,0))'}} />
+        </AbsoluteFill>
+      )}
+    </>
+  );
 };

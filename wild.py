@@ -6,6 +6,7 @@ WildLife video pipeline (see CLAUDE.md for the full workflow).
   python wild.py all    topics/<slug>.json      # both
   python wild.py anim   topics/<slug>.json      # 2D animated Short (Remotion), Hindi voice + Hindi text
   python wild.py preview topics/<slug>.json     # same, quick low-res preview
+  python wild.py epic   <topic>.json [--prep]  # long 16:9 video (1920x1080), voice per section
   python wild.py upload topics/<slug>.json      # (re)write output/<slug>/upload.md: titles, tags, location...
   options: --voice hi --text en   (default: Hindi voice + English subtitles, ONE video)
 """
@@ -134,10 +135,14 @@ def do_render(topic, voice_lang="hi", text_lang="en"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "render", "all", "anim", "preview", "upload"])
+    ap.add_argument("cmd", choices=["fetch", "render", "all", "anim", "preview", "upload", "epic"])
     ap.add_argument("topic")
     ap.add_argument("--voice", default="hi", help="spoken language (default hi)")
     ap.add_argument("--text", default="en", help="subtitle/on-screen language (default en)")
+    ap.add_argument("--prep", action="store_true", help="epic: voice + music + props only")
+    ap.add_argument("--frames", help="epic: render only these frames, e.g. 0-300")
+    ap.add_argument("--scale", help="epic: render scale, e.g. 0.5")
+    ap.add_argument("--sections", help="epic: only the first N sections")
     a = ap.parse_args()
     load_env()
     topic = json.load(open(a.topic, encoding="utf-8"))
@@ -147,6 +152,9 @@ def main():
         out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", topic["slug"])
         os.makedirs(out, exist_ok=True)
         print(upload.write(topic, out))
+    if a.cmd == "epic":                      # long 16:9 video (see wildlib/epic.py)
+        from wildlib import epic
+        epic.do_epic(topic, prep=a.prep, frames=a.frames, scale=a.scale, sections=a.sections)
     if a.cmd in ("anim", "preview"):
         from wildlib import anim
         anim.do_anim(topic, preview=a.cmd == "preview")

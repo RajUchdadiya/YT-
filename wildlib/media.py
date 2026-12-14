@@ -66,6 +66,11 @@ def pexels(search, must, n):
     return out
 
 
+# Owner's order (2026-12-11): never use a picture or clip that needs a credit line (CC BY, CC BY-SA, ...).
+# Commons: CC0 / public domain only. Pixabay and Pexels licences need no credit.
+NO_CREDIT = re.compile(r"^(CC0|Public domain|PD\b|PDM)", re.I)
+
+
 def pixabay(search, must, n):
     key = os.environ.get("PIXABAY_API_KEY")
     if not key:
@@ -102,7 +107,7 @@ def commons(search, must, n):
         if RISKY.search(f"{title} {meta.get('Artist', {}).get('value', '')} {meta.get('Credit', {}).get('value', '')}"):
             continue
         lic = meta.get("LicenseShortName", {}).get("value", "")
-        if not re.search(r"CC0|CC BY|Public domain|^PD", lic, re.I) or re.search(r"NC|ND", lic):
+        if not NO_CREDIT.search(lic):  # owner 2026-12-11: only licences that need no credit (CC0 / public domain)
             continue
         artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "unknown")).strip()
         # Wikimedia only serves standard thumbnail sizes quickly (1920/3840 px); originals get rate-limited.
@@ -136,7 +141,7 @@ def commons_video(search, must, n):
             continue
         if RISKY.search(f"{title} {artist} {desc} {meta.get('Credit', {}).get('value', '')}"):
             continue
-        if not re.search(r"CC0|CC BY|Public domain|^PD", lic, re.I) or re.search(r"NC|ND", lic):
+        if not NO_CREDIT.search(lic):  # owner 2026-12-11: only licences that need no credit (CC0 / public domain)
             continue
         ders = [x for x in v.get("derivatives", []) if x.get("type", "").startswith("video/webm") and x.get("height")]
         ders = [x for x in ders if 720 <= x["height"] <= 1080]
