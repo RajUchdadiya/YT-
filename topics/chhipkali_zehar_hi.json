@@ -1,0 +1,138 @@
+{
+  "slug": "chhipkali_zehar_hi",
+  "format": "anim",
+  "lang": "hi",
+  "channel": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.35
+      }
+    },
+    "tone": "funny",
+    "loop_test": true,
+    "music": "wonder",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 108,
+    "particles": "none"
+  },
+  "title": {
+    "hi": "क्या छिपकली ज़हरीली होती है?",
+    "en": "Is the house gecko poisonous?"
+  },
+  "scenes": [
+    {
+      "hi": "खाने में छिपकली गिरी, तो खाना ज़हर बन गया? सच सुनकर चौंक जाओगे।",
+      "en": "A gecko fell into the food, so now the food is poison? The truth will shock you.",
+      "title": "Khaane Mein Chhipkali!",
+      "visual": "ck_hook",
+      "mood": "day",
+      "intensity": 0.95,
+      "sfx": [[0.5, "impact"], [0.0, "whoosh"]]
+    },
+    {
+      "hi": "बचपन से हम यही सुनते आए हैं।",
+      "en": "We've all heard this since childhood.",
+      "title": "Bachpan Se Suna",
+      "visual": "ck_myth",
+      "mood": "day",
+      "intensity": 0.6,
+      "sfx": [[0.1, "whoosh"]]
+    },
+    {
+      "hi": "पर घर की छिपकली में ज़हर होता ही नहीं!",
+      "en": "But the house gecko has no venom at all!",
+      "title": "Zehar Hi Nahi!",
+      "visual": "ck_truth",
+      "mood": "day",
+      "intensity": 0.85,
+      "sfx": [[0.0, "impact"]]
+    },
+    {
+      "hi": "तो फिर लोग बीमार क्यों पड़ते हैं?",
+      "en": "So why do people get sick?",
+      "title": "Phir Bimaar Kyun?",
+      "visual": "ck_why",
+      "mood": "day",
+      "intensity": 0.8,
+      "sfx": [[0.1, "whoosh"]]
+    },
+    {
+      "hi": "छिपकली के शरीर पर बैक्टीरिया हो सकते हैं। इसलिए खाना फेंक दो, पर घबराओ मत।",
+      "en": "A gecko can carry bacteria on its body. So throw the food away, but don't panic.",
+      "title": "Asli Wajah: Bacteria",
+      "visual": "ck_germs",
+      "mood": "day",
+      "intensity": 0.75,
+      "sfx": [[0.2, "whoosh"], [1.6, "chime"]]
+    },
+    {
+      "hi": "क्योंकि कई बार उल्टी ज़हर से नहीं, डर से होती है!",
+      "en": "Because often the vomiting comes from fear, not poison!",
+      "title": "Darr Se Ulti!",
+      "visual": "ck_darr",
+      "mood": "day",
+      "intensity": 0.9,
+      "sfx": [[0.0, "impact"]]
+    },
+    {
+      "hi": "ये उस दोस्त को भेजो जो छिपकली से डरता है। और अगली बार जब",
+      "en": "Send this to the friend who's scared of geckos. And next time when",
+      "title": "Dost Ko Bhejo",
+      "visual": "ck_share",
+      "mood": "day",
+      "intensity": 0.6,
+      "pause": 0.15
+    }
+  ],
+  "sources": [
+    "https://india.mongabay.com/2025/01/commentary-the-indomitable-and-highly-resilient-house-geckos/",
+    "https://katalog.lib.cas.cz/KNAV/EdsRecord/cmedm,23033707",
+    "https://www.shankariasparliament.com/current-affairs/house-lizards-a-hygiene-risk-not-a-venomous-threat"
+  ],
+  "upload": {
+    "titles": [
+      "Chhipkali Zehreeli Hai Ya Nahi? Sach Jaano 🦎",
+      "Khaane Mein Chhipkali Giri To Kya Hoga? 🦎",
+      "Chhipkali Ka Zehar: Myth Ya Sach?"
+    ],
+    "hashtags": [
+      "#Chhipkali",
+      "#MythVsTruth",
+      "#JaanwarKeRaaz",
+      "#Gecko",
+      "#AnimalFacts",
+      "#Sach",
+      "#India"
+    ],
+    "title_hashtags": [
+      "#shorts",
+      "#chhipkali",
+      "#myth"
+    ],
+    "tags": [
+      "chhipkali",
+      "chhipkali zehreeli hoti hai",
+      "kya chhipkali zehreeli hoti hai",
+      "chhipkali khane mein gir jaye to",
+      "lizard in food",
+      "is house lizard poisonous",
+      "house gecko venom",
+      "chhipkali ka zehar",
+      "chhipkali myth",
+      "gecko facts",
+      "myth vs truth",
+      "jaanwar ke raaz",
+      "janwaron ki kahani",
+      "animal facts hindi",
+      "shorts"
+    ],
+    "location": "India",
+    "playlist": "जानवरों के मिथक और सच",
+    "pinned_comment": "Aap pehle kya maante the? Zehar 🤢 ya Bacteria 🦠 ek shabd mein comment karo 👇 Aur us dost ko tag karo jo chhipkali se darta hai!",
+    "thumbnail": 1
+  }
+}
