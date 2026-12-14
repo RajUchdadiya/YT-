@@ -1,0 +1,136 @@
+{
+  "slug": "bhalu_maa_hi",
+  "format": "anim",
+  "lang": "hi",
+  "channel": "hi",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.35
+      }
+    },
+    "tone": "dramatic",
+    "loop_test": true,
+    "music": "deep",
+    "music_vol": 0.2,
+    "drums": true,
+    "bpm": 104,
+    "particles": "none"
+  },
+  "title": {
+    "hi": "माँ भालू बनाम दो टाइगर",
+    "en": "A mother sloth bear vs two tigers"
+  },
+  "scenes": [
+    {
+      "hi": "एक माँ भालू, पीठ पर दो बच्चे, और सामने दो टाइगर! अब क्या होगा?",
+      "en": "A mother bear, two cubs on her back, and two tigers in front of her! What happens now?",
+      "title": "Maa Vs 2 Tiger",
+      "visual": "sb_hook",
+      "mood": "day",
+      "intensity": 0.95,
+      "sfx": [[0.0, "impact"], [0.25, "whoosh"]]
+    },
+    {
+      "hi": "ये स्लॉथ भालू है, जो अपने बच्चों को महीनों पीठ पर घुमाता है।",
+      "en": "This is a sloth bear, which carries its cubs on its back for months.",
+      "title": "Peeth Par Bachche",
+      "visual": "sb_back",
+      "mood": "day",
+      "intensity": 0.6,
+      "fg": "grass",
+      "sfx": [[0.2, "whoosh"]]
+    },
+    {
+      "hi": "और टाइगर तो भालू का शिकार भी करते हैं। लेकिन यहीं कहानी पलटती है।",
+      "en": "And tigers even hunt bears. But this is where the story turns.",
+      "title": "Tiger Bhi Shikaari",
+      "visual": "sb_hunt",
+      "mood": "day",
+      "intensity": 0.85,
+      "sfx": [[0.0, "impact"]]
+    },
+    {
+      "hi": "माँ भागी नहीं, उल्टा दहाड़ते हुए टाइगर पर झपट पड़ी!",
+      "en": "The mother didn't run. She charged at the tigers, roaring!",
+      "title": "Maa Jhapat Padi!",
+      "visual": "sb_charge",
+      "mood": "day",
+      "intensity": 1.0,
+      "sfx": [[0.0, "whoosh"], [0.9, "impact"]]
+    },
+    {
+      "hi": "और दो मिनट में, दोनों टाइगर पीछे हट गए!",
+      "en": "And within two minutes, both tigers backed off!",
+      "title": "Tiger Peeche Hate!",
+      "visual": "sb_win",
+      "mood": "day",
+      "intensity": 0.9,
+      "sfx": [[0.3, "chime"]]
+    },
+    {
+      "hi": "ये अपनी माँ को भेजो। क्योंकि जब बात बच्चों की आती है,",
+      "en": "Send this to your mom. Because when it comes to her kids,",
+      "title": "Maa Ko Bhejo",
+      "visual": "sb_share",
+      "mood": "sunset",
+      "intensity": 0.55,
+      "pause": 0.15
+    }
+  ],
+  "sources": [
+    "https://natureinfocus.in/animals/mating-tigers-and-a-mother-s-love/",
+    "https://india.mongabay.com/2018/03/video-maternal-instinct-sloth-bear-vs-tiger/",
+    "https://news.mongabay.com/2018/03/epic-battle-between-tiger-and-sloth-bear-caught-on-film/",
+    "https://wildlifesos.org/?p=23078",
+    "https://animals.sandiegozoo.org/node/223"
+  ],
+  "upload": {
+    "titles": [
+      "Maa Bhalu Vs 2 Tiger: Kaun Jeeta? 🐻",
+      "Bhalu Vs Tiger: Peeth Par Bachche, Saamne 2 Tiger",
+      "Maa Bhalu Ne 2 Tiger Ko Bhagaya 🐯"
+    ],
+    "hashtags": [
+      "#BhaluVsTiger",
+      "#SlothBear",
+      "#Ranthambore",
+      "#JaanwarKeRaaz",
+      "#Maa",
+      "#Wildlife",
+      "#AnimalFacts",
+      "#India"
+    ],
+    "title_hashtags": [
+      "#shorts",
+      "#bhaluvstiger",
+      "#tiger"
+    ],
+    "tags": [
+      "bhalu vs tiger",
+      "bear vs tiger",
+      "sloth bear vs tiger",
+      "sloth bear",
+      "bhalu",
+      "maa bhalu",
+      "tiger",
+      "ranthambore",
+      "ranthambore tiger",
+      "bhalu aur tiger ki ladai",
+      "sloth bear cubs on back",
+      "mother bear fights tiger",
+      "jaanwar ke raaz",
+      "janwaron ki kahani",
+      "animal facts hindi",
+      "wildlife india",
+      "shorts"
+    ],
+    "time": "11:00 AM IST",
+    "location": "Ranthambore National Park, Rajasthan, India",
+    "playlist": "भारत के जंगल की कहानियाँ",
+    "pinned_comment": "Aapki maa bhi aisi hi hai? Haan ❤️ ya Naa 😅 ek shabd mein comment karo 👇 Aur ye video apni maa ko zaroor bhejo!",
+    "thumbnail": 1
+  }
+}

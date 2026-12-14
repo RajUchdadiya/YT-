@@ -145,7 +145,7 @@ def write(topic, out, total=None):
 | | |
 |---|---|
 | **Channel** | {ch['name']} |
-| **Schedule** | **{ch['time']}** (Visibility → Schedule, time zone India) |
+| **Schedule** | **{up.get('time', ch['time'])}** (Visibility → Schedule, time zone India) |
 | **Video file** | `{slug}.mp4` ({length}9:16, 1080x1920) |
 | **📍 Location** | **{up['location']}** (Studio: Show more → Video location, type it and pick the match; in the mobile app: Add location) |
 

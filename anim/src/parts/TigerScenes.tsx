@@ -92,7 +92,7 @@ export const Jungle: React.FC<{t: number; late?: number; sunX?: number; sunY?: n
 };
 
 // tall grass in front of the animals (drawn in the same svg, after them)
-const TallGrass: React.FC<{t: number; y0?: number; h?: number; n?: number; x0?: number; x1?: number; seed?: string; dark?: boolean}> = ({t, y0 = H, h = 260, n = 60, x0 = -40, x1 = W + 40, seed = 'tg', dark = false}) => (
+export const TallGrass: React.FC<{t: number; y0?: number; h?: number; n?: number; x0?: number; x1?: number; seed?: string; dark?: boolean}> = ({t, y0 = H, h = 260, n = 60, x0 = -40, x1 = W + 40, seed = 'tg', dark = false}) => (
   <g>
     {Array.from({length: n}).map((_, i) => {
       const x = x0 + (i / n) * (x1 - x0) + random(`${seed}x${i}`) * 20;

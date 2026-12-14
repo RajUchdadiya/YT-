@@ -16,12 +16,14 @@ type Move = NonNullable<Scene['cam']>;
 const CYCLE: Move[] = ['push', 'left', 'pull', 'right'];
 
 // The re-hook beat (~15-18 s, RETENTION rule 2) gets a light-burst transition and a small punch-in,
-// unless the topic sets "in" on any scene itself.
+// unless the topic sets "in" on any scene itself. Short loop-test videos (22-30 s, 2026-12-14) aim at ~42% of the length.
 const rehookScene = (scenes: Scene[]) => {
   if (scenes.some(s => s.in)) return -1;
+  const end = scenes.length ? scenes[scenes.length - 1].start + scenes[scenes.length - 1].dur : 0;
+  const aim = Math.min(16, end * 0.42), lo = aim - 4, hi = aim + 4;
   let best = -1, gap = 99;
   scenes.forEach((s, i) => {
-    if (i >= 2 && s.start >= 12 && s.start <= 20 && Math.abs(s.start - 16) < gap) { gap = Math.abs(s.start - 16); best = i; }
+    if (i >= 2 && s.start >= lo && s.start <= hi && Math.abs(s.start - aim) < gap) { gap = Math.abs(s.start - aim); best = i; }
   });
   return best;
 };
