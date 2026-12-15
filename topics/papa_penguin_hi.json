@@ -1,0 +1,167 @@
+{
+ "slug": "papa_penguin_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "max_gap": 0.35,
+    "tempo": 1.1
+   }
+  },
+  "tone": "wonder",
+  "loop_test": true,
+  "music": "deep",
+  "music_vol": 0.2,
+  "drums": true,
+  "bpm": 96,
+  "particles": "none"
+ },
+ "title": {
+  "hi": "पापा पेंगुइन चार महीने भूखा",
+  "en": "Papa penguin goes hungry for four months"
+ },
+ "scenes": [
+  {
+   "hi": "ये पापा पेंगुइन चार महीने कुछ नहीं खाता। आखिर क्यों?",
+   "en": "This papa penguin eats nothing for four months. Why?",
+   "title": "4 Mahine Bhookha",
+   "visual": "em_hook",
+   "mood": "day",
+   "intensity": 0.95,
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ],
+    [
+     0.25,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "hi": "मम्मी अंडा देकर समंदर चली जाती है। अंडा अब पापा के पैरों पर।",
+   "en": "Mom lays the egg and leaves for the sea. Now the egg sits on papa's feet.",
+   "title": "Anda Papa Ke Pairon Par",
+   "visual": "em_handoff",
+   "mood": "day",
+   "intensity": 0.7,
+   "sfx": [
+    [
+     0.2,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "hi": "माइनस पचास डिग्री और तूफ़ानी बर्फ़ीली हवा।",
+   "en": "Minus fifty degrees and a freezing storm.",
+   "title": "Minus 50°",
+   "visual": "em_storm",
+   "mood": "day",
+   "intensity": 0.85,
+   "sfx": [
+    [
+     0.0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "hi": "लेकिन यहीं कमाल होता है। हज़ारों पापा चिपककर बारी-बारी बीच में गर्म होते हैं।",
+   "en": "But here's the amazing part. Thousands of papas huddle and take turns in the warm middle.",
+   "title": "Hazaaron Papa Ek Saath",
+   "visual": "em_huddle",
+   "mood": "day",
+   "intensity": 1.0,
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "hi": "अंडे से चूज़ा निकलता है, और पापा का वज़न लगभग आधा रह जाता है।",
+   "en": "The chick hatches, and papa has lost almost half his weight.",
+   "title": "Wazan Aadha",
+   "visual": "em_hatch",
+   "mood": "day",
+   "intensity": 0.8,
+   "sfx": [
+    [
+     0.3,
+     "chime"
+    ]
+   ]
+  },
+  {
+   "hi": "मम्मी देर से लौटे, तो पापा अपने गले से चूज़े को खिलाता है।",
+   "en": "If mom is late, papa feeds the chick from his own throat.",
+   "title": "Papa Ka Khana",
+   "visual": "em_feed",
+   "mood": "day",
+   "intensity": 0.75
+  },
+  {
+   "hi": "ये वीडियो अपने पापा को भेजो, क्योंकि",
+   "en": "Send this to your papa, because",
+   "title": "Papa Ko Bhejo",
+   "visual": "em_end",
+   "mood": "day",
+   "intensity": 0.6,
+   "pause": 0.15
+  }
+ ],
+ "sources": [
+  "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/",
+  "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+  "https://audubon.org/news/not-so-black-and-white-research-reveals-intricacies-penguin-huddles",
+  "https://pubmed.ncbi.nlm.nih.gov/970475"
+ ],
+ "upload": {
+  "titles": [
+   "Penguin Papa 4 Mahine Bhookha Kyun Rehta Hai? 🐧",
+   "Duniya Ka Sabse Bada Papa: Emperor Penguin 🐧",
+   "Papa Penguin Ki Qurbani 🐧"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#penguin",
+   "#papa"
+  ],
+  "hashtags": [
+   "#JaanwarKeRaaz",
+   "#Penguin",
+   "#Papa",
+   "#AnimalFacts",
+   "#Antarctica",
+   "#Nature"
+  ],
+  "tags": [
+   "papa penguin",
+   "penguin papa",
+   "emperor penguin",
+   "emperor penguin hindi",
+   "penguin ka anda",
+   "penguin facts hindi",
+   "penguin 4 mahine bhookha",
+   "papa ki qurbani",
+   "pita ka pyaar",
+   "antarctica",
+   "jaanwar ke raaz",
+   "janwaron ki kahani",
+   "animal facts hindi",
+   "father love animals",
+   "shorts"
+  ],
+  "location": "Antarctica",
+  "playlist": "जानवरों के मम्मी-पापा",
+  "pinned_comment": "Aapke liye sabse bada hero kaun: Papa 👨 ya Mummy 👩? Ek shabd mein likho 👇 Aur ye video apne papa ko bhejo 🐧❤️",
+  "thumbnail": 1
+ }
+}

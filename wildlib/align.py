@@ -3,7 +3,7 @@
 faster-whisper transcribes the audio with word timestamps; the script's own words are then matched
 to it letter by letter, so captions show the exact script text in sync with the voice.
 """
-import difflib, unicodedata
+import difflib, os, unicodedata
 import numpy as np
 
 _MODEL = {}
@@ -60,7 +60,8 @@ def _transcribe_proc(wav, lang="hi", size="small"):
 def _transcribe_here(wav, lang, size):
     from faster_whisper import WhisperModel
     if size not in _MODEL:
-        _MODEL[size] = WhisperModel(size, device="cpu", compute_type="int8", cpu_threads=4)
+        _MODEL[size] = WhisperModel(size, device="cpu", compute_type="int8",
+                                     cpu_threads=4 if os.environ.get("WILD_FAST") else 2)
     segs, _ = _MODEL[size].transcribe(wav, language=lang, word_timestamps=True, beam_size=5, vad_filter=False,
                                      condition_on_previous_text=False)  # no repeat loops
     return [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]

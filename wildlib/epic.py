@@ -173,7 +173,8 @@ def do_epic(topic, prep=False, frames=None, scale=None, sections=None):
     print(f"  {len(scenes)} scenes, props: {pfile}")
     if prep:
         return
-    cores = int(os.environ.get("WILD_CONCURRENCY") or 4)
+    n = os.cpu_count() or 4                          # normal mode: 1/4 of the cores; --fast: 1/2 (owner 2026-12-14)
+    cores = int(os.environ.get("WILD_CONCURRENCY") or max(1, n // 2 if os.environ.get("WILD_FAST") else n // 4))
     raw = os.path.join(work, "render_partA.mp4" if sections else "render_raw.mp4" if not frames else "render_part.mp4")
     extra = (f" --frames={frames}" if frames else "") + (f" --scale={scale}" if scale else "")
     print("Rendering (Remotion, 1920x1080)...")

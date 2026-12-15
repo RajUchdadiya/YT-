@@ -164,10 +164,13 @@ export const CkHook: React.FC<V> = ({f, fps}) => {
   const fall = interpolate(f, [0, FALL], [0, 1], {...clamp, easing: Easing.in(Easing.quad)});
   const splash = interpolate(f, [FALL, FALL + 26], [0, 1], clamp);
   const peek = spring({frame: f - FALL, fps, config: {damping: 8}});
-  const gy = 720 + fall * 520;
+  // starts lower (head below the title, never hidden behind it), then after the splash the view pushes in on the
+  // katori so the peeking gecko stays big instead of shrinking to a small figure (2026-12-14 hook fix)
+  const gy = 990 + fall * 250;
   const spin = interpolate(f, [0, FALL], [-16, 8], clamp);
+  const zoom = interpolate(f, [FALL, FALL + 36], [1, 1.45], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '50% 76%'}}>
       <Kitchen t={f} />
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <g transform="translate(540 1470) scale(1.2)"><Katori t={f} splash={splash} /></g>
@@ -177,7 +180,7 @@ export const CkHook: React.FC<V> = ({f, fps}) => {
           /* after the splash: only the head and eyes peek over the rim */
           <g transform="translate(540 1470)">
             <clipPath id="ckrim"><rect x={-400} y={-900} width={800} height={908} /></clipPath>
-            <g clipPath="url(#ckrim)"><g transform={`translate(0 ${120 - peek * 40}) scale(1.0)`}><Gecko t={f} wig={0.6} scared={1} /></g></g>
+            <g clipPath="url(#ckrim)"><g transform={`translate(0 ${120 - peek * 70}) scale(1.0)`}><Gecko t={f} wig={0.6} scared={1} /></g></g>
           </g>
         )}
         {/* motion streaks while falling */}

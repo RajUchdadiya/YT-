@@ -11,9 +11,11 @@ export type Look = {
   thread?: boolean; moon?: boolean; snake?: boolean; tiger?: boolean; young?: boolean; glowArmour?: boolean;
   // vanara (2026-12-11, Makaradhwaj Short): monkey face mask + muzzle, long tail; tailFire = burning tail tip
   vanara?: boolean; muzzle?: string; tailFire?: boolean;
+  // Bhasmasur Short (2026-12-14): fireHand = the boon hand glows with ash-fire
+  fireHand?: boolean;
 };
 export type Wpn = 'bow' | 'bow3' | 'mace' | 'sword' | 'axe' | 'trishul' | 'vajra' | 'plough' | 'spear' | 'chakra' | 'club' | 'none';
-export type Pose = 'stand' | 'draw' | 'raise' | 'strike' | 'point' | 'bless' | 'curse' | 'roar' | 'wheel' | 'kneel' | 'sit' | 'down' | 'hurl' | 'hug' | 'namaste' | 'fly';
+export type Pose = 'stand' | 'draw' | 'raise' | 'strike' | 'point' | 'bless' | 'curse' | 'roar' | 'wheel' | 'kneel' | 'sit' | 'down' | 'hurl' | 'hug' | 'namaste' | 'fly' | 'dhyan' | 'dance' | 'dance2' | 'crown';
 
 const GOLD = '#f2b636', GOLD2 = '#b9791c', INK = '#1d0f07';
 
@@ -66,6 +68,14 @@ export const LOOKS: Record<string, Look> = {
   meghnad: {skin: '#3f6a7a', cloth: '#3a0f2a', cloth2: '#c9952f', armour: '#2a3550', crown: 'mukut', crownC: '#d4a02a', hair: '#0a0a14', stache: true, wpn: 'bow', b: 1.2, h: 1.04, fangs: true, kundal: true},
   brahma: {skin: '#e8b060', cloth: '#d8261c', cloth2: '#f6c12a', crown: 'kirita', hair: '#f2f2f2', beard: '#f4f4f4', stache: true, wpn: 'none', halo: '#fff0b0', thread: true, kundal: true},
   vibhishan: {skin: '#5f7fa8', cloth: '#f4efe2', cloth2: '#2f9e5b', crown: 'mukut', hair: '#141018', beard: '#141018', stache: true, wpn: 'mace', b: 1.15, kundal: true},
+  // Ardhanarishwar Short (2026-12-14): Parvati, Bhringi rishi, and Bhringi drained to bones (pale, thin, no gore)
+  parvati: {skin: '#f0c39a', cloth: '#c2185b', cloth2: '#f2b636', crown: 'mukut', hair: '#120c0a', wpn: 'none', female: true, kundal: true, halo: '#ffd0e0'},
+  bhringi: {skin: '#c99a6a', cloth: '#e8742a', cloth2: '#fff0d2', crown: 'jata', hair: '#6a625a', beard: '#d8d4cc', stache: true, wpn: 'none', thread: true, b: 0.9},
+  bhringi_bones: {skin: '#e6dfcf', cloth: '#8f877a', cloth2: '#c9c0ae', crown: 'jata', hair: '#9a948c', beard: '#e4e0d8', stache: true, wpn: 'none', b: 0.55},
+  // Mohini-Bhasmasur Short (2026-12-14)
+  vishnu: {skin: '#3d6fc4', cloth: '#f4b81f', cloth2: '#d8261c', crown: 'kirita', hair: '#141018', wpn: 'chakra', kundal: true, halo: '#ffe9a8', thread: true},
+  mohini: {skin: '#f2c8a0', cloth: '#7b2cbf', cloth2: '#f2b636', crown: 'mukut', hair: '#0e0a0a', wpn: 'none', female: true, kundal: true},
+  bhasmasur: {skin: '#7a3b4a', cloth: '#1e1014', cloth2: '#c9952f', armour: '#3a1a22', crown: 'horns', hair: '#140a0e', stache: true, wpn: 'none', b: 1.35, h: 1.06, fangs: true, kundal: true},
   daitya2: {skin: '#3f5f8a', cloth: '#1a1a2a', cloth2: '#a3792f', crown: 'horns', hair: '#0a0a1a', stache: true, wpn: 'axe', b: 1.35, h: 1.02, fangs: true},
 };
 
@@ -106,14 +116,22 @@ const POSES: Record<Pose, P> = {
   hug: {fh: [128, 34], bh: [112, 22], ff: [40, 0], bf: [-30, 0], lean: 8, wa: 150},
   namaste: {fh: [64, 40], bh: [58, 44], ff: [30, 0], bf: [-30, 0], wa: 150},
   fly: {fh: [150, -150], bh: [-120, 60], ff: [-80, -70], bf: [-170, -30], lean: 18, wa: -30},
+  // seated meditation, palms joined (Ardhanarishwar Short, 2026-12-14)
+  dhyan: {fh: [64, 40], bh: [58, 44], ff: [86, -8], bf: [-50, -8], hip: [0, -66], lean: 2, tilt: 4, wa: 150},
+  // dance mudras + front hand on top of the head (Mohini-Bhasmasur Short, 2026-12-14)
+  dance: {fh: [130, -120], bh: [-120, -50], ff: [70, -40], bf: [-24, 0], lean: -4, tilt: -6},
+  dance2: {fh: [150, -150], bh: [110, -10], ff: [24, 0], bf: [-70, -34], lean: 6, tilt: 6},
+  crown: {fh: [24, -122], bh: [-70, 60], ff: [40, 0], bf: [-36, 0], lean: -2, tilt: 4},
 };
 const HAND0: Record<string, V> = {draw: [100, -12]};
 
 const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
-export type WarriorProps = {who: string; pose?: Pose; anim?: string; t: number; sil?: string; expr?: 'calm' | 'angry' | 'sad' | 'sleep'; look?: Look; seed?: number};
+export type WarriorProps = {who: string; pose?: Pose; anim?: string; t: number; sil?: string; expr?: 'calm' | 'angry' | 'sad' | 'sleep'; look?: Look; seed?: number;
+  // blend the arms/feet towards another pose (k 0..1), for slow pose changes (Bhasmasur Short, 2026-12-14)
+  blend?: {to: Pose; k: number}};
 
-export const Warrior: React.FC<WarriorProps> = ({who, pose = 'stand', anim, t, sil, expr = 'calm', look, seed = 0}) => {
+export const Warrior: React.FC<WarriorProps> = ({who, pose = 'stand', anim, t, sil, expr = 'calm', look, seed = 0, blend}) => {
   const L = look || LOOKS[who] || LOOKS.soldier;
   const c = (x: string) => sil || x;
   const b = L.b || 1, H = L.h || 1;
@@ -136,9 +154,23 @@ export const Warrior: React.FC<WarriorProps> = ({who, pose = 'stand', anim, t, s
     wa = -35 + (118 + 35) * s;
   }
   const breathe = Math.sin(ph * 2.2) * 2.2;
-  const lean = (P.lean || 0) + (anim === 'swing' ? Math.sin(ph * 3.9) * 3 : 0);
+  let ff0 = P.ff, bf0 = P.bf, danceLean = 0;
+  if (blend) { const Q = POSES[blend.to]; const k = ease(Math.max(0, Math.min(1, blend.k))); fh = mix(fh, Q.fh, k); bh = mix(bh, Q.bh, k); ff0 = mix(P.ff, Q.ff, k); bf0 = mix(P.bf, Q.bf, k); }
+  if (anim === 'dance') { // sways between the two dance mudras
+    const k = (Math.sin(ph * 3) + 1) / 2;
+    fh = mix(POSES.dance.fh, POSES.dance2.fh, k); bh = mix(POSES.dance.bh, POSES.dance2.bh, k);
+    ff0 = mix(POSES.dance.ff, POSES.dance2.ff, k); bf0 = mix(POSES.dance.bf, POSES.dance2.bf, k);
+    danceLean = -4 + 10 * k;
+  }
+  const lean = (anim === 'dance' ? danceLean : (P.lean || 0)) + (anim === 'swing' ? Math.sin(ph * 3.9) * 3 : 0) + (anim === 'run' ? 12 : 0);
   const hip: V = P.hip ? [P.hip[0], P.hip[1] * H] : [0, -246 * H];
-  let ff = P.ff, bf = P.bf;
+  let ff = ff0, bf = bf0;
+  if (anim === 'run') {
+    const k = Math.sin(ph * 10);
+    ff = [P.ff[0] + 46 * k, k > 0 ? -30 * k : 0];
+    bf = [P.bf[0] - 46 * k, k < 0 ? 30 * k : 0];
+    fh = [fh[0] - 60 * k, fh[1] - 40]; bh = [bh[0] + 60 * k, bh[1] - 40];
+  }
   if (anim === 'walk') {
     const k = Math.sin(ph * 5);
     ff = [P.ff[0] + 22 * k, k > 0 ? -10 * k : 0];
@@ -149,7 +181,7 @@ export const Warrior: React.FC<WarriorProps> = ({who, pose = 'stand', anim, t, s
   const HC = add(SC, rot([8, -64 * H], lean));
   const tilt = (P.tilt || 0) + (expr === 'sad' ? 8 : 0);
   const UA = 88 * H, FA = 86 * H, TH = 128 * H, SH = 124 * H;
-  const [fE, fHd] = ik(FS, add(SC, [fh[0] * H, fh[1] * H]), UA, FA, pose === 'roar' || pose === 'wheel' || pose === 'raise' ? -1 : 1);
+  const [fE, fHd] = ik(FS, add(SC, [fh[0] * H, fh[1] * H]), UA, FA, pose === 'roar' || pose === 'wheel' || pose === 'raise' || pose === 'dance' || pose === 'dance2' || pose === 'crown' ? -1 : 1);
   const [bE, bHd] = ik(BS, add(SC, [bh[0] * H, bh[1] * H]), UA, FA, pose === 'draw' ? 1 : pose === 'roar' || pose === 'wheel' ? 1 : 1);
   const FH: V = add(hip, [12 * b, 0]), BH: V = add(hip, [-12 * b, 0]);
   const [fK, fFt] = ik(FH, ff, TH, SH, -1);
@@ -173,6 +205,11 @@ export const Warrior: React.FC<WarriorProps> = ({who, pose = 'stand', anim, t, s
       {!L.female && <circle cx={mix(S, E, 0.45)[0]} cy={mix(S, E, 0.45)[1]} r={9 * b} fill={gold} stroke={ink} strokeWidth={2} />}
       <circle cx={mix(E, Hd, 0.82)[0]} cy={mix(E, Hd, 0.82)[1]} r={10} fill={gold} stroke={ink} strokeWidth={2} />
       <circle cx={Hd[0]} cy={Hd[1]} r={15 * Math.min(b, 1.25)} fill={col} stroke={ink} strokeWidth={3} />
+      {front && L.fireHand && !sil && <g>
+        <circle cx={Hd[0]} cy={Hd[1]} r={44 + 8 * Math.sin(ph * 9)} fill="#ff6a1a" opacity={0.35} />
+        <circle cx={Hd[0]} cy={Hd[1]} r={28 + 5 * Math.sin(ph * 13)} fill="#ffb03a" opacity={0.55} />
+        {[0, 1, 2].map(i => <path key={i} d={`M${Hd[0] - 12 + i * 12},${Hd[1] - 8} Q${Hd[0] - 18 + i * 12},${Hd[1] - 40 - 10 * Math.sin(ph * 10 + i)} ${Hd[0] - 6 + i * 12 + 6 * Math.sin(ph * 7 + i)},${Hd[1] - 62 - 12 * Math.sin(ph * 11 + i * 2)}`} stroke="#ffe08a" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.85} />)}
+      </g>}
       {front && (pose === 'curse') && <circle cx={Hd[0]} cy={Hd[1]} r={26 + 6 * Math.sin(ph * 8)} fill={sil ? 'none' : '#ffe9a0'} opacity={0.6} />}
     </g>
   );

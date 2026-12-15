@@ -133,6 +133,17 @@ def do_render(topic, voice_lang="hi", text_lang="en"):
     print(f"{video} ({total:.1f}s)\n  review: {sheet}\n  metadata: {meta}")
 
 
+def low_cpu(fast):
+    """Owner's order (2026-12-14): renders run in NORMAL mode by default, so the PC stays usable: about a quarter of
+    the cores and below-normal priority (child processes such as Remotion, ffmpeg and whisper inherit it).
+    --fast (only when the owner asks, for that one video) uses half the cores at normal priority."""
+    os.environ["WILD_FAST"] = "1" if fast else ""
+    if fast or os.name != "nt":
+        return
+    import ctypes
+    ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)  # BELOW_NORMAL
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["fetch", "render", "all", "anim", "preview", "upload", "epic"])
@@ -142,8 +153,10 @@ def main():
     ap.add_argument("--prep", action="store_true", help="epic: voice + music + props only")
     ap.add_argument("--frames", help="epic: render only these frames, e.g. 0-300")
     ap.add_argument("--scale", help="epic: render scale, e.g. 0.5")
+    ap.add_argument("--fast", action="store_true", help="use more CPU for this one run (only when the owner asks)")
     ap.add_argument("--sections", help="epic: only the first N sections")
     a = ap.parse_args()
+    low_cpu(a.fast)
     load_env()
     topic = json.load(open(a.topic, encoding="utf-8"))
     t0 = time.time()

@@ -41,7 +41,9 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
     <AbsoluteFill style={{backgroundColor: '#140a04'}}>
       {scenes.map((s, i) => {
         const a = Math.max(0, s.start - (i ? XF / 2 : 0));
-        const b = Math.min(total, s.start + s.dur + (i < N - 1 ? XF / 2 : 0));
+        // the last scene runs to the very end (total has 0.3 s of tail after the voice): before 2026-12-14 that tail
+        // showed the dark background, a black blink right where a loop Short jumps back to the hook
+        const b = i < N - 1 ? Math.min(total, s.start + s.dur + XF / 2) : total;
         const from = Math.round(a * fps), len = Math.max(1, Math.round((b - a) * fps));
         const Vis = VISUALS[s.visual] || VISUALS.outro;
         const move: Move = s.cam || (i === 0 ? 'push' : CYCLE[i % CYCLE.length]);
@@ -50,7 +52,7 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
             <SceneView idx={i} n={N} len={len} fps={fps} kin={kind(i)} kout={i < N - 1 ? kind(i + 1) : 'fade'}>
               {(f: number) => (
                 <>
-                  <AbsoluteFill style={{transform: camera(i, f, len, fps, move, i === rehook), filter: i === 0 ? hookPop(f, fps) : undefined}}>
+                  <AbsoluteFill style={{transform: camera(i, f, len, fps, move, i === rehook, !!s.clip), filter: i === 0 ? hookPop(f, fps) : undefined}}>
                     {s.clip && <Footage src={s.clip} />}
                     <Vis f={f} dur={len} sc={s} fps={fps} />
                   </AbsoluteFill>
@@ -82,7 +84,9 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
 
 // Each scene drifts the whole time (max 8% zoom / 15 px pan, same range as before, so labels stay in the safe zone).
 // The hook scene first slams in from a close-up with a short shake; the re-hook scene gets a smaller punch.
-const camera = (i: number, f: number, len: number, fps: number, move: Move, rehook: boolean) => {
+// Real-footage hooks punch in only 6% (not 30%): owl_head_en (2026-12-15) started on an unreadable close-up of
+// feathers and lost 60.5% of viewers in the swipe test. The viewer must see the WHOLE animal in frame 0.
+const camera = (i: number, f: number, len: number, fps: number, move: Move, rehook: boolean, clip = false) => {
   const p = f / len;
   const drift = {
     push: `scale(${1 + 0.08 * p}) translateY(${-10 * p}px)`,
@@ -97,7 +101,7 @@ const camera = (i: number, f: number, len: number, fps: number, move: Move, reho
   }
   if (i !== 0) return drift;
   const t = Math.min(1, f / (HOOK * fps));
-  const punch = 1 + 0.3 * Math.pow(1 - t, 3);
+  const punch = 1 + (clip ? 0.06 : 0.3) * Math.pow(1 - t, 3);
   const shake = f < HOOK * fps ? Math.sin(f * 2.3) * 14 * (1 - t) : 0;
   return `translate(${shake}px, ${-shake * 0.6}px) scale(${punch}) ${drift}`;
 };

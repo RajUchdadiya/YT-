@@ -206,6 +206,11 @@ def _narrate_gemini(topic, lang, work, cfg):
             dur -= cut
             print(f"  cut {cut:.1f}s of read-aloud instructions before the script")
         words = align.align(tokens, heard, dur)
+        if i0 == 0 and words and words[0][1] > 2.0:   # whisper garbled the opening (bhasmasur_mohini_hi 2026-12-14:
+            print("  word timing starts late, timing the take again")  # 1st word put at 7.8 s, a 2nd run was right)
+            words2 = align.align(tokens, align.transcribe(raw, lang), dur)
+            if words2[0][1] < words[0][1]:
+                words = words2
         json.dump(words, open(wj, "w", encoding="utf-8"), ensure_ascii=False)
     words = json.load(open(wj, encoding="utf-8"))
     pcm = _pcm(raw)                                   # resampled to SR

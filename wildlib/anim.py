@@ -87,6 +87,16 @@ def _frame_stats(video, t):
     return lum, float(((mx - mn) / np.maximum(mx, 1e-6)).mean())
 
 
+def hook_sheet(video, dst):
+    """The first second as 4 big frames (0, 0.25, 0.5, 1.0 s). Brightness numbers cannot tell whether a viewer
+    understands frame 0: owl_head_en passed the hook check but opened on a close-up of feathers (39.5% stayed).
+    Look at this sheet for every video: the whole animal and the strange thing must be readable at 0.0 s."""
+    sel = "+".join(f"eq(n\\,{n})" for n in (0, 7, 15, 30))
+    subprocess.run([FFMPEG, "-y", "-v", "error", "-i", video, "-vf", f"select='{sel}',scale=405:720,tile=4x1",
+                    "-frames:v", "1", dst], check=True)
+    return dst
+
+
 def hook_check(video, scenes, first):
     """HOOK RULES (CLAUDE.md) checked on the rendered file: the first second must be bright and colourful,
     the voice must start at once, and scene 1 must be a 2-4 word title without a sub. Warnings only."""
@@ -167,6 +177,15 @@ def _prep_clips(topic, segs, work, pub, slug):
                   f"fps=30,scale=w='2*trunc((1080+{z})/2)':h=-2:eval=frame:flags=bicubic,"
                   f"crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2',setsar=1")
             cmd = [FFMPEG, "-y", "-v", "error", "-loop", "1", "-i", it["path"]]
+        elif c.get("wide"):
+            # "wide": k (e.g. 1.4) zooms the clip out by k when the animal fills the source frame so a plain 9:16 crop
+            # shows only fur/feathers. The sharp clip sits in the middle, a blurred copy fills the bands above and below.
+            h = int(1920 / float(c["wide"])) // 2 * 2
+            vf = (f"split[a][b];[a]scale=-2:1920,crop=1080:1920:'max(0,min(iw-1080,iw*{fx}-540))':0,"
+                  f"boxblur=40:2,eq=brightness=-0.06[bg];"
+                  f"[b]scale=-2:{h}:flags=lanczos,crop=1080:{h}:'max(0,min(iw-1080,iw*{fx}-540))':0[fg];"
+                  f"[bg][fg]overlay=0:{(1920 - h) // 2},setsar=1,fps=30")
+            cmd = [FFMPEG, "-y", "-v", "error", "-stream_loop", "-1", "-ss", str(c.get("start", 0)), "-i", it["path"]]
         else:
             vf = (f"scale=-2:1920:flags=lanczos,crop=1080:1920:'max(0,min(iw-1080,iw*{fx}-540))':0,"
                   f"scale=1080:1920,setsar=1,fps=30")
@@ -245,10 +264,11 @@ def do_anim(topic, preview=False):
     st = topic["style"]
     wav, segs, total = voice.narrate(topic, lang, work)
     wav, segs, total = _fit_length(wav, segs, total, work, external)
-    if st.get("loop_test") and not external:
-        # Hindi 5:45 PM loop test (owner OK 2026-12-14): 22-30 s, last line leads back into the hook.
+    if not external and not st.get("long"):
+        # SHORTS PLAYBOOK (CLAUDE.md, 2026-12-15): 22-30 s with a loop ending is the standard on both channels.
+        # owl_head_en (23.8 s) reached ~80% avg viewed vs 51-64% for the 35-40 s Shorts. style.long: true = old 30-40 s.
         if not 22.0 <= total <= 30.0:
-            print(f"  LOOK AT THIS: loop test wants 22-30 s, got {total:.1f}s; adjust the script")
+            print(f"  LOOK AT THIS: Shorts standard is 22-30 s, got {total:.1f}s; adjust the script")
     elif total < MIN_LEN and not external:
         print(f"  NOTE: {total:.1f}s is under {MIN_LEN:.0f}s, consider a longer script")
     shutil.copy(wav, os.path.join(pub, "voice.wav"))
@@ -286,7 +306,8 @@ def do_anim(topic, preview=False):
 
     raw = os.path.join(work, "render_raw.mp4")
     scale = " --scale=0.5" if preview else ""
-    cores = int(os.environ.get("WILD_CONCURRENCY") or max(1, (os.cpu_count() or 4) // 2))
+    n = os.cpu_count() or 4                          # normal mode: 1/4 of the cores; --fast: 1/2 (owner 2026-12-14)
+    cores = int(os.environ.get("WILD_CONCURRENCY") or max(1, n // 2 if os.environ.get("WILD_FAST") else n // 4))
     print("Rendering animation (Remotion)...")
     _npx(f'remotion render src/index.ts Story "{raw}" --props="{pfile}" --concurrency={cores}{scale} --crf=18 --log=warn')
 
@@ -306,6 +327,7 @@ def do_anim(topic, preview=False):
             _npx(f'remotion still src/index.ts Thumbnail "{os.path.join(out, f"thumbnail_{i + 1}.png")}" --props="{tf}" --log=warn')
     for line in hook_check(video, scenes, topic["scenes"][0]):
         print("  " + line)
+    print(f"  hook frames: {hook_sheet(video, os.path.join(work, 'hook.png'))}  (look: whole animal + the strange thing at 0.0 s?)")
     if not preview:
         size = _probe(video)
         if size != FORMAT:

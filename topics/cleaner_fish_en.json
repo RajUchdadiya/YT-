@@ -1,0 +1,254 @@
+{
+ "slug": "cleaner_fish_en",
+ "format": "anim",
+ "lang": "en",
+ "channel": "en",
+ "style": {
+  "voice": {
+   "en": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "max_gap": 0.35
+   }
+  },
+  "tone": "wonder",
+  "loop_test": true,
+  "music": "deep",
+  "music_vol": 0.18,
+  "drums": true,
+  "bpm": 100,
+  "particles": "none"
+ },
+ "title": {
+  "en": "This tiny fish passed the mirror test"
+ },
+ "queries": {
+  "puffer": {
+   "search": "pufferfish",
+   "must": [
+    "puffer"
+   ],
+   "only": [
+    "pixabay"
+   ],
+   "n": 20
+  },
+  "wrasse": {
+   "search": "cleaner wrasse",
+   "must": [],
+   "only": [
+    "pixabay"
+   ],
+   "n": 20
+  }
+ },
+ "scenes": [
+  {
+   "en": "This tiny fish swims into giant open mouths. And nobody eats it.",
+   "title": "INTO THE MOUTH",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.95,
+   "highlight": [
+    "tiny",
+    "mouths",
+    "nobody"
+   ],
+   "clip": {
+    "q": "puffer",
+    "pick": 0,
+    "start": 1.5,
+    "focus": 0.6,
+    "wide": 1.25,
+    "eq": "gamma=1.7:brightness=0.05:saturation=1.15"
+   },
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ],
+    [
+     0.3,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "en": "It's a cleaner wrasse, eating their parasites up to two thousand times a day.",
+   "title": "2,000 VISITS A DAY",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.7,
+   "highlight": [
+    "cleaner",
+    "parasites",
+    "thousand"
+   ],
+   "clip": {
+    "q": "wrasse",
+    "pick": 1,
+    "start": 0.0,
+    "focus": 0.5,
+    "eq": "gamma=1.4:brightness=0.03:saturation=1.1"
+   },
+   "sfx": [
+    [
+     0.2,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "en": "Even moray eels open wide and wait.",
+   "title": "EVEN KILLERS WAIT",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.7,
+   "highlight": [
+    "moray",
+    "wide"
+   ],
+   "clip": {
+    "q": "wrasse",
+    "pick": 3,
+    "start": 1.0,
+    "focus": 0.35,
+    "eq": "gamma=1.15:saturation=1.1"
+   }
+  },
+  {
+   "en": "But here's the crazy part. Scientists gave it a mirror.",
+   "title": "THE MIRROR TEST",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.95,
+   "highlight": [
+    "crazy",
+    "mirror"
+   ],
+   "clip": {
+    "q": "puffer",
+    "pick": 1,
+    "start": 0.0,
+    "focus": 0.5
+   },
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "en": "They marked its throat. It saw the mark and tried to scrape it off.",
+   "title": "IT KNOWS ITSELF",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.75,
+   "highlight": [
+    "mark",
+    "scrape"
+   ],
+   "clip": {
+    "q": "wrasse",
+    "pick": 1,
+    "start": 9.0,
+    "focus": 0.5,
+    "eq": "gamma=1.4:brightness=0.03:saturation=1.1"
+   },
+   "sfx": [
+    [
+     0.3,
+     "chime"
+    ]
+   ]
+  },
+  {
+   "en": "Chimps pass this test. Most dogs don't. This fish did.",
+   "title": "FISH 1, DOGS 0",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.8,
+   "highlight": [
+    "Chimps",
+    "dogs",
+    "fish"
+   ],
+   "clip": {
+    "q": "puffer",
+    "pick": 4,
+    "start": 0.0,
+    "focus": 0.5
+   }
+  },
+  {
+   "en": "Dog or fish, who's smarter? Because",
+   "title": "DOG OR FISH?",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.55,
+   "highlight": [
+    "Dog",
+    "fish"
+   ],
+   "clip": {
+    "q": "puffer",
+    "pick": 0,
+    "start": 9.0,
+    "focus": 0.6,
+    "wide": 1.25,
+    "eq": "gamma=1.7:brightness=0.05:saturation=1.15"
+   },
+   "pause": 0.1
+  }
+ ],
+ "sources": [
+  "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3000021",
+  "https://www.mpg.de/12704402/cleaner-wrasse-self-awareness",
+  "https://www.nationalgeographic.com/animals/article/fish-cleaner-wrasse-self-aware-mirror-test-intelligence-news",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC1626376"
+ ],
+ "upload": {
+  "titles": [
+   "This Tiny Fish Passed the Mirror Test 🐟",
+   "Why Big Fish Never Eat This Tiny Fish",
+   "Is This Fish Smarter Than Your Dog? 🐟"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#fish",
+   "#ocean"
+  ],
+  "hashtags": [
+   "#AnimalFacts",
+   "#MarineLife",
+   "#Science",
+   "#Wildlife",
+   "#Nature",
+   "#Ocean"
+  ],
+  "tags": [
+   "cleaner wrasse",
+   "cleaner fish",
+   "mirror test",
+   "fish mirror test",
+   "fish self recognition",
+   "are fish smart",
+   "smartest fish",
+   "fish smarter than dogs",
+   "porcupinefish",
+   "moray eel",
+   "coral reef",
+   "cleaning station",
+   "marine life",
+   "ocean facts",
+   "animal facts",
+   "animal intelligence",
+   "shorts"
+  ],
+  "location": "Osaka Metropolitan University, Osaka, Japan",
+  "playlist": "Ocean Secrets",
+  "pinned_comment": "Dog 🐶 or fish 🐟: who's smarter? One word below 👇",
+  "thumbnail": 1
+ }
+}
