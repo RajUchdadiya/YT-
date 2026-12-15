@@ -21,3 +21,4 @@ music/*.wav
 .idea/
 Thumbs.db
 .DS_Store
+ideas_*.md

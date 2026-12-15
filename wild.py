@@ -146,7 +146,7 @@ def low_cpu(fast):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "render", "all", "anim", "preview", "upload", "epic"])
+    ap.add_argument("cmd", choices=["fetch", "render", "all", "anim", "preview", "upload", "epic", "ideas"])
     ap.add_argument("topic")
     ap.add_argument("--voice", default="hi", help="spoken language (default hi)")
     ap.add_argument("--text", default="en", help="subtitle/on-screen language (default en)")
@@ -158,6 +158,10 @@ def main():
     a = ap.parse_args()
     low_cpu(a.fast)
     load_env()
+    if a.cmd == "ideas":                     # real YouTube search demand: wild.py ideas hi | en | "kya ullu"
+        from wildlib import ideas
+        print(ideas.run(a.topic, os.path.dirname(os.path.abspath(__file__))))
+        return
     topic = json.load(open(a.topic, encoding="utf-8"))
     t0 = time.time()
     if a.cmd == "upload":
