@@ -5,6 +5,7 @@ import {Thumbnail} from './Thumbnail';
 import {StoryProps} from './types';
 import {Gallery, Contact} from './epic/Gallery';
 import {Epic, EpicThumb, EpicProps} from './epic/Epic';
+import {ShortContact} from './ShortContact';
 
 export const FPS = 30;
 
@@ -28,6 +29,7 @@ export const Root: React.FC = () => (
     />
     <Still id="EpicThumb" component={EpicThumb as any} width={1280} height={720} defaultProps={{title: '', sub: '', left: 'arjun', right: 'karna'}} />
     <Still id="Contact" component={Contact as any} width={1920} height={1080} defaultProps={{page: 0, at: 4} as any} />
+    <Still id="ShortContact" component={ShortContact as any} width={2160} height={2560} defaultProps={{scenes: [], page: 0, at: 0.3} as any} />
     <Still id="Gallery" component={Gallery as any} width={1920} height={1080} defaultProps={{}} />
   </>
 );

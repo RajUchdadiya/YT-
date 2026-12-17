@@ -150,8 +150,9 @@ const StripeCard: React.FC<{x: number; y: number; seed: string; w?: number; h?: 
 // ---------------------------------------------------------------- the tiger, side view (ground at y=0, facing right)
 // walk: leg swing. skinR/skinC: circular "fur removed" window (local coords). skinX: fur removed left of this x.
 // dv: deer vision 0..1 (orange fur turns grass green). roar: 0..1 open mouth.
-type TigerProps = {t: number; walk?: number; seed?: string; skinR?: number; skinC?: [number, number]; skinX?: number; dv?: number; roar?: number};
-export const Tiger: React.FC<TigerProps> = ({t, walk = 0, seed = 'raja', skinR = 0, skinC = [-60, -340], skinX, dv = 0, roar = 0}) => {
+// dip: 0..1 lowers and tilts the head forward (Machli biting the crocodile's neck, 2026-12-16); 0 = unchanged.
+type TigerProps = {t: number; walk?: number; seed?: string; skinR?: number; skinC?: [number, number]; skinX?: number; dv?: number; roar?: number; dip?: number; fish?: boolean; fierce?: boolean; bite?: boolean};
+export const Tiger: React.FC<TigerProps> = ({t, walk = 0, seed = 'raja', skinR = 0, skinC = [-60, -340], skinX, dv = 0, roar = 0, dip = 0, fish = false, fierce = false, bite = false}) => {
   const u = React.useId().replace(/:/g, '');
   const FUR = mixC('#f08a24', '#5e9a38', dv), FUR_L = mixC('#ffb45a', '#86bf4e', dv), FUR_D = mixC('#c9661a', '#4a7e2c', dv);
   const BELLY = mixC('#fff3e0', '#d4e4a8', dv);
@@ -160,7 +161,8 @@ export const Tiger: React.FC<TigerProps> = ({t, walk = 0, seed = 'raja', skinR =
   const rot = (ph: number) => Math.sin(t * 0.2 + ph) * 14 * walk;
   const sw = Math.sin(t * 0.1) * 22;
   const body = `M-330,-330 C-345,${-425 - breathe} -250,${-455 - breathe} -130,-445 C-10,-436 110,-458 230,-448 C320,-440 350,-380 336,-318 C324,-268 270,-238 190,-236 L-230,-236 C-300,-240 -326,-280 -330,-330 Z`;
-  const neck = 'M170,-446 C250,-470 300,-520 330,-560 L430,-470 C420,-380 360,-280 280,-246 L200,-240 Z';
+  const ny = dip * 200, nx = dip * 70;
+  const neck = `M170,-446 C250,-470 ${300 + nx * 0.5},${-520 + ny * 0.6} ${330 + nx},${-560 + ny} L${430 + nx},${-470 + ny} C${420 + nx * 0.6},${-380 + ny * 0.5} 360,-280 280,-246 L200,-240 Z`;
   const leg = (x: number, ph: number, back: boolean, far: boolean) => (
     <g transform={`translate(${x} -330) rotate(${rot(ph)})`}>
       <path d={back ? 'M-62,-20 C-70,110 -40,220 -30,318 L34,318 C40,220 60,110 56,-20 Z' : 'M-44,-10 C-46,120 -34,230 -30,318 L32,318 C36,230 44,120 44,-10 Z'} fill={far ? FUR_D : FUR} />
@@ -199,7 +201,7 @@ export const Tiger: React.FC<TigerProps> = ({t, walk = 0, seed = 'raja', skinR =
       {leg(-200, 0, true, false)}
       {leg(250, Math.PI, false, false)}
       {/* head */}
-      <g transform={`translate(380 -520) rotate(${-4 - roar * 8})`}>
+      <g transform={`translate(${380 + nx} ${-520 + ny}) rotate(${-4 - roar * 8 + dip * 30})`}>
         <circle cx={-44} cy={-98} r={34} fill={FUR_D} stroke={STRIPE} strokeWidth={6} />
         <circle cx={26} cy={-110} r={36} fill={FUR} stroke={STRIPE} strokeWidth={7} />
         <circle cx={26} cy={-106} r={18} fill={BELLY} />
@@ -211,6 +213,15 @@ export const Tiger: React.FC<TigerProps> = ({t, walk = 0, seed = 'raja', skinR =
         {['M-20,-114 C-10,-86 -20,-66 -10,-50', 'M12,-118 C20,-92 12,-74 22,-60', 'M-64,-86 C-44,-74 -44,-56 -34,-44', 'M-100,0 C-70,6 -50,0 -30,12', 'M-96,34 C-70,40 -56,34 -36,46', 'M100,-64 C116,-50 130,-48 146,-50'].map((d, i) => (
           <path key={i} d={d} stroke={STRIPE} strokeWidth={i < 3 ? 10 : 9} fill="none" strokeLinecap="round" />
         ))}
+        {/* bite: jaws clamped on a croc's neck (green band between them), long fangs sunk in, snarl wrinkles */}
+        {bite && <g>
+          <path d="M50,40 C90,28 150,30 196,44 L200,112 C150,124 90,120 50,108 Z" fill="#5a1414" />
+          <path d="M20,58 C80,50 160,56 250,70 L250,116 C160,104 80,100 20,104 Z" fill="#6f7d48" stroke="#2c361a" strokeWidth={5} />
+          {[50, 90, 130, 170, 210].map((x, i) => <path key={i} d={`M${x},${56 + i * 2} l12,-14 l12,${14 + 1}`} fill="#4a5730" />)}
+          <path d="M28,92 C90,96 160,100 246,106" stroke="#ddd29a" strokeWidth={8} fill="none" opacity={0.8} />
+          <path d="M60,108 C100,140 160,140 196,110 C170,126 100,128 60,108 Z" fill="#fff2c2" />
+          {[[110, 114], [172, 112]].map(([x, y], i) => <path key={i} d={`M${x - 9},${y} L${x + 9},${y} L${x},${y - 30} Z`} fill="#fffdf4" stroke={STRIPE} strokeWidth={3} />)}
+        </g>}
         {/* jaw (opens for the roar) */}
         {roar > 0.05 && <path d={`M66,56 L170,50 L166,${62 + roar * 40} C140,${84 + roar * 34} 92,${84 + roar * 22} 66,56 Z`} fill="#6a1a1a" />}
         {roar > 0.05 && <path d={`M138,54 l8,${18 * roar} l8,${-18 * roar} Z M96,58 l7,${16 * roar} l7,${-16 * roar} Z`} fill="#fffdf4" />}
@@ -221,10 +232,21 @@ export const Tiger: React.FC<TigerProps> = ({t, walk = 0, seed = 'raja', skinR =
         <path d="M160,8 C178,6 184,22 172,32 L158,34 C148,26 148,12 160,8 Z" fill="#d27a6e" stroke={STRIPE} strokeWidth={3} />
         <path d="M120,50 C140,60 160,52 166,40" stroke={STRIPE} strokeWidth={4} fill="none" />
         {[[-6, 0], [6, 10], [16, 22]].map(([dy, dx], i) => <path key={i} d={`M150,${46 + dy} l${110 + dx},${dy * 2 - 8}`} stroke="#fffdf4" strokeWidth={3} opacity={0.85} />)}
+        {bite && <g>
+          {[[96, 62], [150, 64]].map(([x, y], i) => <path key={i} d={`M${x - 12},${y} L${x + 12},${y} L${x + 2},${y + 54} Z`} fill="#fffdf4" stroke={STRIPE} strokeWidth={4} />)}
+          {[0, 1, 2].map(i => <path key={i} d={`M${104 + i * 16},${-8 + i * 3} q10,-10 20,0`} stroke={STRIPE} strokeWidth={5} fill="none" strokeLinecap="round" />)}
+        </g>}
+        {/* Machli's fish-shaped cheek mark (her name: machhli = fish), with a gold glow */}
+        {fish && <g transform="translate(-40 40) rotate(-10)">
+          <ellipse rx={44} ry={22} fill="none" stroke="#ffd86a" strokeWidth={10} opacity={0.5 + 0.4 * Math.sin(t * 0.2)} />
+          <path d="M-30,0 C-14,-18 14,-18 26,0 C14,18 -14,18 -30,0 Z M26,0 L44,-14 L40,0 L44,14 Z" fill={STRIPE} />
+        </g>}
         {/* white brow patch + amber eye */}
         <ellipse cx={58} cy={-56} rx={28} ry={12} fill={BELLY} />
         <g transform="translate(62 -28)">
-          {blink ? <path d="M-22,0 Q0,10 22,0" stroke={STRIPE} strokeWidth={6} fill="none" strokeLinecap="round" />
+          {fierce ? <><ellipse rx={21} ry={13} fill="#ffb020" stroke={STRIPE} strokeWidth={5} /><ellipse cx={6} rx={4} ry={11} fill="#140a04" /><circle cx={2} cy={-5} r={3} fill="#fff" />
+            <path d="M-30,-30 L30,-8 L30,-2 L-30,-20 Z" fill={STRIPE} /></>
+          : blink ? <path d="M-22,0 Q0,10 22,0" stroke={STRIPE} strokeWidth={6} fill="none" strokeLinecap="round" />
             : <><ellipse rx={21} ry={15} fill="#f4c430" stroke={STRIPE} strokeWidth={5} /><circle cx={5} r={8} fill="#140a04" /><circle cx={1} cy={-4} r={4} fill="#fff" /></>}
         </g>
       </g>

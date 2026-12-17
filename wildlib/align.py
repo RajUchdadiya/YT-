@@ -25,7 +25,28 @@ def transcribe(wav, lang="hi", size="small"):
     with _w.open(wav, "rb") as w:
         total = w.getnframes() / w.getframerate()
     if total <= 45:
-        return _transcribe_proc(wav, lang, size)
+        heard = _transcribe_proc(wav, lang, size)
+        # whisper sometimes stops early (reborn_chooha_ep3_hi, 2026-12-17: nothing heard after 14.9 s of a 30 s take,
+        # scenes 4-6 got squeezed into 1 s). Transcribe the rest from the last heard word and join.
+        last = heard[-1][2] if heard else 0.0
+        if total - last > 3.0:
+            # one long rest piece looped into garbage too, so go on in short 8 s pieces, each starting at the end of
+            # the last word heard (no cut through a word).
+            from .config import FFMPEG
+            stop0, out = last, f"{wav}.rest.wav"
+            while total - last > 1.5:
+                t0 = max(0.0, last - 0.05)
+                ln = _quiet_cut(wav, t0, total)   # end the piece in a pause, never inside a word
+                subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{t0:.3f}", "-t", f"{ln:.3f}", "-i", wav, out], check=True)
+                rest = [(w, a + t0, b + t0) for w, a, b in _transcribe_proc(out, lang, size) if a + t0 >= last - 0.05 and len(w) < 30]
+                if not rest:
+                    break
+                heard += rest
+                last = rest[-1][2]
+            if os.path.exists(out):
+                os.remove(out)
+            print(f"  whisper stopped at {stop0:.1f}s of {total:.1f}s: re-timed the rest in short pieces, now to {last:.1f}s")
+        return heard
     from .config import FFMPEG
     parts, t = [], 0.0
     while t < total - 0.5:
@@ -39,6 +60,22 @@ def transcribe(wav, lang="hi", size="small"):
         heard += [(w, a + t0, b + t0) for w, a, b in ws]
         os.remove(f)
     return heard
+
+
+def _quiet_cut(wav, t0, total, lo=5.0, hi=8.0):
+    """Length of a piece starting at t0 that ends in the quietest 0.2 s between lo and hi seconds."""
+    import wave as _w
+    if t0 + hi >= total:
+        return total - t0 + 0.2
+    with _w.open(wav, "rb") as w:
+        sr, ch = w.getframerate(), w.getnchannels()
+        w.setpos(int((t0 + lo) * sr))
+        a = np.frombuffer(w.readframes(int((hi - lo) * sr)), dtype=np.int16).reshape(-1, ch)[:, 0].astype(float)
+    win = int(0.2 * sr)
+    if len(a) < win * 2:
+        return hi
+    e = np.convolve(a * a, np.ones(win), "valid")
+    return lo + (int(np.argmin(e)) + win / 2) / sr
 
 
 def _transcribe_proc(wav, lang="hi", size="small"):

@@ -1,0 +1,186 @@
+{
+ "slug": "reborn_chooha_ep1_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "max_gap": 0.32,
+    "tempo": 1.1
+   }
+  },
+  "tone": "dramatic",
+  "loop_test": true,
+  "music": "deep",
+  "music_vol": 0.2,
+  "drums": true,
+  "bpm": 104,
+  "particles": "none",
+  "thumbnail": true
+ },
+ "title": {
+  "hi": "रीबॉर्न चूहा, एपिसोड 1",
+  "en": "Reborn as a weak mouse, Episode 1"
+ },
+ "thumb": {
+  "title": "Chooha Reborn Hua",
+  "sub": "Episode 1",
+  "visual": "cr_hook",
+  "mood": "day"
+ },
+ "scenes": [
+  {
+   "hi": "इस चूहे को कोबरा ने मार दिया था। पर ये फिर ज़िंदा हो गया, एक सिस्टम के साथ।",
+   "en": "A cobra killed this mouse. But it came back to life, with a system.",
+   "title": "Chooha Reborn Hua",
+   "visual": "cr_hook",
+   "mood": "day",
+   "intensity": 1.0,
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ],
+    [
+     0.25,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "hi": "सबसे कमज़ोर जानवर था चिंटू। कोबरा का एक वार, और सब ख़त्म।",
+   "en": "Chintu was the weakest animal in the jungle. One strike from a cobra, and it was over.",
+   "title": "Cobra Ka Vaar",
+   "visual": "cr_death",
+   "mood": "night",
+   "intensity": 0.9,
+   "sfx": [
+    [
+     1.6,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "hi": "फिर आवाज़ आई। जिसे हराओगे, उसकी ताक़त तुम्हारी।",
+   "en": "Then a voice: whoever you defeat, their power is yours.",
+   "title": "System Activate",
+   "visual": "cr_system",
+   "mood": "night",
+   "intensity": 0.9,
+   "in": "light",
+   "sfx": [
+    [
+     0.2,
+     "chime"
+    ]
+   ]
+  },
+  {
+   "hi": "पहला दुश्मन, बिच्छू। उसने ज़ोर से डंक मारा।",
+   "en": "First enemy: a scorpion. It stung him hard.",
+   "title": "Pehla Dushman",
+   "visual": "cr_sting",
+   "mood": "day",
+   "intensity": 1.0,
+   "sfx": [
+    [
+     0.0,
+     "whoosh"
+    ],
+    [
+     0.9,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "hi": "पर चिंटू को दर्द ही नहीं हुआ! सच में, एक चूहे पर बिच्छू का ज़हर बेअसर है।",
+   "en": "But Chintu felt no pain! In real life, scorpion venom barely affects one kind of mouse.",
+   "title": "Dard Hi Nahi Hua",
+   "visual": "cr_immune",
+   "mood": "day",
+   "intensity": 0.85,
+   "sfx": [
+    [
+     0.1,
+     "chime"
+    ]
+   ]
+  },
+  {
+   "hi": "लेवल अप! नई पावर मिली, ज़हर कवच।",
+   "en": "Level up! New power: venom shield.",
+   "title": "Nayi Power Mili",
+   "visual": "cr_level",
+   "mood": "day",
+   "intensity": 1.0,
+   "in": "light",
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ],
+    [
+     0.6,
+     "chime"
+    ]
+   ]
+  },
+  {
+   "hi": "अगला निशाना, दीवार वाली छिपकली। और आख़िर में, वो कोबरा।",
+   "en": "Next target: the lizard that walks on walls. And at the end, that cobra.",
+   "title": "Agla Shikaar",
+   "visual": "cr_next",
+   "mood": "dusk",
+   "intensity": 0.8,
+   "pause": 0.15
+  }
+ ],
+ "sources": [
+  "https://www.science.org/doi/10.1126/science.1236146",
+  "https://www.nationalgeographic.com/animals/article/131024-grasshopper-mice-bark-scorpions-venom-pain-science",
+  "https://en.wikipedia.org/wiki/Grasshopper_mouse"
+ ],
+ "upload": {
+  "titles": [
+   "Reborn As A Kamzor Chooha | Episode 1 🐭",
+   "Kamzor Chooha Reborn Hua, Ab Har Jaanwar Ki Power Lega 🐭",
+   "Chooha vs Bichhoo: Reborn Chintu Ka Pehla Level 🐭"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#reborn",
+   "#cartoon"
+  ],
+  "hashtags": [
+   "#JaanwarKeRaaz",
+   "#HindiCartoon",
+   "#AnimalStory",
+   "#LevelUp"
+  ],
+  "tags": [
+   "reborn as a mouse",
+   "reborn cartoon hindi",
+   "reborn chooha",
+   "system wala cartoon",
+   "level up cartoon",
+   "chooha cartoon",
+   "chuha aur bichhu",
+   "chuha vs bichhu",
+   "grasshopper mouse",
+   "scorpion vs mouse",
+   "animal story hindi",
+   "hindi kahani cartoon",
+   "jaanwar ke raaz",
+   "shorts"
+  ],
+  "location": "Sonoran Desert, Arizona, USA",
+  "playlist": "Reborn Chooha (Series)",
+  "pinned_comment": "Chintu cobra ko hara payega? Haan 💪 ya Na 🐍 Ek shabd mein likho 👇",
+  "thumbnail": 1
+ }
+}

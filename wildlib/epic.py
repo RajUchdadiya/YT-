@@ -41,7 +41,8 @@ def narrate(topic, work):
         scenes = [dict(sc) for sc in sec["scenes"]]
         scenes[-1]["pause"] = gap
         print(f"  section {i + 1}/{len(topic['sections'])}: {sec['name']}")
-        wav, ss, total = voice._narrate_gemini({"scenes": scenes, "style": {}}, "hi", sw, cfg)
+        # a section may override voice settings, e.g. {"model": ...} when the daily quota of the main TTS model ran out
+        wav, ss, total = voice._narrate_gemini({"scenes": scenes, "style": {}}, "hi", sw, {**cfg, **sec.get("voice", {})})
         with wave.open(wav, "rb") as w:
             parts.append(np.frombuffer(w.readframes(w.getnframes()), np.int16))
         for g in ss:
@@ -186,7 +187,7 @@ def do_epic(topic, prep=False, frames=None, scale=None, sections=None):
     if frames or sections:
         print(video); return video
     mids = [s["start"] + s["dur"] * 0.55 for s in scenes]
-    sheet = review(video, mids, os.path.join(work, "review.png"), [f"{i + 1}: {t / 60:.0f}:{t % 60:04.1f}" for i, t in enumerate(mids)])
+    sheet = review(video, mids, os.path.join(work, "review.png"), [f"{i + 1}: {int(t // 60)}:{t % 60:04.1f}" for i, t in enumerate(mids)])
     _srt(segs, os.path.join(out, "subtitles.srt"))
     for i, th in enumerate(topic.get("thumbs", [])[:2]):
         tf = os.path.join(work, f"thumb_props_{i}.json")

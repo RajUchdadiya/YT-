@@ -167,16 +167,26 @@ def _prep_clips(topic, segs, work, pub, slug):
         need = sg["dur"] + 1.2
         fx = c.get("focus", 0.5)
         dst = os.path.join(pub, f"clip_{i}.mp4")
-        if it.get("kind") == "image":
+        if it.get("kind") == "image" and not c.get("wide"):
             # a real photo (no free video exists, e.g. opossum): 9:16 crop around focus + a slow, smooth zoom
             # ("zoom": "in" default, or "out"). The scale runs per frame, so the move has no zoompan jitter.
             fy = c.get("focus_y", 0.5)
-            z = f"(162-162*t/{need:.2f})" if c.get("zoom") == "out" else f"(162*t/{need:.2f})"  # extra width, px
+            # extra width, px; clamped to 0..162: the last frame can fall just past `need`, and a width under 1080
+            # made the 1080x1920 crop crash ffmpeg (0xC0000005) on "zoom": "out" (otter_hands_en, 2026-12-16)
+            z = (f"max(0,162-162*t/{need:.2f})" if c.get("zoom") == "out" else f"min(162,162*t/{need:.2f})")
+            # "rot": 90 / -90 / 180 turns a top-down landscape photo upright (two otters side by side fit 9:16 that way).
+            # Done with PIL: ffmpeg's transpose crashed (0xC0000005) when started from Python on this PC.
+            src = it["path"]
+            if c.get("rot"):
+                from PIL import Image
+                src = f"{os.path.splitext(it['path'])[0]}_rot{c['rot']}.png"
+                if not os.path.exists(src):
+                    Image.open(it["path"]).convert("RGB").rotate(-int(c["rot"]), expand=True).save(src)
             vf = (f"scale=1242:2208:force_original_aspect_ratio=increase:flags=lanczos,"
                   f"crop=1242:2208:'max(0,min(iw-1242,iw*{fx}-621))':'max(0,min(ih-2208,ih*{fy}-1104))',"
                   f"fps=30,scale=w='2*trunc((1080+{z})/2)':h=-2:eval=frame:flags=bicubic,"
                   f"crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2',setsar=1")
-            cmd = [FFMPEG, "-y", "-v", "error", "-loop", "1", "-i", it["path"]]
+            cmd = [FFMPEG, "-y", "-v", "error", "-loop", "1", "-i", src]
         elif c.get("wide"):
             # "wide": k (e.g. 1.4) zooms the clip out by k when the animal fills the source frame so a plain 9:16 crop
             # shows only fur/feathers. The sharp clip sits in the middle, a blurred copy fills the bands above and below.
@@ -185,7 +195,9 @@ def _prep_clips(topic, segs, work, pub, slug):
                   f"boxblur=40:2,eq=brightness=-0.06[bg];"
                   f"[b]scale=-2:{h}:flags=lanczos,crop=1080:{h}:'max(0,min(iw-1080,iw*{fx}-540))':0[fg];"
                   f"[bg][fg]overlay=0:{(1920 - h) // 2},setsar=1,fps=30")
-            cmd = [FFMPEG, "-y", "-v", "error", "-stream_loop", "-1", "-ss", str(c.get("start", 0)), "-i", it["path"]]
+            # also for a landscape photo whose animal sits low in the frame (sea otter mother, 2026-12-16)
+            cmd = ([FFMPEG, "-y", "-v", "error", "-loop", "1", "-i", it["path"]] if it.get("kind") == "image" else
+                   [FFMPEG, "-y", "-v", "error", "-stream_loop", "-1", "-ss", str(c.get("start", 0)), "-i", it["path"]])
         else:
             vf = (f"scale=-2:1920:flags=lanczos,crop=1080:1920:'max(0,min(iw-1080,iw*{fx}-540))':0,"
                   f"scale=1080:1920,setsar=1,fps=30")
@@ -317,6 +329,10 @@ def do_anim(topic, preview=False):
     mids = [s["start"] + s["dur"] * 0.6 for s in scenes]
     sheet = render.review_sheet(video, mids, os.path.join(work, "review.png"), [f"{i + 1}: {t:.1f}s" for i, t in enumerate(mids)],
                                 safe=(SAFE_X, SAFE_TOP, FORMAT[0] - SAFE_X, SAFE_BOTTOM))
+    if not preview and not external and st.get("thumbnail"):  # owner asked for one thumbnail (2026-12-16, machli)
+        tf = os.path.join(work, "thumb_props_0.json")
+        json.dump(dict(props, thumb=topic.get("thumb")), open(tf, "w", encoding="utf-8"), ensure_ascii=False)
+        _npx(f'remotion still src/index.ts Thumbnail "{os.path.join(out, "thumbnail.png")}" --props="{tf}" --log=warn')
     if not preview and external:                      # our own Shorts: only <slug>.mp4 + upload.md (owner 2026-12-11)
         if lang != "hi":
             write_srt(segs, os.path.join(out, "subtitles.srt"))
@@ -333,6 +349,8 @@ def do_anim(topic, preview=False):
         if size != FORMAT:
             raise RuntimeError(f"Wrong format {size}, must be {FORMAT} (9:16)")
         thumbs = [os.path.join(out, f"thumbnail_{i + 1}.png") for i in range(2)] if external else []
+        if not external and st.get("thumbnail"):
+            thumbs = [os.path.join(out, "thumbnail.png")]
         tc = text_check(video, scenes, thumbs, os.path.join(work, "text_check.png"))
         print(f"  format {size[0]}x{size[1]} (9:16) OK\n  text check: {tc}")
     if not preview and not external:

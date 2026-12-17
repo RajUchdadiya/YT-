@@ -1,8 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
-import {Backdrop, Effects, W} from './Backdrops';
+import {Backdrop, Effects, W, Pyre} from './Backdrops';
+import {HSETS, Throne, CityGate} from './Harish';
+import {YSETS, Bed, Vimana, Desk, GhostRim} from './Yama';
 import {Placed, WheelProp, GROUND, Pose} from './Warrior';
 import {SETS, GoldText} from './Sets';
+Object.assign(SETS, HSETS, YSETS);
 import {FONT, fitSize} from '../parts/Text';
 
 // Long 16:9 video (1920x1080). Each scene is either a set piece ("set") or a stage:
@@ -10,7 +13,7 @@ import {FONT, fitSize} from '../parts/Text';
 export type EpicScene = {
   start: number; dur: number; words: [string, number, number][]; marks: number[]; rank?: number; sec: string;
   set?: string; bg?: string; mood?: string; fx?: string[]; label?: string; prop?: string;
-  cast?: {w: string; x: number; p?: Pose; a?: string; s?: number; f?: boolean; e?: any; o?: number}[];
+  cast?: {w: string; x: number; p?: Pose; a?: string; s?: number; f?: boolean; e?: any; o?: number; y?: number; i?: any; g?: boolean | 'dark'}[];
   sfx?: [number, string][]; [k: string]: any;
 };
 export type EpicProps = {total: number; voice: string; music?: string; musicVol?: number; scenes: EpicScene[]; ranks: any; honours: any; title: string};
@@ -79,12 +82,43 @@ export const Stage: React.FC<{s: EpicScene; t: number; dur: number; pan: number;
       <svg width={W} height={1080} style={{position: 'absolute', transform: `translateX(${pan}px)`}}>
         {s.prop === 'sunkwheel' && <g><WheelProp x={W * 0.5 + 220} y={GROUND - 30} r={100} t={t} />
           <rect x={W * 0.5 + 80} y={GROUND - 10} width={300} height={130} fill="#3e2614" /></g>}
-        {cast.map((c, k) => (
-          <Placed key={k} who={c.w} x={c.x} s={c.s || 1} pose={c.p || 'stand'} anim={c.a} flip={c.f} t={t} expr={c.e} op={c.o ?? 1} seed={k}
-            y={GROUND + (1 - (c.s || 1)) * -120} />
-        ))}
+        {s.prop === 'throne' && <Throne x={W * (s.propX ?? 0.72)} y={GROUND} />}
+        {s.prop === 'pyre' && <g>
+          <Pyre x={W * 0.56} y={GROUND - 10} s={1.05} t={t} lit={false} />
+          <Placed who="rohit_van" x={0.56 + 0.06} s={0.62} pose="down" t={t} y={GROUND - 100} />
+          <rect x={W * 0.56 - 120} y={GROUND - 128} width={250} height={30} rx={14} fill="#f4efe2" opacity={0.9} />
+        </g>}
+        {s.prop === 'pyre_lit' && <g>
+          <Pyre x={W * 0.56} y={GROUND - 10} s={1.05} t={t} lit />
+          <rect x={W * 0.56 - 120} y={GROUND - 128} width={250} height={30} rx={14} fill="#f4efe2" opacity={0.85} />
+        </g>}
+        {s.prop === 'bed' && <Bed x={W * 0.5} t={t} />}
+        {s.prop === 'vimana' && <Vimana x={W * 0.5} y={300} t={t} />}
+        {s.prop === 'desk' && <Desk x={W * 0.45} t={t} />}
+        {s.rope && cast.length > 1 && (() => {
+          const a = cast[0], b = cast[1], walk = (k: any) => (k.a === 'walk' ? Math.min(1, t / 6) * 120 : 0);
+          const x1 = a.x * W + walk(a) + 40, y1 = GROUND - 300 * (a.s || 1), x2 = b.x * W + walk(b) + 20, y2 = GROUND - 300;
+          return <path d={`M${x1},${y1} Q${(x1 + x2) / 2},${y1 + 60 + 10 * Math.sin(t * 2)} ${x2},${y2}`} stroke="#8a6a3a" strokeWidth={7} fill="none" />;
+        })()}
+        {cast.map((c, k) => {
+          const walkin = c.a === 'walkin' ? (1 - Math.min(1, t / 1.6)) * 0.22 * (c.f ? 1 : -1) : 0;
+          const yy = GROUND + (1 - (c.s || 1)) * -120 + (c.y || 0);
+          const ghost = c.g ? (c.g === 'dark' ? '#4a3a58' : '#e2f2ff') : undefined;
+          const walkX = c.a === 'walk' ? Math.min(1, t / 6) * 120 : 0;
+          return <g key={k}>
+            {ghost && <ellipse cx={c.x * W + walkX} cy={yy - 250 * (c.s || 1)} rx={210 * (c.s || 1)} ry={330 * (c.s || 1)} fill={c.g === 'dark' ? '#c0281e' : '#bfe0ff'}
+              opacity={(c.g === 'dark' ? 0.16 : 0.24) + 0.05 * Math.sin(t * 2.5 + k)} />}
+            {ghost && <GhostRim />}
+            <g transform={ghost ? `translate(0 ${Math.sin(t * 1.8 + k) * 8 - 10})` : undefined} filter={ghost ? `url(#${c.g === 'dark' ? 'grimD' : 'grim'})` : undefined}>
+              <Placed who={c.w} x={c.x + walkin} s={c.s || 1} pose={c.p || 'stand'} anim={c.a === 'walkin' ? (t < 1.6 ? 'walk' : undefined) : c.a} flip={c.f} t={t} expr={c.e}
+                op={c.o ?? (ghost ? 0.78 : 1)} seed={k} y={yy} item={c.i} sil={ghost} />
+            </g>
+          </g>;
+        })}
+        {s.gate && <CityGate t={t} />}
       </svg>
       <Effects fx={fx} t={t} dur={dur} cast={cast} front />
+      {s.mood === 'dim' && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(10,14,30,0.15), rgba(4,6,16,0.7))'}} />}
     </AbsoluteFill>
   );
 };

@@ -1,0 +1,121 @@
+{
+ "slug": "machli_tigress_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "max_gap": 0.32,
+    "tempo": 1.1
+   }
+  },
+  "tone": "dramatic",
+  "loop_test": true,
+  "music": "deep",
+  "music_vol": 0.2,
+  "drums": true,
+  "bpm": 96,
+  "particles": "none",
+  "thumbnail": true
+ },
+ "title": {
+  "hi": "मछली बाघिन की कहानी",
+  "en": "The story of Machli the tigress"
+ },
+ "thumb": {"title": "Magarmachh Se Bhid Gayi", "sub": "Machli Ki Kahani", "visual": "mc_hook", "mood": "day"},
+ "scenes": [
+  {
+   "hi": "इस बाघिन ने चौदह फुट के मगरमच्छ की गर्दन दबोच ली। पर इसकी कीमत क्या चुकाई?",
+   "en": "This tigress clamped the neck of a fourteen-foot crocodile. But what did it cost her?",
+   "title": "Magarmachh Se Bhid Gayi",
+   "visual": "mc_hook",
+   "mood": "day",
+   "intensity": 1.0,
+   "sfx": [[0.0, "impact"], [0.2, "whoosh"]]
+  },
+  {
+   "hi": "ये थी मछली, रणथंभौर की रानी।",
+   "en": "This was Machli, the queen of Ranthambore.",
+   "title": "Ranthambore Ki Rani",
+   "visual": "mc_queen",
+   "mood": "day",
+   "intensity": 0.75,
+   "sfx": [[0.3, "chime"]]
+  },
+  {
+   "hi": "कहते हैं, झील किनारे उसके बच्चे थे, और मगरमच्छ उनकी तरफ बढ़ा।",
+   "en": "They say her cubs were at the lake, and the crocodile moved toward them.",
+   "title": "Bachche Khatre Mein",
+   "visual": "mc_cubs",
+   "mood": "day",
+   "intensity": 0.85,
+   "sfx": [[0.2, "whoosh"]]
+  },
+  {
+   "hi": "मछली कूद पड़ी। जीत गई, पर उसके दो दाँत टूट गए।",
+   "en": "Machli leapt in. She won, but two of her teeth broke.",
+   "title": "Jeet Ki Keemat",
+   "visual": "mc_leap",
+   "in": "light",
+   "mood": "day",
+   "intensity": 1.0,
+   "sfx": [[0.0, "impact"], [0.15, "whoosh"]]
+  },
+  {
+   "hi": "फिर भी, टूटे दाँतों के साथ उसने ग्यारह बच्चे पाले।",
+   "en": "Still, with broken teeth, she raised eleven cubs.",
+   "title": "Phir Bhi Nahi Ruki",
+   "visual": "mc_eleven",
+   "counter": {"to": 11, "label": "Bachche"},
+   "mood": "day",
+   "intensity": 0.8,
+   "sfx": [[0.3, "chime"]]
+  },
+  {
+   "hi": "ये वीडियो अपनी माँ को भेजो, जो तुम्हारे लिए किसी से भी लड़ जाए।",
+   "en": "Send this to your mother, who would fight anyone for you.",
+   "title": "Maa Ko Bhejo",
+   "visual": "mc_end",
+   "mood": "day",
+   "intensity": 0.6,
+   "pause": 0.15
+  }
+ ],
+ "sources": [
+  "https://www.wikipedia.org/wiki/Machali_(tigress)",
+  "https://www.nationalgeographic.com/animals/article/machli-bengal-tiger-india-queen-ranthambore",
+  "https://www.thequint.com/climate-change/tigress-machli-legacy-empress-of-ranthambore-wildlife",
+  "https://scroll.in/video/210/scroll_in"
+ ],
+ "upload": {
+  "titles": [
+   "Machli Tigress: Bachchon Ke Liye Magarmachh Se Bhid Gayi Ye Maa 🐯",
+   "Machli Tigress Ki Kahani: Magarmachh Se Bhid Gayi 🐯",
+   "Machli Baaghin Ne 14 Foot Ka Magarmachh Kaise Haraya? 🐯"
+  ],
+  "title_hashtags": ["#shorts", "#machli", "#tiger"],
+  "hashtags": ["#JaanwarKeRaaz", "#Ranthambore", "#Baagh", "#Tigress", "#Wildlife"],
+  "tags": [
+   "machli tigress",
+   "machli tigress ki kahani",
+   "machli tigress vs crocodile",
+   "machli tiger ranthambore",
+   "ranthambore ki rani",
+   "machli baaghin",
+   "tiger vs crocodile",
+   "baagh vs magarmachh",
+   "tigress story hindi",
+   "tiger ki kahani",
+   "jaanwar ke raaz",
+   "animal story hindi",
+   "shorts"
+  ],
+  "location": "Ranthambore National Park, Rajasthan, India",
+  "playlist": "Jungle Ke Legend",
+  "pinned_comment": "Sabse bahadur maa kaun: Machli 🐯 ya aapki Maa ❤️? Ek shabd mein likho 👇",
+  "thumbnail": 1
+ }
+}

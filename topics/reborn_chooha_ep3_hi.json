@@ -1,0 +1,89 @@
+{
+ "slug": "reborn_chooha_ep3_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {"hi": {"engine": "gemini", "voice": "Algenib", "max_gap": 0.32, "tempo": 1.1}},
+  "tone": "dramatic",
+  "loop_test": true,
+  "music": "deep",
+  "music_vol": 0.2,
+  "drums": true,
+  "bpm": 112,
+  "particles": "none",
+  "thumbnail": true
+ },
+ "title": {"hi": "रीबॉर्न चूहा, एपिसोड 3", "en": "Reborn as a weak mouse, Episode 3"},
+ "thumb": {"title": "860 Volt Ka Dushman", "sub": "Episode 3", "visual": "c3_hook", "mood": "day"},
+ "scenes": [
+  {
+   "hi": "टूटा हाथ, और सामने आठ सौ साठ वोल्ट की बिजली। चिंटू बचेगा कैसे?",
+   "en": "A broken arm, and 860 volts of electricity in front of him. How will Chintu survive?",
+   "title": "860 Volt Ka Dushman",
+   "visual": "c3_hook", "mood": "day", "intensity": 1.0,
+   "sfx": [[0.0, "impact"], [0.25, "whoosh"]]
+  },
+  {
+   "hi": "पहला झटका लगा, और चिंटू की जान बस तीन परसेंट बची।",
+   "en": "The first shock hit, and Chintu was left with just three percent life.",
+   "title": "Jaan Bas 3%",
+   "visual": "c3_zap", "mood": "day", "intensity": 1.0,
+   "sfx": [[0.5, "impact"], [0.9, "whoosh"]]
+  },
+  {
+   "hi": "पानी में उतरना मतलब मौत। और ये मछली बाहर भी कूदती है।",
+   "en": "Going into the water means death. And this fish can jump out too.",
+   "title": "Ye Koodti Bhi Hai!",
+   "visual": "c3_leapfact", "mood": "day", "intensity": 0.95,
+   "sfx": [[0.2, "whoosh"]]
+  },
+  {
+   "hi": "तभी चिंटू ने अपनी पुरानी पावर लगाई। दीवार पर दौड़!",
+   "en": "Then Chintu used his old power. Run up the wall!",
+   "title": "Deewar Pe Daud",
+   "visual": "c3_climb", "mood": "day", "intensity": 1.0, "in": "light",
+   "sfx": [[0.0, "chime"], [0.4, "whoosh"]]
+  },
+  {
+   "hi": "मछली ने छलांग मारी, निशाना चूका, और सूखी रेत पर जा गिरी।",
+   "en": "The fish leapt, missed, and landed on the dry sand.",
+   "title": "Nishana Chooka!",
+   "visual": "c3_miss", "mood": "day", "intensity": 1.0,
+   "sfx": [[0.1, "whoosh"], [1.4, "impact"]]
+  },
+  {
+   "hi": "लेवल अप! नई पावर, आठ सौ साठ वोल्ट बिजली।",
+   "en": "Level up! New power: 860 volts of electricity.",
+   "title": "Nayi Power Mili",
+   "visual": "c3_level", "mood": "day", "intensity": 1.0, "in": "light",
+   "sfx": [[0.0, "impact"], [0.6, "chime"]]
+  },
+  {
+   "hi": "हाथ अब भी टूटा है, पर हाथ में बिजली है। और अगला दुश्मन, जो गायब हो जाता है।",
+   "en": "The arm is still broken, but now there's electricity in his paw. And the next enemy: one that disappears.",
+   "title": "Agla Shikaar",
+   "visual": "c3_next", "mood": "dusk", "intensity": 0.8,
+   "pause": 0.15
+  }
+ ],
+ "sources": [
+  "https://www.pnas.org/doi/10.1073/pnas.1604009113",
+  "https://www.nature.com/articles/s41467-019-11690-z",
+  "https://en.wikipedia.org/wiki/Electric_eel"
+ ],
+ "upload": {
+  "titles": [
+   "Reborn As A Kamzor Chooha | Episode 3 🐭",
+   "Toota Haath vs 860 Volt: Chooha Bachega Kaise? 🐭",
+   "Reborn Chooha vs Electric Eel: Jaan Bas 3% 🐭"
+  ],
+  "title_hashtags": ["#shorts", "#reborn", "#cartoon"],
+  "hashtags": ["#JaanwarKeRaaz", "#HindiCartoon", "#AnimalStory", "#LevelUp"],
+  "tags": ["reborn as a mouse", "reborn cartoon hindi", "reborn chooha episode 3", "system wala cartoon", "level up cartoon", "chooha cartoon", "electric eel", "bijli wali machhli", "860 volt", "animal story hindi", "hindi kahani cartoon", "jaanwar ke raaz", "shorts"],
+  "location": "Amazon Rainforest, Brazil",
+  "playlist": "Reborn Chooha (Series)",
+  "pinned_comment": "Agla dushman gaayab ho jaata hai. Chintu jeetega ya haarega? Jeetega ⚡ ya Haarega 💀 Ek shabd mein likho 👇",
+  "thumbnail": 1
+ }
+}

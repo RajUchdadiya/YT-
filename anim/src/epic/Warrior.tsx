@@ -77,6 +77,47 @@ export const LOOKS: Record<string, Look> = {
   mohini: {skin: '#f2c8a0', cloth: '#7b2cbf', cloth2: '#f2b636', crown: 'mukut', hair: '#0e0a0a', wpn: 'none', female: true, kundal: true},
   bhasmasur: {skin: '#7a3b4a', cloth: '#1e1014', cloth2: '#c9952f', armour: '#3a1a22', crown: 'horns', hair: '#140a0e', stache: true, wpn: 'none', b: 1.35, h: 1.06, fangs: true, kundal: true},
   daitya2: {skin: '#3f5f8a', cloth: '#1a1a2a', cloth2: '#a3792f', crown: 'horns', hair: '#0a0a1a', stache: true, wpn: 'axe', b: 1.35, h: 1.02, fangs: true},
+  // Rukmini haran Short (2026-12-15)
+  rukmini: {skin: '#efc29a', cloth: '#d81b45', cloth2: '#f2b636', crown: 'mukut', hair: '#120c0a', wpn: 'none', female: true, kundal: true},
+  rukmi: {skin: '#c99062', cloth: '#5a1f1f', cloth2: '#d4a73a', armour: '#7a3a2a', crown: 'mukut', crownC: '#d49a2a', hair: '#140e0a', stache: true, wpn: 'sword', b: 1.15, kundal: true},
+  shishupal: {skin: '#b98258', cloth: '#2a2a4a', cloth2: '#c9952f', armour: '#3a3a5a', crown: 'mukut', crownC: '#b98a2a', hair: '#0f0a08', stache: true, wpn: 'mace', b: 1.2, h: 1.03, kundal: true},
+  jarasandh: {skin: '#a87048', cloth: '#4a2a14', cloth2: '#c9952f', armour: '#5a4a3a', crown: 'mukut', crownC: '#a88a3a', hair: '#1a1008', beard: '#1a1008', stache: true, wpn: 'mace', b: 1.45, h: 1.06},
+  brahmin: {skin: '#d6a575', cloth: '#f6efe0', cloth2: '#e57a22', crown: 'jata', hair: '#3a2e26', stache: false, wpn: 'none', thread: true},
+  bhishmak: {skin: '#d6a47a', cloth: '#f2ead8', cloth2: '#8e1e22', crown: 'mukut', hair: '#cfcfcf', beard: '#d8d8d8', stache: true, wpn: 'none', kundal: true},
+  // Raja Harishchandra long video (2026-12-15): royal, exiled (plain) and cremation-ground (dom) looks of the same family
+  harish: {skin: '#d29a6c', cloth: '#f6efe0', cloth2: '#c62828', armour: '#d9a441', crown: 'mukut', hair: '#1a1210', beard: '#1a1210', stache: true, wpn: 'none', kundal: true, halo: '#ffe9a8'},
+  harish_van: {skin: '#c98f62', cloth: '#e6dcc4', cloth2: '#9a8462', crown: 'none', hair: '#1a1210', beard: '#1a1210', stache: true, wpn: 'none'},
+  harish_dom: {skin: '#bf8458', cloth: '#5a4634', cloth2: '#2e2218', crown: 'band', crownC: '#6a4a2a', hair: '#1a1210', beard: '#1a1210', stache: true, wpn: 'spear'},
+  shaivya: {skin: '#efc29a', cloth: '#c2185b', cloth2: '#f2b636', crown: 'mukut', hair: '#120c0a', wpn: 'none', female: true, kundal: true},
+  shaivya_van: {skin: '#e3b088', cloth: '#d8cbb0', cloth2: '#8a6a4a', crown: 'bun', hair: '#120c0a', wpn: 'none', female: true},
+  rohit: {skin: '#e3ad80', cloth: '#f2b636', cloth2: '#2d7fe8', crown: 'mukut', hair: '#1a1210', wpn: 'none', young: true, kundal: true},
+  rohit_van: {skin: '#dba67a', cloth: '#e6dcc4', cloth2: '#b07a3a', crown: 'none', hair: '#1a1210', wpn: 'none', young: true},
+  vishwamitra: {skin: '#d39b69', cloth: '#e8742a', cloth2: '#7a2a14', crown: 'jata', hair: '#5a4a40', beard: '#cfcac2', stache: true, wpn: 'none', thread: true, b: 1.1},
+  vashishtha: {skin: '#e0b088', cloth: '#f7f4ee', cloth2: '#e8a02a', crown: 'jata', hair: '#e8e6e0', beard: '#f2f0ea', stache: true, wpn: 'none', thread: true, halo: '#fff2c8'},
+  chandal: {skin: '#7a5236', cloth: '#2e2a26', cloth2: '#7a2a1a', crown: 'band', crownC: '#3a2a1a', hair: '#0e0a08', beard: '#0e0a08', stache: true, wpn: 'club', b: 1.35, h: 1.04},
+  praja: {skin: '#c08a5e', cloth: '#e8d8b0', cloth2: '#3a7a5a', crown: 'none', hair: '#1a1210', stache: true, wpn: 'none'},
+  praja2: {skin: '#b47e52', cloth: '#d9c39a', cloth2: '#a33a2a', crown: 'band', crownC: '#e08a1e', hair: '#1a1210', stache: true, wpn: 'none'},
+  praja3: {skin: '#d6a47a', cloth: '#2f7a8a', cloth2: '#f2b636', crown: 'bun', hair: '#120c0a', wpn: 'none', female: true},
+  guard: {skin: '#b98055', cloth: '#d8c49a', cloth2: '#8a2a1e', armour: '#c9952f', crown: 'band', crownC: '#c9952f', hair: '#140e0a', stache: true, wpn: 'spear'},
+  guard2: {skin: '#a87348', cloth: '#9a8a6a', cloth2: '#8a2a1e', armour: '#c9952f', crown: 'band', crownC: '#c9952f', hair: '#140e0a', stache: true, wpn: 'spear'},
+  // Swarg, Narak aur Yamlok long video (2026-12-15)
+  yamraj: {skin: '#2f5a66', cloth: '#8e1e22', cloth2: '#f2b636', armour: '#c9952f', crown: 'mukut', crownC: '#e0a82a', hair: '#0a0a12', stache: true, wpn: 'mace', b: 1.3, h: 1.05, kundal: true, halo: '#c9a0ff'},
+  chitragupt: {skin: '#c98f62', cloth: '#f2b636', cloth2: '#8e1e22', crown: 'mukut', crownC: '#d9a441', hair: '#1a1210', stache: true, wpn: 'none', kundal: true, thread: true},
+  yamdoot: {skin: '#3e2e52', cloth: '#1a1020', cloth2: '#7a2a1a', armour: '#2a1f36', crown: 'horns', hair: '#0a0610', stache: true, wpn: 'none', b: 1.3, h: 1.04, fangs: true},
+  yamdoot2: {skin: '#4e2a2a', cloth: '#1e1414', cloth2: '#5a3a8a', armour: '#3a2222', crown: 'horns', hair: '#120808', stache: true, wpn: 'club', b: 1.35, h: 1.04, fangs: true},
+  devdoot: {skin: '#f0c49a', cloth: '#fbf6ea', cloth2: '#f2b636', crown: 'kirita', hair: '#1a1210', wpn: 'none', kundal: true, halo: '#fff2c0'},
+  devdoot2: {skin: '#e8b88a', cloth: '#fff4d6', cloth2: '#4fa3e0', crown: 'kirita', hair: '#1a1210', wpn: 'none', kundal: true, halo: '#fff2c0'},
+  vriddh: {skin: '#c99a70', cloth: '#f4efe2', cloth2: '#c9a46a', crown: 'none', hair: '#e8e6e0', beard: '#efede8', stache: true, wpn: 'none'},
+  vriddha: {skin: '#d6a77e', cloth: '#f2e8d4', cloth2: '#b07a3a', crown: 'bun', hair: '#dcdad4', wpn: 'none', female: true},
+  beta: {skin: '#c08a5e', cloth: '#f4efe2', cloth2: '#c9a46a', crown: 'none', hair: '#1a1210', stache: true, wpn: 'none'},
+  pota: {skin: '#dba67a', cloth: '#f4efe2', cloth2: '#e08a1e', crown: 'none', hair: '#1a1210', wpn: 'none', young: true},
+  nachiketa: {skin: '#dba67a', cloth: '#f08a24', cloth2: '#fff0d2', crown: 'bun', hair: '#1a1210', wpn: 'none', young: true, thread: true},
+  vajashrava: {skin: '#d39b69', cloth: '#f7f4ee', cloth2: '#e8742a', crown: 'jata', hair: '#6a625a', beard: '#bdb8b0', stache: true, wpn: 'none', thread: true},
+  savitri: {skin: '#efc29a', cloth: '#e65100', cloth2: '#f2b636', crown: 'bun', hair: '#120c0a', wpn: 'none', female: true, kundal: true},
+  satyavan: {skin: '#c98f62', cloth: '#e6dcc4', cloth2: '#2f7a3a', crown: 'none', hair: '#1a1210', stache: true, wpn: 'axe'},
+  apsara: {skin: '#f2c8a0', cloth: '#d81b60', cloth2: '#f2b636', crown: 'mukut', hair: '#0e0a0a', wpn: 'none', female: true, kundal: true},
+  apsara2: {skin: '#efc29a', cloth: '#00897b', cloth2: '#f2b636', crown: 'mukut', hair: '#0e0a0a', wpn: 'none', female: true, kundal: true},
+  gandharva: {skin: '#e0b088', cloth: '#1e88e5', cloth2: '#f2b636', crown: 'mukut', hair: '#1a1210', stache: true, wpn: 'none', kundal: true},
 };
 
 type V = [number, number];
@@ -129,9 +170,11 @@ const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) /
 
 export type WarriorProps = {who: string; pose?: Pose; anim?: string; t: number; sil?: string; expr?: 'calm' | 'angry' | 'sad' | 'sleep'; look?: Look; seed?: number;
   // blend the arms/feet towards another pose (k 0..1), for slow pose changes (Bhasmasur Short, 2026-12-14)
-  blend?: {to: Pose; k: number}};
+  blend?: {to: Pose; k: number};
+  // something held in the front hand (Rukmini Short, 2026-12-15)
+  item?: 'scroll' | 'letter' | 'diya' | 'garland' | 'pouch' | 'coin' | 'cloth' | 'book' | 'noose' | 'soul' | 'pind'};
 
-export const Warrior: React.FC<WarriorProps> = ({who, pose = 'stand', anim, t, sil, expr = 'calm', look, seed = 0, blend}) => {
+export const Warrior: React.FC<WarriorProps> = ({who, pose = 'stand', anim, t, sil, expr = 'calm', look, seed = 0, blend, item}) => {
   const L = look || LOOKS[who] || LOOKS.soldier;
   const c = (x: string) => sil || x;
   const b = L.b || 1, H = L.h || 1;
@@ -473,9 +516,91 @@ export const Warrior: React.FC<WarriorProps> = ({who, pose = 'stand', anim, t, s
       {head}
       {!behindWeapon && pose !== 'draw' && heldWeapon}
       {pose === 'draw' && heldWeapon}
+      {item && !sil && <Held item={item} at={fHd} t={ph} />}
       {arm(FS, fE, fHd, skin, true)}
       {pose === 'wheel' && <WheelProp x={(fHd[0] + bHd[0]) / 2} y={(fHd[1] + bHd[1]) / 2 - 64} sil={sil} t={ph} />}
       {pose === 'sit' && L.wpn !== 'none' && <g transform={`translate(${130} ${-6}) rotate(${L.wpn.startsWith('bow') ? 90 : 96})`} opacity={0.95}>{weapon([0, 0], 0)}</g>}
+    </g>
+  );
+};
+
+// Small props held in the front hand. Drawn before the arm so the fingers (hand circle) overlap them.
+const Held: React.FC<{item: string; at: V; t: number}> = ({item, at, t}) => {
+  const [x, y] = at;
+  if (item === 'scroll') return (
+    <g transform={`translate(${x + 6} ${y - 10}) rotate(-12)`}>
+      <circle r={70 + 6 * Math.sin(t * 4)} fill="#ffe7a0" opacity={0.28} />
+      <rect x={-30} y={-58} width={60} height={104} fill="#f6e3b4" stroke={INK} strokeWidth={3} />
+      {[-36, -20, -4, 12, 28].map(k => <line key={k} x1={-18} y1={k} x2={18} y2={k} stroke="#a0703a" strokeWidth={3} />)}
+      <rect x={-38} y={-68} width={76} height={16} rx={8} fill="#b9791c" stroke={INK} strokeWidth={3} />
+      <rect x={-38} y={40} width={76} height={16} rx={8} fill="#b9791c" stroke={INK} strokeWidth={3} />
+    </g>
+  );
+  if (item === 'letter') return (
+    <g transform={`translate(${x + 8} ${y - 4}) rotate(-8)`}>
+      <circle r={62 + 6 * Math.sin(t * 4)} fill="#ffd27a" opacity={0.3} />
+      <rect x={-24} y={-46} width={48} height={92} rx={22} fill="#f3dca4" stroke={INK} strokeWidth={3} />
+      <rect x={-27} y={-8} width={54} height={14} fill="#c62828" stroke={INK} strokeWidth={2} />
+      <circle cx={0} cy={-1} r={13} fill="#a31515" stroke={INK} strokeWidth={2} />
+    </g>
+  );
+  if (item === 'diya') return (
+    <g transform={`translate(${x + 10} ${y - 18})`}>
+      <circle cy={-30} r={56 + 6 * Math.sin(t * 7)} fill="#ffb347" opacity={0.3} />
+      <path d="M-34,0 Q0,30 34,0 Z" fill="#c4622a" stroke={INK} strokeWidth={3} />
+      <path d={`M-8,-2 Q-6,-30 ${2 * Math.sin(t * 9)},-46 Q8,-30 8,-2 Z`} fill="#ffd54f" />
+    </g>
+  );
+  if (item === 'pouch' || item === 'coin') return (
+    <g transform={`translate(${x + 6} ${y + 6})`}>
+      <circle r={50 + 5 * Math.sin(t * 5)} fill="#ffd54f" opacity={0.25} />
+      {item === 'pouch' ? <g><path d="M-30,0 Q-36,44 0,46 Q36,44 30,0 Q14,-12 0,-10 Q-14,-12 -30,0 Z" fill="#8a5a2a" stroke={INK} strokeWidth={3} />
+        <path d="M-12,-10 L-16,-26 M12,-10 L16,-26" stroke={INK} strokeWidth={3} /><circle cx={0} cy={-30} r={9} fill="#f2b636" stroke={INK} strokeWidth={2} /></g>
+        : <g>{[0, 1, 2].map(i => <ellipse key={i} cx={i * 6 - 6} cy={-i * 9} rx={20} ry={8} fill="#f2b636" stroke={INK} strokeWidth={2} />)}</g>}
+    </g>
+  );
+  if (item === 'cloth') return ( // the torn half of a plain sari, held out
+    <g transform={`translate(${x} ${y})`}>
+      <circle r={70} fill="#fff4d6" opacity={0.18 + 0.06 * Math.sin(t * 4)} />
+      <path d={`M-10,-14 Q40,${-24 + 6 * Math.sin(t * 3)} 90,-6 L104,${70 + 8 * Math.sin(t * 2.4)} Q50,${84 + 6 * Math.sin(t * 3)} 4,64 Z`} fill="#e6dcc4" stroke={INK} strokeWidth={3} />
+      <path d={`M6,52 Q50,${66 + 6 * Math.sin(t * 3)} 102,58`} stroke="#8a6a4a" strokeWidth={6} fill="none" />
+      <path d="M96,-2 l8,12 l-6,10 l8,12 l-6,12 l8,14" stroke={INK} strokeWidth={2} fill="none" />
+    </g>
+  );
+  if (item === 'book') return ( // Chitragupt's ledger, open
+    <g transform={`translate(${x + 4} ${y - 6}) rotate(-10)`}>
+      <circle r={70 + 5 * Math.sin(t * 3)} fill="#ffe7a0" opacity={0.22} />
+      <path d="M0,-40 L-62,-48 L-62,30 L0,38 Z" fill="#f6e3b4" stroke={INK} strokeWidth={3} />
+      <path d="M0,-40 L62,-48 L62,30 L0,38 Z" fill="#fbecc6" stroke={INK} strokeWidth={3} />
+      <path d="M-66,-46 L-66,36 L0,44 L66,36 L66,-46" fill="none" stroke="#8e1e22" strokeWidth={6} />
+      {[-26, -12, 2, 16].map(k => <g key={k}><line x1={-52} y1={k} x2={-10} y2={k + 3} stroke="#a0703a" strokeWidth={2.5} /><line x1={10} y1={k + 3} x2={52} y2={k} stroke="#a0703a" strokeWidth={2.5} /></g>)}
+    </g>
+  );
+  if (item === 'noose') return ( // the yama-pash: a loop of rope
+    <g transform={`translate(${x} ${y})`}>
+      <path d={`M0,0 Q${-10 + 4 * Math.sin(t * 2)},50 6,90`} stroke="#8a6a3a" strokeWidth={7} fill="none" />
+      <ellipse cx={8} cy={118} rx={30} ry={34} stroke="#8a6a3a" strokeWidth={7} fill="none" />
+      <ellipse cx={8} cy={118} rx={30} ry={34} stroke="#c9a46a" strokeWidth={2} fill="none" strokeDasharray="6 6" />
+    </g>
+  );
+  if (item === 'soul') return ( // a thumb-sized flame of life (Satyavan's prana)
+    <g transform={`translate(${x + 6} ${y - 30})`}>
+      <circle r={44 + 6 * Math.sin(t * 5)} fill="#bfe6ff" opacity={0.35} />
+      <path d={`M0,22 Q-20,6 -6,-20 Q${2 * Math.sin(t * 8)},-40 6,-20 Q20,6 0,22 Z`} fill="#eaf6ff" stroke="#9fd0ff" strokeWidth={3} />
+    </g>
+  );
+  if (item === 'pind') return ( // leaf plate with rice balls
+    <g transform={`translate(${x + 8} ${y - 4})`}>
+      <ellipse rx={52} ry={16} fill="#3f8a3a" stroke={INK} strokeWidth={3} />
+      {[-24, 0, 24].map(k => <circle key={k} cx={k} cy={-14} r={13} fill="#f4efe2" stroke="#b9a98a" strokeWidth={2} />)}
+    </g>
+  );
+  return ( // garland of marigolds hanging from the hand
+    <g transform={`translate(${x} ${y})`}>
+      {Array.from({length: 13}).map((_, i) => {
+        const a = (i / 12) * Math.PI;
+        return <circle key={i} cx={60 * Math.cos(a) - 0} cy={70 * Math.sin(a)} r={11} fill={i % 2 ? '#ff9800' : '#ffc107'} stroke="#8a4a00" strokeWidth={1.5} />;
+      })}
     </g>
   );
 };
@@ -497,8 +622,8 @@ export function darken(hex: string, k: number) {
 
 // A character placed in a 1920x1080 scene: x = 0..1 of the width, feet on the ground line.
 export const GROUND = 930;
-export const Placed: React.FC<{who: string; x: number; s?: number; pose?: Pose; flip?: boolean; anim?: string; t: number; expr?: any; sil?: string; op?: number; seed?: number; y?: number; look?: Look}> =
-  ({who, x, s = 1, pose = 'stand', flip, anim, t, expr, sil, op = 1, seed = 0, y = GROUND, look}) => {
+export const Placed: React.FC<{who: string; x: number; s?: number; pose?: Pose; flip?: boolean; anim?: string; t: number; expr?: any; sil?: string; op?: number; seed?: number; y?: number; look?: Look; item?: WarriorProps['item']; blend?: WarriorProps['blend']}> =
+  ({who, x, s = 1, pose = 'stand', flip, anim, t, expr, sil, op = 1, seed = 0, y = GROUND, look, item, blend}) => {
     const L = LOOKS[who] || LOOKS.soldier;
     const sc = s * 0.95 * (who === 'ghatotkach' || who.startsWith('daitya') ? 1.15 : 1);
     const walk = anim === 'walk' ? Math.min(1, t / 6) * 120 : 0;
@@ -508,7 +633,7 @@ export const Placed: React.FC<{who: string; x: number; s?: number; pose?: Pose; 
         {/* soft contact shadow */}
         <ellipse cx={down ? -150 : 0} cy={4} rx={(down ? 260 : 110) * (L.b || 1)} ry={16} fill="#000" opacity={sil ? 0.15 : 0.3} />
         <g transform={down ? 'translate(-20 -26) rotate(-84)' : undefined}>
-          <Warrior who={who} pose={down ? 'down' : pose} anim={anim} t={t} expr={down ? 'sad' : expr} sil={sil} seed={seed} look={look} />
+          <Warrior who={who} pose={down ? 'down' : pose} anim={anim} t={t} expr={down ? 'sad' : expr} sil={sil} seed={seed} look={look} item={item} blend={blend} />
         </g>
       </g>
     );

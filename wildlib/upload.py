@@ -156,7 +156,7 @@ def write(topic, out, total=None):
 Leave it empty. Shorts don't need one (owner's choice).{cc_note}
 
 ## 3. Thumbnail
-Skip it. YouTube picks the frame for Shorts.
+{'Upload `thumbnail.png` (in this folder) as the cover. In the YouTube app: edit the Short -> cover/thumbnail.' if topic.get('style', {}).get('thumbnail') else 'Skip it. YouTube picks the frame for Shorts.'}
 
 ## 4. Playlist
 {up['playlist']}
@@ -166,7 +166,7 @@ Skip it. YouTube picks the frame for Shorts.
 
 ## 6. Show more
 - **Altered content:** No ({'real wildlife footage, not AI-made; the rest is cartoon animation' if any(s.get('clip') for s in topic['scenes']) else 'cartoon animation, not realistic'})
-- **Tags** (copy the line, {tl}/500 characters):
+- **Tags** (copy the line, {tl}/500 characters). The YouTube app's upload screen may not save tags: add them in the **YouTube Studio** app/site (Content → video → Edit → Tags), tap **Save**, then reopen the video to check they stuck:
 ```
 {', '.join(up['tags'])}
 ```
@@ -176,11 +176,12 @@ Skip it. YouTube picks the frame for Shorts.
 - **Category:** Education
 - **Comments:** On
 
-## 7. After it goes live: pin this comment
+## 7. After it goes live: pin this comment (copy ONLY the box)
+(Then reply to every comment in the first hour.)
+
 ```
 {up['pinned_comment']}
 ```
-Reply to every comment in the first hour.
 """
     md += f"""
 ---
