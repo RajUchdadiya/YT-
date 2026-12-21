@@ -1,0 +1,264 @@
+{
+ "slug": "why_do_dogs_eat_grass_en",
+ "format": "anim",
+ "lang": "en",
+ "channel": "en",
+ "style": {
+  "voice": {
+   "en": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "max_gap": 0.35
+   }
+  },
+  "tone": "wonder",
+  "loop_test": true,
+  "music": "deep",
+  "music_vol": 0.18,
+  "drums": true,
+  "bpm": 100,
+  "particles": "none"
+ },
+ "title": {
+  "en": "Why Do Dogs Eat Grass?"
+ },
+ "queries": {
+  "dog_grass": {
+   "search": "dog eating grass",
+   "must": [
+    "dog"
+   ],
+   "only": [
+    "pixabay"
+   ],
+   "n": 20
+  },
+  "dog_field": {
+   "search": "dog running grass field",
+   "must": [
+    "dog"
+   ],
+   "only": [
+    "pixabay"
+   ],
+   "n": 20
+  },
+  "wolf": {
+   "search": "wolf grass",
+   "must": [
+    "wolf"
+   ],
+   "only": [
+    "pixabay"
+   ],
+   "n": 15
+  }
+ },
+ "scenes": [
+  {
+   "en": "Dogs eat grass like cows, and most owners panic for the wrong reason.",
+   "title": "WHY EAT GRASS?",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.95,
+   "highlight": [
+    "grass",
+    "cows",
+    "panic"
+   ],
+   "clip": {
+    "q": "dog_grass",
+    "pick": 12,
+    "start": 0.0,
+    "focus": 0.45,
+    "wide": 1.4,
+    "eq": "gamma=1.55:brightness=0.06:saturation=1.2"
+   },
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ],
+    [
+     0.3,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "en": "Everyone thinks they only do it when their stomach hurts.",
+   "title": "THE OLD MYTH",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.7,
+   "highlight": [
+    "only",
+    "stomach",
+    "hurts"
+   ],
+   "clip": {
+    "q": "dog_grass",
+    "pick": 17,
+    "start": 0.0,
+    "focus": 0.5,
+    "wide": 1.4
+   },
+   "sfx": [
+    [
+     0.2,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "en": "But here's what a UC Davis study actually found.",
+   "title": "THE REAL TRUTH",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.95,
+   "highlight": [
+    "UC",
+    "Davis",
+    "found"
+   ],
+   "clip": {
+    "q": "dog_field",
+    "pick": 6,
+    "start": 0.0,
+    "focus": 0.3,
+    "wide": 1.4
+   },
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "en": "Seventy-nine percent of healthy dogs eat grass.",
+   "title": "79% DO IT",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.75,
+   "highlight": [
+    "Seventy-nine",
+    "healthy",
+    "grass"
+   ],
+   "clip": {
+    "q": "dog_grass",
+    "pick": 16,
+    "start": 0.0,
+    "focus": 0.5,
+    "wide": 1.35
+   },
+   "sfx": [
+    [
+     0.3,
+     "chime"
+    ]
+   ]
+  },
+  {
+   "en": "Yet fewer than nine percent were sick beforehand.",
+   "title": "UNDER 9% SICK",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.8,
+   "highlight": [
+    "nine",
+    "percent",
+    "sick"
+   ],
+   "clip": {
+    "q": "dog_field",
+    "pick": 1,
+    "start": 0.0,
+    "focus": 0.5,
+    "wide": 1.35
+   }
+  },
+  {
+   "en": "It's an ancient wild instinct, not a vet emergency.",
+   "title": "WILD INSTINCT",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.75,
+   "highlight": [
+    "ancient",
+    "wild",
+    "instinct"
+   ],
+   "clip": {
+    "q": "wolf",
+    "pick": 12,
+    "start": 0.0,
+    "focus": 0.5,
+    "wide": 1.4
+   }
+  },
+  {
+   "en": "Send this to a dog owner who panics. Because",
+   "title": "TAG A DOG OWNER",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.55,
+   "highlight": [
+    "dog",
+    "owner",
+    "panics"
+   ],
+   "clip": {
+    "q": "dog_grass",
+    "pick": 15,
+    "start": 0.0,
+    "focus": 0.5,
+    "wide": 1.4
+   },
+   "pause": 0.1
+  }
+ ],
+ "sources": [
+  "https://www.sciencedirect.com/science/article/abs/pii/S0168159107001827",
+  "https://www.ucdavis.edu/news/why-dogs-eat-grass",
+  "https://www.akc.org/expert-advice/health/why-does-my-dog-eat-grass/"
+ ],
+ "upload": {
+  "titles": [
+   "Why Do Dogs Eat Grass? 🐶",
+   "Is Your Dog Sick When Eating Grass? 🐶",
+   "The Real Reason Dogs Eat Grass"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#dogs",
+   "#dogfacts"
+  ],
+  "hashtags": [
+   "#AnimalFacts",
+   "#DogBehavior",
+   "#PetFacts",
+   "#Wildlife",
+   "#Nature"
+  ],
+  "tags": [
+   "why do dogs eat grass",
+   "dogs eating grass",
+   "dog eating grass",
+   "is my dog sick eating grass",
+   "dog behavior",
+   "dog facts",
+   "pet facts",
+   "uc davis dog study",
+   "animal facts",
+   "wild instinct",
+   "dog myth",
+   "shorts"
+  ],
+  "location": "Davis, California",
+  "playlist": "Animal Secrets",
+  "pinned_comment": "Does your dog eat grass? Yes or No 👇",
+  "thumbnail": 1
+ }
+}

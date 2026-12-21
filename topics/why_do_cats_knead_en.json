@@ -1,0 +1,253 @@
+{
+ "slug": "why_do_cats_knead_en",
+ "format": "anim",
+ "lang": "en",
+ "channel": "en",
+ "style": {
+  "voice": {
+   "en": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "max_gap": 0.35
+   }
+  },
+  "tone": "wonder",
+  "loop_test": true,
+  "music": "deep",
+  "music_vol": 0.18,
+  "drums": true,
+  "bpm": 100,
+  "particles": "none"
+ },
+ "title": {
+  "en": "Why Do Cats Knead?"
+ },
+ "queries": {
+  "cat_knead": {
+   "search": "cat kneading blanket",
+   "must": [
+    "cat"
+   ],
+   "only": [
+    "pixabay"
+   ],
+   "n": 20
+  },
+  "kitten_milk": {
+   "search": "kitten cute",
+   "must": [
+    "kitten"
+   ],
+   "only": [
+    "pixabay"
+   ],
+   "n": 20
+  },
+  "cat_paw": {
+   "search": "cat paws",
+   "must": [
+    "cat"
+   ],
+   "only": [
+    "pixabay"
+   ],
+   "n": 20
+  }
+ },
+ "scenes": [
+  {
+   "en": "Your cat isn't just being cute when it kneads your blanket.",
+   "title": "MAKING BISCUITS?",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.95,
+   "highlight": [
+    "isn't",
+    "cute",
+    "kneads"
+   ],
+   "clip": {
+    "q": "cat_knead",
+    "pick": 7,
+    "start": 0.0,
+    "focus": 0.5,
+    "eq": "gamma=1.35:brightness=0.05:saturation=1.2"
+   },
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ],
+    [
+     0.25,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "en": "People call it making biscuits, like a tiny baker at work.",
+   "title": "TINY BAKER",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.7,
+   "highlight": [
+    "making",
+    "biscuits",
+    "baker"
+   ],
+   "clip": {
+    "q": "kitten_milk",
+    "pick": 12,
+    "start": 0.0,
+    "focus": 0.5
+   },
+   "sfx": [
+    [
+     0.2,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "en": "But there's a secret biological reason behind it.",
+   "title": "SECRET REASON",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.95,
+   "highlight": [
+    "secret",
+    "biological",
+    "reason"
+   ],
+   "clip": {
+    "q": "cat_knead",
+    "pick": 8,
+    "start": 0.0,
+    "focus": 0.5
+   },
+   "sfx": [
+    [
+     0.0,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "en": "Kittens press their moms to get warm milk flowing faster.",
+   "title": "KITTEN INSTINCT",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.8,
+   "highlight": [
+    "Kittens",
+    "press",
+    "milk"
+   ],
+   "clip": {
+    "q": "kitten_milk",
+    "pick": 13,
+    "start": 0.0,
+    "focus": 0.5
+   },
+   "sfx": [
+    [
+     0.3,
+     "chime"
+    ]
+   ]
+  },
+  {
+   "en": "And adult cats have hidden scent glands inside their paws.",
+   "title": "PAW SCENT GLANDS",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.8,
+   "highlight": [
+    "hidden",
+    "scent",
+    "glands"
+   ],
+   "clip": {
+    "q": "cat_paw",
+    "pick": 15,
+    "start": 0.0,
+    "focus": 0.5
+   }
+  },
+  {
+   "en": "Every single press marks you with their scent, claiming you as their own.",
+   "title": "CLAIMING YOU",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.75,
+   "highlight": [
+    "marks",
+    "scent",
+    "own"
+   ],
+   "clip": {
+    "q": "cat_knead",
+    "pick": 12,
+    "start": 0.0,
+    "focus": 0.5
+   }
+  },
+  {
+   "en": "Send this to a cat owner who thinks it's love, because",
+   "title": "TAG A CAT OWNER",
+   "visual": "e_shade",
+   "mood": "day",
+   "intensity": 0.55,
+   "highlight": [
+    "cat",
+    "owner",
+    "love"
+   ],
+   "clip": {
+    "q": "kitten_milk",
+    "pick": 14,
+    "start": 0.0,
+    "focus": 0.5
+   },
+   "pause": 0.1
+  }
+ ],
+ "sources": [
+  "https://www.petmd.com/cat/behavior/why-do-cats-knead",
+  "https://www.livescience.com/why-do-cats-knead"
+ ],
+ "upload": {
+  "titles": [
+   "Why Do Cats Knead? The Real Reason 🐱",
+   "Why Your Cat Makes Biscuits on You 🐱",
+   "The Secret Reason Cats Press Their Paws on You 🐱"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#cats",
+   "#catfacts"
+  ],
+  "hashtags": [
+   "#AnimalFacts",
+   "#CatBehavior",
+   "#PetFacts",
+   "#CuteCats",
+   "#Nature"
+  ],
+  "tags": [
+   "why do cats knead",
+   "why do cats make biscuits",
+   "cat kneading",
+   "cat behavior",
+   "cat facts",
+   "pet facts",
+   "animal facts",
+   "cats",
+   "shorts"
+  ],
+  "location": "London, United Kingdom",
+  "playlist": "Animal Secrets",
+  "pinned_comment": "Does your cat make biscuits on you? Yes or No 👇",
+  "thumbnail": 1
+ }
+}
