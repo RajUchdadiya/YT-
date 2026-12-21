@@ -140,6 +140,8 @@ def write(topic, out, total=None):
     by = [c for c in foot if re.search(r"\bCC[- ]?BY\b", c, re.I)]
     cc_note = (" **Except:** this video uses CC BY footage, so paste these lines as the description:\n```\n"
                + "\n".join(by) + "\n```") if by else ""
+    desc = (f"Copy all of it:\n```\n{up['description'].strip()}\n```" if up.get("description")      # owner asked for one again 2026-12-21
+            else "Leave it empty. Shorts don't need one (owner's choice).") + cc_note
     md = f"""# Upload pack: {slug}
 
 | | |
@@ -153,7 +155,7 @@ def write(topic, out, total=None):
 {tlist}
 
 ## 2. Description
-Leave it empty. Shorts don't need one (owner's choice).{cc_note}
+{desc}
 
 ## 3. Thumbnail
 {'Upload `thumbnail.png` (in this folder) as the cover. In the YouTube app: edit the Short -> cover/thumbnail.' if topic.get('style', {}).get('thumbnail') else 'Skip it. YouTube picks the frame for Shorts.'}

@@ -117,6 +117,8 @@ def script_start(script_words, heard, k=8):
     if not want or not got:
         return 0
     score = lambda i: difflib.SequenceMatcher(None, want, "".join(got[i:i + k]), autojunk=False).ratio()
+    if heard[0][0] == "\u2014":                      # hear() already skipped read-aloud instructions
+        return 2 + max(range(min(6, len(got) - 2)), key=lambda i: score(i + 2))
     s0 = score(0)
     if s0 >= 0.55:
         return 0
@@ -129,6 +131,47 @@ def script_start(script_words, heard, k=8):
         return 0
     best = max(ok, key=score)
     return best if score(best) > s0 + 0.15 else 0
+
+
+def quality(script_words, heard):
+    """0..1: how much of the script whisper really heard (a good Hindi take scores ~0.75+, a garbled one < 0.5)."""
+    a, b = "".join(_norm(w).lower() for w in script_words), "".join(_norm(w[0]).lower() for w in heard)
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() if a and b else 0.0
+
+
+def hear(wav, script_words, lang="hi", good=0.65, tries=6):
+    """transcribe(), but checked against the script. When Gemini reads its English instructions before a Hindi script,
+    whisper garbles the first ~25 s of the take and every timing is wrong (zombie_cockroach_hi, 2026-12-21: both takes).
+    Then listen again from later pauses in the first 14 s, past the instructions, and keep the best hearing."""
+    import subprocess
+    from .config import FFMPEG
+    best = transcribe(wav, lang)
+    q = quality(script_words, best)
+    if q >= good:
+        return best
+    sr = 16000
+    x = np.frombuffer(subprocess.run([FFMPEG, "-v", "error", "-i", wav, "-f", "s16le", "-ac", "1", "-ar", str(sr), "-"],
+                                     capture_output=True, check=True).stdout, np.int16).astype(float)
+    hop = sr // 50
+    loud = np.sqrt(np.convolve(x ** 2, np.ones(hop) / hop, "same")[::hop]) > 0.06 * np.abs(x).max()
+    pauses, run = [], 0
+    for i, on in enumerate(loud[:14 * 50]):
+        if on and run >= 10 and i > 50:
+            pauses.append((run, max(0.0, i / 50 - 0.08)))
+        run = 0 if on else run + 1
+    for _, cut in sorted(sorted(pauses, reverse=True)[:tries], key=lambda c: c[1]):
+        part = wav + ".part.wav"
+        subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{cut:.2f}", "-i", wav, part], check=True)
+        h = [(w, a + cut, b + cut) for w, a, b in transcribe(part, lang)]
+        os.remove(part)
+        k = quality(script_words, h)
+        print(f"  whisper garbled the start; from {cut:.1f}s it hears {k:.0%} of the script (was {q:.0%})")
+        if k > q:
+            best, q = h, k
+        if q >= 0.8:
+            break
+    # everything before the best cut is instructions, so make script_start cut there even if the words begin at once
+    return [("\u2014", 0.0, 0.1)] * 2 + best if best and best[0][1] > 1.0 else best
 
 
 def align(script_words, heard, total):

@@ -192,8 +192,8 @@ def _narrate_gemini(topic, lang, work, cfg):
                 tmp = raw + ".tmp.wav"
                 subprocess.run([FFMPEG, "-y", "-v", "error", "-i", raw, "-af", f"atempo={tempo}", tmp], check=True)
                 os.replace(tmp, raw)
-        heard = align.transcribe(raw, lang)
         tokens = text.split()
+        heard = align.hear(raw, tokens, lang)
         dur = pcm_len / 2 / gemini_tts.SR / tempo
         i0 = align.script_start(tokens, heard)
         if i0 > 0:                                    # the model read the instructions first: cut them off

@@ -5,6 +5,7 @@ import {VISUALS} from './parts/Visuals';
 import {Particles, Vignette} from './parts/Scenery';
 import {TitleCard, CaptionBox} from './parts/Text';
 import {Footage} from './parts/Footage';
+import {BrightTitle} from './parts/ElephantScenes';
 import {Finish, Foreground} from './parts/Finish';
 
 const XF = 0.5; // transition seconds
@@ -28,7 +29,8 @@ const rehookScene = (scenes: Scene[]) => {
   return best;
 };
 
-export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.22, drums, total, particles, captions = true, finish = true}) => {
+export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.22, drums, total, particles, captions = true, finish = true, look}) => {
+  const bright = look === 'bright'; // acted cartoon look (2026-12-21): yellow titles, no dark edges, gentle camera so nobody is cut off
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const time = frame / fps;
@@ -36,7 +38,7 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
   const cur = Math.max(0, scenes.findIndex(s => time >= s.start && time < s.start + s.dur));
   const sc = scenes[cur] || scenes[N - 1];
   const rehook = rehookScene(scenes);
-  const kind = (i: number): In => (i === 0 ? 'cut' : scenes[i].in || (i === rehook ? 'light' : 'zoom'));
+  const kind = (i: number): In => (i === 0 ? 'cut' : scenes[i].in || (bright ? 'whip' : i === rehook ? 'light' : 'zoom'));
   return (
     <AbsoluteFill style={{backgroundColor: '#140a04'}}>
       {scenes.map((s, i) => {
@@ -44,7 +46,7 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
         // the last scene runs to the very end (total has 0.3 s of tail after the voice): before 2026-12-14 that tail
         // showed the dark background, a black blink right where a loop Short jumps back to the hook
         const b = i < N - 1 ? Math.min(total, s.start + s.dur + XF / 2) : total;
-        const from = Math.round(a * fps), len = Math.max(1, Math.round((b - a) * fps));
+        const from = Math.round(a * fps), len = Math.max(1, Math.round(b * fps) - from); // both edges rounded the same way: no dark gap between sliding scenes
         const Vis = VISUALS[s.visual] || VISUALS.outro;
         const move: Move = s.cam || (i === 0 ? 'push' : CYCLE[i % CYCLE.length]);
         return (
@@ -52,13 +54,14 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
             <SceneView idx={i} n={N} len={len} fps={fps} kin={kind(i)} kout={i < N - 1 ? kind(i + 1) : 'fade'}>
               {(f: number) => (
                 <>
-                  <AbsoluteFill style={{transform: camera(i, f, len, fps, move, i === rehook, !!s.clip), filter: i === 0 ? hookPop(f, fps) : undefined}}>
+                  <AbsoluteFill style={{transform: bright ? brightCam(i, f, len, fps) : camera(i, f, len, fps, move, i === rehook, !!s.clip), filter: i === 0 ? hookPop(f, fps) : undefined}}>
                     {s.clip && <Footage src={s.clip} />}
                     <Vis f={f} dur={len} sc={s} fps={fps} />
                   </AbsoluteFill>
                   {s.fg && <Foreground kind={s.fg} f={f} len={len} />}
                   {i === 0 && <HookGleam f={f} fps={fps} />}
-                  {s.title && <TitleCard title={s.title} sub={s.sub} f={f} instant={i === 0} />}
+                  {s.title && bright && <BrightTitle text={s.title} f={i === 0 ? f + 60 : f - 4} />}
+                  {s.title && !bright && <TitleCard title={s.title} sub={s.sub} f={f} instant={i === 0} />}
                 </>
               )}
             </SceneView>
@@ -66,16 +69,16 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
         );
       })}
       {particles !== 'none' && <Particles t={frame} snow={particles === 'snow'} color={particles === 'snow' ? '#ffffff' : undefined} n={particles === 'snow' ? 80 : 45} />}
-      {finish && <Finish frame={frame} fps={fps} />}
-      <Vignette />
+      {finish && !bright && <Finish frame={frame} fps={fps} />}
+      {!bright && <Vignette />}
       {/* no narration paragraph at the top: the caption box alone shows the spoken words (owner's order 2026-12-09) */}
       {captions && <CaptionBox words={sc.words} time={time} />}
       {voice && <Audio src={staticFile(voice)} />}
       {music && <Audio src={staticFile(music)} volume={musicVol} />}
       {drums && <Audio src={staticFile(drums)} volume={musicVol * 0.9} />}
-      {scenes.flatMap((s, i) => (s.sfx || []).map(([at, name], j) => (
+      {scenes.flatMap((s, i) => (s.sfx || []).map(([at, name, vol], j) => (
         <Sequence key={`sfx${i}-${j}`} from={Math.round((s.start + at) * fps)}>
-          <Audio src={staticFile(`sfx/${name}.wav`)} volume={0.5} />
+          <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol ?? 0.5} />
         </Sequence>
       )))}
     </AbsoluteFill>
@@ -106,6 +109,12 @@ const camera = (i: number, f: number, len: number, fps: number, move: Move, reho
   return `translate(${shake}px, ${-shake * 0.6}px) scale(${punch}) ${drift}`;
 };
 
+// Bright look: the scenes act and move their own camera; this only adds a small breathing push.
+const brightCam = (i: number, f: number, len: number, fps: number) => {
+  const t = Math.min(1, f / (0.4 * fps)), punch = i === 0 ? 0.05 * Math.pow(1 - t, 3) : 0;
+  return `scale(${1 + 0.025 * (f / len) + punch})`;
+};
+
 // Hook "pop": the first image starts extra vivid and settles in 0.4 s. (Until 2026-12-10 a white flash
 // washed frame 0 out to grey, saturation 0.17 instead of 0.65, title hard to read: measured on our videos.)
 const hookPop = (f: number, fps: number) => {
@@ -134,10 +143,15 @@ const SceneView: React.FC<{idx: number; n: number; len: number; fps: number; kin
   const f = useCurrentFrame();
   const xf = XF * fps;
   let op = 1, scale = 1, blur = 0;
+  // 'whip' = the camera swings to the next scene (the two pictures slide side by side, never a double image);
+  // 'down' = the same, moving downwards (into a burrow). Default of the bright look.
+  const slide = (k: In, a: number) => k === 'whip' || k === 'down' ? interpolate(f, [a + 2, a + xf - 3], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)}) : 0;
+  const inK = idx > 0 && (kin === 'whip' || kin === 'down') ? 1 - slide(kin, 0) : 0, outK = idx < n - 1 ? slide(kout, len - xf) : 0;
+  const tx = (kin === 'whip' ? inK * 1080 : 0) - (kout === 'whip' ? outK * 1080 : 0), ty = (kin === 'down' ? inK * 1920 : 0) - (kout === 'down' ? outK * 1920 : 0);
   if (idx > 0) {
     const k = interpolate(f, [0, xf], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
     if (kin === 'cut') op = f >= xf / 2 ? 1 : 0;
-    else op = kin === 'fade' ? interpolate(f, [0, xf], [0, 1], clamp) : k;
+    else op = kin === 'whip' || kin === 'down' ? 1 : kin === 'fade' ? interpolate(f, [0, xf], [0, 1], clamp) : k;
     if (kin === 'zoom' || kin === 'light') { scale = 1.07 - 0.07 * k; blur = 8 * (1 - k); }
   }
   if (idx < n - 1 && (kout === 'zoom' || kout === 'light')) {
@@ -147,7 +161,7 @@ const SceneView: React.FC<{idx: number; n: number; len: number; fps: number; kin
   const flash = idx > 0 && kin === 'light' ? Math.sin(Math.PI * Math.min(1, f / (xf * 1.4))) : 0;
   return (
     <>
-      <AbsoluteFill style={{opacity: op, transform: scale !== 1 ? `scale(${scale})` : undefined, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined}}>
+      <AbsoluteFill style={{opacity: op, transform: tx || ty ? `translate(${tx}px, ${ty}px)` : scale !== 1 ? `scale(${scale})` : undefined, overflow: tx || ty ? 'hidden' : undefined, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined}}>
         {children(f)}
       </AbsoluteFill>
       {flash > 0.01 && (

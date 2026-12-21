@@ -68,10 +68,135 @@ def drum_loop(total, bpm, path, seed=3):
     _save(out * fade, path)
 
 
+def _t(sec):
+    return np.arange(int(sec * SR)) / SR
+
+
+def _tone(f, t):
+    return np.sin(2 * np.pi * np.cumsum(np.broadcast_to(f, t.shape)) / SR)
+
+
+def buzz(rng):
+    """A wasp flying by."""
+    t = _t(1.3); f = 205 + 28 * np.sin(2 * np.pi * 1.1 * t) + 6 * np.sin(2 * np.pi * 23 * t)
+    x = sum(_tone(f * k, t) / k ** 0.8 for k in range(1, 9))
+    return np.tanh(x) * (0.75 + 0.25 * np.sin(2 * np.pi * 31 * t)) * np.sin(np.pi * t / t[-1]) ** 0.8
+
+
+def sting(rng):
+    """Sharp stab, then a short electric zap."""
+    t = _t(0.7)
+    zap = np.sign(_tone(1500 * np.exp(-t * 5) + 180, t)) * np.exp(-t / 0.12) * 0.5
+    return zap + rng.standard_normal(len(t)) * np.exp(-t / 0.02) + _tone(110 * np.exp(-t * 9) + 45, t) * np.exp(-t / 0.18)
+
+
+def wobble(rng):
+    """Dizzy, brain-gone-funny warble."""
+    t = _t(1.3); return _tone(420 - 190 * t + 90 * np.sin(2 * np.pi * 6 * t), t) * np.exp(-t / 0.7) * np.minimum(1, t / 0.02)
+
+
+def pop(rng):
+    t = _t(0.16); return _tone(380 + 5200 * t, t) * np.exp(-t / 0.045) * np.minimum(1, t / 0.003)
+
+
+def boing(rng):
+    t = _t(0.75); f = 190 + 120 * t / t[-1] + 55 * np.sin(2 * np.pi * 13 * t) * np.exp(-t * 3)
+    return (_tone(f, t) + 0.4 * _tone(2 * f, t)) * np.exp(-t / 0.25)
+
+
+def click(rng):
+    t = _t(0.18); x = rng.standard_normal(len(t)) * np.exp(-t / 0.004)
+    return x + np.roll(x, int(0.07 * SR)) * 0.7 + _tone(np.full(len(t), 1900.0), t) * np.exp(-t / 0.02) * 0.6
+
+
+def stone(rng):
+    """Heavy stone dropping into place."""
+    t = _t(1.0); n = np.convolve(rng.standard_normal(len(t)), np.ones(40) / 40, "same") * 6
+    return _tone(85 * np.exp(-t * 8) + 36, t) * np.exp(-t / 0.22) * 1.3 + n * np.exp(-t / 0.13)
+
+
+def kick(rng):
+    """Cartoon punch: whip, smack, boom."""
+    t = _t(0.9); s = rng.standard_normal(len(t))
+    return s * np.exp(-t / 0.035) * 1.2 + _tone(170 * np.exp(-t * 11) + 42, t) * np.exp(-t / 0.25) * 1.5
+
+
+def flyaway(rng):
+    """Falling-star whistle as somebody is kicked out of the picture."""
+    t = _t(0.95); return _tone(1900 * np.exp(-t * 1.9) + 25 * np.sin(2 * np.pi * 9 * t), t) * np.minimum(1, t / 0.03) * np.exp(-t / 0.5)
+
+
+def groan(rng):
+    """Sleepy zombie groan (comic, not scary)."""
+    t = _t(1.2); f = 98 + 16 * np.sin(2 * np.pi * 0.8 * t) - 14 * t
+    x = sum(_tone(f * k, t) * a for k, a in [(1, .6), (2, .8), (3, 1), (4, .9), (5, .5), (6, .35), (7, .5), (8, .25)])
+    return np.tanh(x * 0.8) * np.sin(np.pi * t / t[-1]) ** 0.7
+
+
+def glass(rng):
+    """A bottle smashing: crack, then ringing shards."""
+    t = _t(1.1); x = rng.standard_normal(len(t)) * np.exp(-t / 0.03) * 1.1
+    for _ in range(26):
+        d = int((rng.random() ** 1.8) * 0.45 * SR); f = 2300 + rng.random() * 5200; tt = t[:len(t) - d]
+        x[d:] += _tone(np.full(len(tt), f), tt) * np.exp(-tt / (0.03 + 0.07 * rng.random())) * (0.14 + 0.3 * rng.random())
+    return x + _tone(150 * np.exp(-t * 14) + 50, t) * np.exp(-t / 0.08) * 0.8
+
+
+def snore(rng):
+    """Cartoon snore: a rattling breath in, a whistle out."""
+    t = _t(1.7); a = np.convolve(rng.standard_normal(len(t)), np.ones(60) / 60, "same") * 8
+    rasp = (a * 0.6 + np.tanh(3 * _tone(np.full(len(t), 74.0), t))) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 27 * t)))
+    rasp = np.convolve(rasp, np.ones(24) / 24, "same") * np.sin(np.pi * np.clip(t / 0.85, 0, 1)) ** 1.2
+    w = np.clip((t - 0.95) / 0.7, 0, 1); return rasp + 0.22 * _tone(980 - 330 * w, t) * np.sin(np.pi * w)
+
+
+def gulp(rng):
+    """Glug, glug, glug."""
+    t = _t(1.0); x = np.zeros(len(t))
+    for i in range(4):
+        d = int(i * 0.23 * SR); tt = t[:len(t) - d]
+        x[d:] += _tone(190 + 340 * np.minimum(1, tt / 0.1), tt) * np.exp(-tt / 0.05) * np.minimum(1, tt / 0.01)
+    return x
+
+
+def rewind(rng):
+    """Tape spooling backwards."""
+    t = _t(0.8); f = 700 + 1500 * t + 260 * np.sin(2 * np.pi * 17 * t)
+    n = rng.standard_normal(len(t)) * 0.3
+    return (np.tanh(2 * _tone(f, t)) * 0.5 + n) * (0.6 + 0.4 * np.sin(2 * np.pi * 30 * t)) * np.sin(np.pi * t / t[-1]) ** 0.6
+
+
+def creak(rng):
+    """A door opening slowly."""
+    t = _t(0.9); f = 210 + 160 * t + 40 * np.sin(2 * np.pi * 3 * t)
+    p = (np.cumsum(f * 0.35) / SR) % 1; x = np.exp(-p * 9) * _tone(f * 4, t)
+    return x * np.sin(np.pi * t / t[-1]) ** 0.7
+
+
+def crunch(rng):
+    """Biting into chips."""
+    t = _t(0.5); x = np.zeros(len(t))
+    for i in range(14):
+        d = int(rng.random() * 0.26 * SR); tt = t[:len(t) - d]; x[d:] += rng.standard_normal(len(tt)) * np.exp(-tt / 0.008) * (0.4 + rng.random())
+    return x
+
+
+def ding(rng):
+    """Service-counter bell."""
+    t = _t(1.2); return sum(_tone(np.full(len(t), f), t) * g for f, g in [(2093.0, 1), (4186.0, .4), (5587.0, .25)]) * np.exp(-t / 0.3)
+
+
+def gavel(rng):
+    """Wooden knock."""
+    t = _t(0.5); return _tone(330 * np.exp(-t * 10) + 120, t) * np.exp(-t / 0.05) * 1.4 + rng.standard_normal(len(t)) * np.exp(-t / 0.006)
+
+
 def make_all(folder):
     os.makedirs(folder, exist_ok=True)
     rng = np.random.default_rng(7)
-    for name, fn in [("impact", impact), ("whoosh", whoosh), ("chime", chime)]:
+    for name, fn in [("impact", impact), ("whoosh", whoosh), ("chime", chime), ("buzz", buzz), ("sting", sting), ("wobble", wobble),
+                     ("pop", pop), ("boing", boing), ("click", click), ("stone", stone), ("kick", kick), ("flyaway", flyaway), ("groan", groan),
+                     ("glass", glass), ("snore", snore), ("gulp", gulp), ("rewind", rewind), ("creak", creak), ("crunch", crunch), ("ding", ding), ("gavel", gavel)]:
         p = os.path.join(folder, f"{name}.wav")
         if not os.path.exists(p):
             _save(fn(rng), p)

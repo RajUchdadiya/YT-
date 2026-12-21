@@ -3,12 +3,12 @@ export type Scene = {
   start: number; dur: number; text: string; words: Word[];
   title?: string; sub?: string; visual: string; mood: string;
   highlight?: string[]; counter?: {to: number; label: string};
-  sfx?: [number, string][]; clip?: string | null;
+  sfx?: [number, string, number?][]; clip?: string | null;
   // cinematic options (2026-12-10): transition into the scene, camera move, foreground depth layer, globe target
-  in?: 'zoom' | 'fade' | 'light' | 'cut'; cam?: 'push' | 'pull' | 'left' | 'right' | 'rise';
+  in?: 'zoom' | 'fade' | 'light' | 'cut' | 'whip' | 'down'; cam?: 'push' | 'pull' | 'left' | 'right' | 'rise';
   fg?: 'grass' | 'leaves' | 'reeds' | 'rocks'; map?: {lat: number; lon: number; label?: string; zoom?: number};
 };
 export type StoryProps = {
   total: number; voice: string; music?: string; musicVol?: number; drums?: string;
-  scenes: Scene[]; particles?: 'ember' | 'snow' | 'none'; captions?: boolean; finish?: boolean; thumb?: {title: string; sub: string; visual: string; mood: string; scene?: number};
+  scenes: Scene[]; particles?: 'ember' | 'snow' | 'none'; captions?: boolean; finish?: boolean; look?: 'bright'; thumb?: {title: string; sub: string; visual: string; mood: string; scene?: number};
 };

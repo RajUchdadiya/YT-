@@ -244,9 +244,27 @@ def hinglish_check(topic):
             if top.match(line):
                 inside = any(re.match(rf"^(export )?(const|function) {c}\b", line) for c in comps)
             code = line.split("//")[0]
+            code = re.sub(r"\bat\(sc, '[^']*'", "at(sc, ''", code)  # spoken-word timing lookup, never drawn on screen
             if inside and _DEVA.search(code):
                 errs.append(f"{fn}:{n} {code.strip()[:70]}")
     return errs
+
+
+def _sfx_times(items, sg):
+    """[at, name, volume?]: `at` is seconds into the scene, or "@word" / "@word:2" / "@word+0.3" = when that
+    word is spoken (its nth time), so sounds hit exactly with the action."""
+    out = []
+    for it in items:
+        at = it[0]
+        if isinstance(at, str):
+            m = re.match(r"@([^:+\-]+)(?::(\d+))?([+-][\d.]+)?$", at)
+            hits = [a for w, a, b in sg["words"] if m.group(1) in w]
+            n = int(m.group(2) or 1)
+            if len(hits) < n:
+                raise RuntimeError(f"sfx {at}: word not found in {[w for w, a, b in sg['words']]}")
+            at = max(0.0, hits[n - 1] - sg["start"] + float(m.group(3) or 0))
+        out.append([round(at, 3), *it[1:]])
+    return out
 
 
 def do_anim(topic, preview=False):
@@ -305,13 +323,13 @@ def do_anim(topic, preview=False):
         scenes.append(dict(start=sg["start"], dur=sg["dur"], text=sc[lang], words=sg["words"],
                            title=sc.get("title"), sub=sc.get("sub"), visual=sc.get("visual", "outro"),
                            mood=sc.get("mood", "dusk"), highlight=sc.get("highlight", []),
-                           counter=sc.get("counter"), sfx=sc.get("sfx", []),
+                           counter=sc.get("counter"), sfx=_sfx_times(sc.get("sfx", []), sg),
                            clip=clips.get(len(scenes)),
                            **{k: sc[k] for k in ("in", "cam", "fg", "map") if k in sc}))  # cinematic options
     props = dict(total=round(total + 0.3, 2), voice=f"{slug}/voice.wav", music=f"{slug}/music.wav",
                  musicVol=st.get("music_vol", 0.22), drums=drums, scenes=scenes, thumb=topic.get("thumb"),
                  particles=st.get("particles", "ember"), captions=st.get("captions", lang != "hi"),
-                 finish=st.get("finish", True))  # Hindi channel: no on-screen subtitles (owner 2026-12-09)
+                 finish=st.get("finish", True), look=st.get("look"))  # Hindi channel: no on-screen subtitles (owner 2026-12-09)
     pfile = os.path.join(work, "props.json")
     json.dump(props, open(pfile, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Script length {total:.1f}s, {len(scenes)} scenes")
