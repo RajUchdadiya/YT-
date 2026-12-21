@@ -21,7 +21,7 @@ CHANNELS = {
     "en": dict(name="Unbelievably Wild (@UnbelievablyWild)", time="10:00 PM IST", lang="English",
                ai="Voice generated with AI. Animation, music and sound effects are original, made in code.",
                sources="Sources:", follow="Follow for a new true animal story every day."),
-    "hi": dict(name="जानवर के राज़ (@JaanwarKeRaaz)", time="5:45 PM IST", lang="Hindi",
+    "hi": dict(name="जानवर के राज़ (@JaanwarKeRaaz)", time="2:00 PM IST", lang="Hindi",
                ai="आवाज़ AI से बनाई गई है। एनिमेशन, म्यूज़िक और साउंड इफ़ेक्ट ओरिजिनल हैं, कोड से बनाए गए।",
                sources="स्रोत (Sources):", follow="ऐसी ही सच्ची कहानियों के लिए Subscribe करें, रोज़ नया Short!"),
 }
