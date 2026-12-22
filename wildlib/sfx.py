@@ -191,12 +191,31 @@ def gavel(rng):
     t = _t(0.5); return _tone(330 * np.exp(-t * 10) + 120, t) * np.exp(-t / 0.05) * 1.4 + rng.standard_normal(len(t)) * np.exp(-t / 0.006)
 
 
+def howl(rng):
+    """A dog howling at the moon: a long rising-falling "auuu" with soft vibrato."""
+    t = _t(2.0); env = np.minimum(1, t / 0.15) * np.clip((2.0 - t) / 0.5, 0, 1)
+    f = 430 + 260 * np.sin(np.pi * np.clip(t / 1.6, 0, 1)) ** 0.7 + 9 * np.sin(2 * np.pi * 5.5 * t)
+    x = sum(_tone(f * k, t) * a for k, a in [(1, 1), (2, .35), (3, .15), (4, .06)])
+    return x * env + rng.standard_normal(len(t)) * 0.02 * env
+
+
+def siren(rng):
+    """A far-away siren: two tones, soft."""
+    t = _t(2.2); f = np.where((t * 1.6) % 1 < 0.5, 760.0, 980.0)
+    return np.tanh(1.5 * _tone(f, t)) * np.minimum(1, t / 0.3) * np.clip((2.2 - t) / 0.5, 0, 1)
+
+
+def meow(rng):
+    t = _t(0.7); f = 520 + 420 * np.sin(np.pi * t / 0.7) ** 1.5 - 120 * t
+    return sum(_tone(f * k, t) * a for k, a in [(1, 1), (2, .5), (3, .25)]) * np.sin(np.pi * t / 0.7) ** 0.8
+
+
 def make_all(folder):
     os.makedirs(folder, exist_ok=True)
     rng = np.random.default_rng(7)
     for name, fn in [("impact", impact), ("whoosh", whoosh), ("chime", chime), ("buzz", buzz), ("sting", sting), ("wobble", wobble),
                      ("pop", pop), ("boing", boing), ("click", click), ("stone", stone), ("kick", kick), ("flyaway", flyaway), ("groan", groan),
-                     ("glass", glass), ("snore", snore), ("gulp", gulp), ("rewind", rewind), ("creak", creak), ("crunch", crunch), ("ding", ding), ("gavel", gavel)]:
+                     ("glass", glass), ("snore", snore), ("gulp", gulp), ("rewind", rewind), ("creak", creak), ("crunch", crunch), ("ding", ding), ("gavel", gavel), ("howl", howl), ("siren", siren), ("meow", meow)]:
         p = os.path.join(folder, f"{name}.wav")
         if not os.path.exists(p):
             _save(fn(rng), p)

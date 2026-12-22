@@ -104,28 +104,30 @@ export const RacFlat: React.FC<{x: number; y: number; s: number; f: number; sy?:
 };
 
 // ---------- people ----------
-type HuProps = {x: number; y: number; s: number; f: number; kind: 'clerk' | 'officer'; mood?: Mood | 'happy'; mouth?: 'smile' | 'shock' | 'flat'; lh?: P; rh?: P; lb?: number; rb?: number; look?: P; tilt?: number; held?: React.ReactNode; alt?: boolean};
+type HuProps = {x: number; y: number; s: number; f: number; kind: 'clerk' | 'officer' | 'dadi' | 'boy'; mood?: Mood | 'happy'; mouth?: 'smile' | 'shock' | 'flat'; lh?: P; rh?: P; lb?: number; rb?: number; look?: P; tilt?: number; held?: React.ReactNode; alt?: boolean};
 export const Human: React.FC<HuProps> = ({x, y, s, f, kind, mood = 'soft', mouth = 'smile', lh = [-160, -300], rh = [160, -300], lb = 24, rb = -24, look = [0, 0], tilt = 0, held, alt}) => {
-  const u = useId(), cop = kind === 'officer', w = Math.sin(f * 0.09), skin = cop ? '#c98a5c' : alt ? '#e0a87c' : '#ffcfa8', lo = cop ? '#9a603a' : '#e8a377', shirt = cop ? '#8fa05a' : '#fff1cf', hair = cop ? '#2a1a22' : alt ? '#4a3a9a' : '#d9502e', pants = cop ? '#4f5a34' : '#3d5aa8';
+  const u = useId(), cop = kind === 'officer', dadi = kind === 'dadi', boy = kind === 'boy', w = Math.sin(f * 0.09), skin = cop ? '#c98a5c' : dadi ? '#e8b48c' : boy ? '#d99a6c' : alt ? '#e0a87c' : '#ffcfa8', lo = cop ? '#9a603a' : '#e8a377', shirt = cop ? '#8fa05a' : dadi ? '#e8457b' : boy ? '#3f9bff' : '#fff1cf', hair = cop ? '#2a1a22' : dadi ? '#ececf4' : boy ? '#22161e' : alt ? '#4a3a9a' : '#d9502e', pants = cop ? '#4f5a34' : '#3d5aa8';
   const hand = (p: P) => <circle cx={p[0]} cy={p[1]} r={34} fill={skin} stroke={INK} strokeWidth={7} />;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
       <defs><radialGradient id={`k${u}`} cx="0.42" cy="0.3" r="0.8"><stop offset="0" stopColor={cop ? '#e2a97c' : alt ? '#f6cba6' : '#ffe3cb'} /><stop offset="0.65" stopColor={skin} /><stop offset="1" stopColor={lo} /></radialGradient></defs>
       <ellipse cx={0} cy={4} rx={190} ry={26} fill="#20183a" opacity={0.28} />
       {[-1, 1].map(d => <g key={d}><path d={`M${d * 10},-260 L${d * 22},-30 L${d * 106},-30 L${d * 122},-280 Z`} fill={pants} stroke={INK} strokeWidth={8} /><path d={`M${d * 16},-36 L${d * 114},-36 Q${d * 148},0 ${d * 98},0 L${d * 16},0 Z`} fill={cop ? '#2b2433' : '#fff'} stroke={INK} strokeWidth={7} /></g>)}
-      {!cop && <path d="M-130,-640 C-250,-560 -196,-400 -140,-390 L140,-390 C196,-400 250,-560 130,-640 Z" fill={hair} stroke={INK} strokeWidth={8} />}
+      {kind === 'clerk' && <path d="M-130,-640 C-250,-560 -196,-400 -140,-390 L140,-390 C196,-400 250,-560 130,-640 Z" fill={hair} stroke={INK} strokeWidth={8} />}
       <path d="M-128,-244 L-138,-470 Q-128,-556 0,-562 Q128,-556 138,-470 L128,-244 Q0,-222 -128,-244 Z" fill={shirt} stroke={INK} strokeWidth={8} />
       {cop ? <g><path d="M0,-556 V-244" stroke={INK} strokeWidth={6} opacity={0.6} /><path d="M-134,-280 Q0,-256 134,-280 L130,-244 Q0,-222 -130,-244 Z" fill="#2b2433" stroke={INK} strokeWidth={6} /><path d="M54,-470 l12,24 l26,3 l-19,18 l5,26 l-24,-13 l-24,13 l5,-26 l-19,-18 l26,-3 Z" fill="#ffd23d" stroke={INK} strokeWidth={5} /></g>
-        : <g><path d="M-86,-250 L-92,-440 L-54,-458 L-54,-552 M86,-250 L92,-440 L54,-458 L54,-552" fill="none" stroke={INK} strokeWidth={8} /><path d="M-86,-160 L-92,-440 Q0,-420 92,-440 L86,-160 Q0,-140 -86,-160 Z" fill={alt ? '#3f7fe0' : '#22b39a'} stroke={INK} strokeWidth={8} /><path d="M-44,-310 Q0,-296 44,-310 L38,-226 Q0,-216 -38,-226 Z" fill={alt ? '#2f62b8' : '#17907c'} stroke={INK} strokeWidth={5} /></g>}
+        : dadi ? <path d="M-128,-300 L120,-540 L138,-470 L-124,-250 Z" fill="#ffc83d" stroke={INK} strokeWidth={6} /> : boy ? <path d="M-60,-420 h120" stroke="#fff" strokeWidth={14} opacity={0.5} /> : <g><path d="M-86,-250 L-92,-440 L-54,-458 L-54,-552 M86,-250 L92,-440 L54,-458 L54,-552" fill="none" stroke={INK} strokeWidth={8} /><path d="M-86,-160 L-92,-440 Q0,-420 92,-440 L86,-160 Q0,-140 -86,-160 Z" fill={alt ? '#3f7fe0' : '#22b39a'} stroke={INK} strokeWidth={8} /><path d="M-44,-310 Q0,-296 44,-310 L38,-226 Q0,-216 -38,-226 Z" fill={alt ? '#2f62b8' : '#17907c'} stroke={INK} strokeWidth={5} /></g>}
       <g transform={`translate(0 ${-690 + w * 3}) rotate(${tilt})`}>
         <rect x={-34} y={100} width={68} height={56} fill={skin} stroke={INK} strokeWidth={7} />
         {[-1, 1].map(d => <circle key={d} cx={d * 140} cy={18} r={30} fill={skin} stroke={INK} strokeWidth={7} />)}
         <path d="M0,-150 C96,-150 146,-88 142,10 C138,96 78,140 0,140 C-78,140 -138,96 -142,10 C-146,-88 -96,-150 0,-150 Z" fill={`url(#k${u})`} stroke={INK} strokeWidth={8} />
         {cop ? <g><path d="M-146,-6 Q-156,-70 -120,-96 L120,-96 Q156,-70 146,-6 Q132,-50 104,-64 H-104 Q-132,-50 -146,-6 Z" fill={hair} stroke={INK} strokeWidth={6} /><path d="M-150,-86 C-190,-190 -90,-226 0,-226 C90,-226 190,-190 150,-86 Z" fill="#6f7f42" stroke={INK} strokeWidth={8} /><path d="M-168,-84 Q0,-128 168,-84 Q120,-46 0,-52 Q-120,-46 -168,-84 Z" fill="#3c4526" stroke={INK} strokeWidth={8} /><path d="M0,-196 l10,20 l22,2 l-16,16 l4,22 l-20,-11 l-20,11 l4,-22 l-16,-16 l22,-2 Z" fill="#ffd23d" stroke={INK} strokeWidth={5} /></g>
           : <path d="M-152,20 C-186,-130 -100,-206 4,-200 C110,-206 186,-126 152,20 C146,-40 120,-78 70,-104 C20,-70 -70,-64 -112,-78 C-138,-56 -148,-20 -152,20 Z" fill={hair} stroke={INK} strokeWidth={8} />}
+        {dadi && <g><circle cy={-196} r={62} fill={hair} stroke={INK} strokeWidth={8} /><path d="M-40,-200 q40,-30 80,0" stroke="#c9c9d8" strokeWidth={6} fill="none" /></g>}
         {([-1, 1] as const).map(d => mood === 'happy' ? <path key={d} d={`M${d * 58 - 32},4 q32,-40 64,0`} fill="none" stroke={INK} strokeWidth={12} /> : <Eye key={d} x={d * 58} y={0} r={38} side={d} mood={mood} look={look} iris={cop ? '#5a3218' : '#2f8f6a'} lid={skin} line={INK} />)}
         {[-1, 1].map(d => <path key={d} d={mood === 'scared' ? `M${d * 28},-66 Q${d * 60},-92 ${d * 98},-66` : `M${d * 26},-54 Q${d * 60},-72 ${d * 98},-54`} fill="none" stroke={hair} strokeWidth={13} />)}
         <path d="M-10,36 Q0,54 14,38" fill="none" stroke={INK} strokeWidth={8} />
+        {dadi && <g fill="none" stroke="#6b3a2a" strokeWidth={8}>{[-1, 1].map(d => <circle key={d} cx={d * 58} cy={0} r={46} />)}<path d="M-12,-4 q12,-10 24,0" /></g>}
         {!cop && [-1, 1].map(d => <ellipse key={d} cx={d * 88} cy={54} rx={24} ry={14} fill="#ff8f7a" opacity={0.55} />)}
         {mouth === 'smile' && <path d="M-46,76 Q0,92 46,76 Q36,118 0,118 Q-36,118 -46,76 Z" fill="#fff" stroke={INK} strokeWidth={7} />}
         {mouth === 'flat' && <path d="M-34,94 Q0,84 34,94" fill="none" stroke={INK} strokeWidth={10} />}

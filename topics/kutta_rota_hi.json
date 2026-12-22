@@ -1,0 +1,44 @@
+{
+ "slug": "kutta_rota_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {"hi": {"engine": "gemini", "voice": "Algenib", "model": "gemini-3.8-flash-tts", "max_gap": 0.3, "tempo": 1.08,
+    "style": "Read this Hindi script aloud like a playful Indian storyteller telling a spooky-funny story to family at night, fast and full of suspense:"}},
+  "tone": "dramatic", "look": "bright", "loop_test": true, "music": "sneaky", "music_vol": 0.24, "particles": "none"
+ },
+ "title": {"hi": "कुत्ता रात को क्यों रोता है", "en": "Why do dogs cry at night"},
+ "scenes": [
+  {"hi": "रात को कुत्ता रोए, तो कहते हैं... वो भूत देख रहा है!", "en": "When a dog cries at night, people say it is seeing a ghost!", "title": "Bhoot Dikha?!", "visual": "kt_hook", "intensity": 0.8,
+   "sfx": [[0.0, "howl", 0.4], ["@कहते-0.1", "whoosh", 0.12], ["@भूत-0.1", "impact", 0.35], ["@भूत+0.1", "wobble", 0.18]]},
+  {"hi": "दादी बोलीं, अशुभ है! कोई आने वाला है!", "en": "Grandma says it is a bad omen, someone is coming!", "title": "Ashubh Hai!", "visual": "kt_dadi", "intensity": 0.6,
+   "sfx": [["@अशुभ-0.05", "impact", 0.3]]},
+  {"hi": "लेकिन असली सच कुछ और है!", "en": "But the real truth is something else!", "title": "Asli Sach?", "visual": "kt_truth", "intensity": 0.9,
+   "sfx": [["@लेकिन-0.1", "whoosh", 0.15], ["@सच", "chime", 0.3]]},
+  {"hi": "कुत्ता वो आवाज़ें सुन लेता है, जो हम सुन ही नहीं पाते। दूर का सायरन, दूसरे कुत्ते की पुकार!", "en": "A dog hears sounds we cannot hear. A far siren, another dog's call!", "title": "Door Ki Awaaz", "visual": "kt_ear", "intensity": 0.7,
+   "sfx": [["@सुन", "pop", 0.3], ["@सायरन-0.1", "siren", 0.25], ["@पुकार-0.1", "howl", 0.22]]},
+  {"hi": "और अंधेरे में इसकी आँखें हमसे बेहतर देखती हैं। भूत नहीं, कोने में बिल्ली थी!", "en": "And in the dark its eyes see better than ours. Not a ghost, a cat in the corner!", "title": "Kone Mein Kya?", "visual": "kt_cat", "intensity": 0.95,
+   "sfx": [["@आँखें", "chime", 0.25], ["@बिल्ली-0.1", "pop", 0.35], ["@बिल्ली+0.2", "meow", 0.35]]},
+  {"hi": "और कभी ये बस अकेला होता है, दोस्तों को बुला रहा होता है।", "en": "And sometimes it is just lonely, calling its friends.", "title": "Dost Ko Bulaya", "visual": "kt_friends", "intensity": 0.5,
+   "sfx": [["@बुला-0.1", "boing", 0.2], ["@होता:2", "pop", 0.25]]},
+  {"hi": "ये वीडियो उस दादी या मम्मी को भेजो, जो कहती हैं, कुत्ता रोए तो अशुभ होता है!", "en": "Send this video to the grandma or mom who says a crying dog is a bad omen!", "title": "Dadi Ko Bhejo!", "visual": "kt_send", "intensity": 0.6, "pause": 0.1,
+   "sfx": [["@भेजो", "whoosh", 0.2], ["@भेजो+0.4", "ding", 0.3]]}
+ ],
+ "sources": [
+  "https://www.akc.org/learn/akc-training/why-do-dogs-howl/",
+  "https://www.petmd.com/dog/behavior/why-do-dogs-howl-at-sirens",
+  "https://www.akc.org/expert-advice/health/can-dogs-see-in-the-dark/",
+  "https://news.wisc.edu/?p=10957"
+ ],
+ "upload": {
+  "titles": ["Kutta Raat Ko Kyu Rota Hai? Kya Wo Bhoot Dekhta Hai? 🐕", "Kya Kutte Bhoot Dekh Sakte Hain? 🐕", "Raat Me Kutta Roye To Kya Hota Hai? 🐕"],
+  "title_hashtags": ["#shorts", "#kutta", "#dog"],
+  "hashtags": ["#jaanwarkeraaz", "#bhoot", "#dogfacts", "#mythvsfact"],
+  "description": "Raat ko kutta roye to kehte hain wo bhoot dekh raha hai, ya koi ashubh hone wala hai. 🐕 Asli wajah: kutta wo awaaz sunta hai jo hum nahi sun paate, andhere mein humse behtar dekhta hai, aur kabhi bas akela hota hai.\n\nAapke ghar mein kaun kehta hai ki kutta roye to ashubh hai? 👇\n\n#shorts #kutta #dog #jaanwarkeraaz",
+  "tags": ["kutta raat ko kyu rota hai", "kutta kyu rota hai raat ko", "raat me kutte kyu rote hai", "kutta raat ko rota hai to kya hota hai", "kya kutte bhoot dekh sakte hain", "kutta bhoot ko dekh sakta hai", "why do dogs cry at night", "dog howling at night", "kutte ka rona", "dog facts hindi", "jaanwar ke raaz", "shorts"],
+  "location": "India",
+  "playlist": "Ghar Ke Jaanwar",
+  "pinned_comment": "Aapke ghar mein kaun kehta hai ki kutta roye to ashubh hai: Dadi, Mummy ya Papa? 👇"
+ }
+}
