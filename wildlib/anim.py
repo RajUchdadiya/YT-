@@ -258,7 +258,7 @@ def _sfx_times(items, sg):
         at = it[0]
         if isinstance(at, str):
             m = re.match(r"@([^:+\-]+)(?::(\d+))?([+-][\d.]+)?$", at)
-            hits = [a for w, a, b in sg["words"] if m.group(1) in w]
+            hits = [a for w, a, b in sg["words"] if m.group(1).lower() in w.lower()]
             n = int(m.group(2) or 1)
             if len(hits) < n:
                 raise RuntimeError(f"sfx {at}: word not found in {[w for w, a, b in sg['words']]}")
@@ -347,7 +347,7 @@ def do_anim(topic, preview=False):
     mids = [s["start"] + s["dur"] * 0.6 for s in scenes]
     sheet = render.review_sheet(video, mids, os.path.join(work, "review.png"), [f"{i + 1}: {t:.1f}s" for i, t in enumerate(mids)],
                                 safe=(SAFE_X, SAFE_TOP, FORMAT[0] - SAFE_X, SAFE_BOTTOM))
-    if not preview and not external and st.get("thumbnail"):  # owner asked for one thumbnail (2026-12-16, machli)
+    if not preview and not external and st.get("thumbnail", True):  # one best thumbnail with EVERY video (owner 2026-12-22)
         tf = os.path.join(work, "thumb_props_0.json")
         json.dump(dict(props, thumb=topic.get("thumb")), open(tf, "w", encoding="utf-8"), ensure_ascii=False)
         _npx(f'remotion still src/index.ts Thumbnail "{os.path.join(out, "thumbnail.png")}" --props="{tf}" --log=warn')
@@ -367,7 +367,7 @@ def do_anim(topic, preview=False):
         if size != FORMAT:
             raise RuntimeError(f"Wrong format {size}, must be {FORMAT} (9:16)")
         thumbs = [os.path.join(out, f"thumbnail_{i + 1}.png") for i in range(2)] if external else []
-        if not external and st.get("thumbnail"):
+        if not external and st.get("thumbnail", True):
             thumbs = [os.path.join(out, "thumbnail.png")]
         tc = text_check(video, scenes, thumbs, os.path.join(work, "text_check.png"))
         print(f"  format {size[0]}x{size[1]} (9:16) OK\n  text check: {tc}")

@@ -10,5 +10,8 @@ export type Scene = {
 };
 export type StoryProps = {
   total: number; voice: string; music?: string; musicVol?: number; drums?: string;
-  scenes: Scene[]; particles?: 'ember' | 'snow' | 'none'; captions?: boolean; finish?: boolean; look?: 'bright'; thumb?: {title: string; sub: string; visual: string; mood: string; scene?: number};
+  scenes: Scene[]; particles?: 'ember' | 'snow' | 'none'; captions?: boolean; finish?: boolean; look?: 'bright'; thumb?: {title: string; sub: string; visual: string; mood: string; scene?: number;
+    // bright thumbnail (owner 2026-12-22: one best thumbnail with every video): frame of the visual to freeze,
+    // top line (small, white) + big line (yellow), and a red ring + arrow on the strange thing
+    f?: number; top?: string; big?: string; ring?: [number, number, number]; arrow?: [number, number, number]};
 };

@@ -2,7 +2,7 @@
 
 Everything the owner pastes into YouTube Studio, in one file, in Studio's order: channel, schedule time,
 titles, playlist, audience, tags, location, category, language, pinned comment, Instagram Reel.
-Only <slug>.mp4 + upload.md are delivered (owner 2026-12-11): no thumbnails, credits.md or subtitles.srt. YouTube's limits are checked here so nothing gets rejected or silently cut.
+Delivered: <slug>.mp4 + upload.md + one thumbnail.png (owner 2026-12-22; no credits.md or subtitles.srt). YouTube's limits are checked here so nothing gets rejected or silently cut.
 
 Topic JSON needs an "upload" block:
   "upload": {
@@ -158,7 +158,7 @@ def write(topic, out, total=None):
 {desc}
 
 ## 3. Thumbnail
-{'Upload `thumbnail.png` (in this folder) as the cover. In the YouTube app: edit the Short -> cover/thumbnail.' if topic.get('style', {}).get('thumbnail') else 'Skip it. YouTube picks the frame for Shorts.'}
+{'Upload `thumbnail.png` (in this folder) as the cover. In the YouTube app: edit the Short -> cover/thumbnail.' if topic.get('style', {}).get('thumbnail', True) else 'Skip it. YouTube picks the frame for Shorts.'}
 
 ## 4. Playlist
 {up['playlist']}

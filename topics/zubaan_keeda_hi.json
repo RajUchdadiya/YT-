@@ -1,0 +1,221 @@
+{
+ "slug": "zubaan_keeda_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-tts",
+    "max_gap": 0.3,
+    "tempo": 1.08,
+    "style": "Read this Hindi script aloud like a dramatic, playful Indian storyteller, fast and full of creepy suspense:"
+   }
+  },
+  "tone": "dramatic",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.24,
+  "particles": "none"
+ },
+ "title": {
+  "hi": "ज़ुबान चोर कीड़ा",
+  "en": "The tongue-eating louse"
+ },
+ "scenes": [
+  {
+   "hi": "इस मछली के मुँह में ज़ुबान नहीं, एक कीड़ा बैठा है!",
+   "en": "This fish has no tongue in its mouth, a bug is sitting there!",
+   "title": "Zubaan Chor!",
+   "visual": "zk_hook",
+   "intensity": 0.85,
+   "sfx": [
+    [
+     0.0,
+     "impact",
+     0.4
+    ],
+    [
+     "@ज़ुबान-0.1",
+     "boing",
+     0.2
+    ],
+    [
+     "@कीड़ा-0.1",
+     "impact",
+     0.4
+    ],
+    [
+     "@कीड़ा+0.2",
+     "groan",
+     0.18
+    ]
+   ]
+  },
+  {
+   "hi": "ये छोटा सा कीड़ा, गलफड़ों के रास्ते चुपके से अंदर घुसता है।",
+   "en": "This tiny louse sneaks in through the gills.",
+   "title": "Chupke Se Andar",
+   "visual": "zk_gill",
+   "intensity": 0.55,
+   "sfx": [
+    [
+     "@छोटा",
+     "pop",
+     0.3
+    ],
+    [
+     "@घुसता-0.2",
+     "whoosh",
+     0.18
+    ]
+   ]
+  },
+  {
+   "hi": "और सीधा ज़ुबान को जकड़ लेता है!",
+   "en": "And grabs the tongue tight!",
+   "title": "Pakad Liya!",
+   "visual": "zk_grab",
+   "intensity": 0.9,
+   "sfx": [
+    [
+     "@जकड़-0.1",
+     "click",
+     0.4
+    ],
+    [
+     "@जकड़",
+     "impact",
+     0.35
+    ]
+   ]
+  },
+  {
+   "hi": "फिर ज़ुबान सूखते सूखते, गायब हो जाती है।",
+   "en": "Then the tongue slowly withers away.",
+   "title": "Zubaan Gayab!",
+   "visual": "zk_gone",
+   "intensity": 0.7,
+   "sfx": [
+    [
+     "@गायब-0.3",
+     "wobble",
+     0.12
+    ],
+    [
+     "@गायब+0.75",
+     "pop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "hi": "और अब, ये कीड़ा खुद ज़ुबान बनकर बैठ जाता है! मछली इसी से खाना खाती है।",
+   "en": "And now the louse itself becomes the tongue! The fish eats with it.",
+   "title": "Keeda Bana Zubaan",
+   "visual": "zk_tongue",
+   "intensity": 1.0,
+   "sfx": [
+    [
+     "@बनकर-0.1",
+     "impact",
+     0.4
+    ],
+    [
+     "@खाना",
+     "crunch",
+     0.35
+    ],
+    [
+     "@खाती",
+     "crunch",
+     0.3
+    ]
+   ]
+  },
+  {
+   "hi": "ये मछली आपकी प्लेट में मिले तो? खाओगे या भागोगे?",
+   "en": "If this fish shows up on your plate: eat it or run?",
+   "title": "Khaoge Ya Bhagoge?",
+   "visual": "zk_ask",
+   "intensity": 0.6,
+   "pause": 0.1,
+   "sfx": [
+    [
+     "@खाओगे",
+     "pop",
+     0.3
+    ],
+    [
+     "@भागोगे",
+     "boing",
+     0.25
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Cymothoa_exigua",
+  "https://www.pbs.org/wgbh/nova/nature/tongue-parasite.html",
+  "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/meet-the-cymothoa-exigua-parasite-the-tongue-eating-isopod"
+ ],
+ "upload": {
+  "titles": [
+   "Is Machhli Ke Munh Mein Zubaan Nahi, Keeda Hai! 🐟",
+   "Zubaan Kha Jaane Wala Keeda Kya Hai? 🐟",
+   "Machhli Ki Zubaan Kahan Gayi? 🐟"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#machhli",
+   "#parasite"
+  ],
+  "hashtags": [
+   "#jaanwarkeraaz",
+   "#fish",
+   "#zombie",
+   "#animalfacts"
+  ],
+  "description": "Is machhli ke munh mein zubaan ki jagah ek keeda baitha hai! 🐟 Tongue-eating louse galphadon se andar ghusta hai, zubaan ko sukha deta hai aur phir khud zubaan ban kar baith jaata hai. Machhli isi se khaana khaati hai.\n\nYe machhli plate mein mile to: khaoge ya bhagoge? 👇\n\n#shorts #machhli #parasite #jaanwarkeraaz",
+  "tags": [
+   "zubaan kha jaane wala keeda",
+   "tongue eating louse",
+   "tongue eating parasite",
+   "machhli ke munh mein keeda",
+   "cymothoa exigua",
+   "fish parasite",
+   "zombie parasite",
+   "ajeeb keeda",
+   "machhli ki zubaan",
+   "animal facts hindi",
+   "jaanwar ke raaz",
+   "shorts"
+  ],
+  "location": "Gulf of California, Mexico",
+  "playlist": "Ajab Gajab Jaanwar",
+  "pinned_comment": "Ye machhli plate mein mile to: KHAOGE 🍽️ ya BHAGOGE 🏃? Ek shabd mein likho 👇"
+ },
+ "thumb": {
+  "title": "Zubaan Nahi, Keeda!",
+  "sub": "",
+  "visual": "zk_hook",
+  "mood": "day",
+  "scene": 0,
+  "f": 20,
+  "top": "Zubaan Nahi...",
+  "big": "KEEDA!",
+  "ring": [
+   540,
+   1300,
+   160
+  ],
+  "arrow": [
+   700,
+   1190,
+   45
+  ]
+ }
+}
