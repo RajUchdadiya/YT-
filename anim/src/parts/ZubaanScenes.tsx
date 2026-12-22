@@ -48,16 +48,17 @@ const Tongue: React.FC<{x: number; y: number; s: number; f: number; k?: number; 
 // ---------- fish, front view, mouth open; inner = drawn inside the mouth ----------
 type FishProps = {x: number; y: number; s: number; f: number; open?: number; mood?: Mood | 'happy'; look?: P; inner?: React.ReactNode; tilt?: number; cheek?: number};
 const FishFront: React.FC<FishProps> = ({x, y, s, f, open = 1, mood = 'scared', look = [0, 0], inner, tilt = 0, cheek = 0}) => {
-  const u = useId(), fl = Math.sin(f * 0.25) * 14, mh = 60 + 150 * open, br = Math.sin(f * 0.12) * 6;
+  const u = useId(), fl = Math.sin(f * 0.35) * 20, mh = 60 + 150 * open, br = Math.sin(f * 0.12) * 6, bob = Math.sin(f * 0.09) * 16, sway = Math.sin(f * 0.07) * 3;
+  const bl = (f % 84) > 78 ? 1 : 0, tl = Math.sin(f * 0.3) * 16;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${s})`} stroke={INK} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round">
+    <g transform={`translate(${x} ${y + bob * s}) rotate(${tilt + sway}) scale(${s})`} stroke={INK} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round">
       <defs><radialGradient id={`b${u}`} cx="0.45" cy="0.3" r="0.8"><stop offset="0" stopColor={RED.hi} /><stop offset="0.55" stopColor={RED.base} /><stop offset="1" stopColor={RED.lo} /></radialGradient><clipPath id={`m${u}`}><ellipse cx={0} cy={110} rx={170} ry={mh} /></clipPath></defs>
-      <path d="M-90,-300 C-80,-380 -30,-400 0,-372 C30,-400 80,-380 90,-300 Z" fill="#ffb03a" /><path d="M-40,-310 q10,-40 0,-60 M40,-310 q-10,-40 0,-60" fill="none" stroke="#d98a1a" strokeWidth={6} />
+      <path d={`M200,-200 L${380 + tl},${-330 + tl} Q${420 + tl},-200 ${360 + tl},${-120 + tl} Z`} fill="#ffb03a" /><path d="M-90,-300 C-80,-380 -30,-400 0,-372 C30,-400 80,-380 90,-300 Z" fill="#ffb03a" /><path d="M-40,-310 q10,-40 0,-60 M40,-310 q-10,-40 0,-60" fill="none" stroke="#d98a1a" strokeWidth={6} />
       {[-1, 1].map(d => <path key={d} d={`M${d * 280},40 C${d * 400},${-40 + fl * d} ${d * 450},${80 + fl * d} ${d * 410},${170 + fl} C${d * 360},${150} ${d * 320},120 ${d * 280},110 Z`} fill="#ffb03a" />)}
       <path d={`M0,-320 C190,-320 330,-170 330,${10 + br} C330,220 200,330 0,330 C-200,330 -330,220 -330,${10 + br} C-330,-170 -190,-320 0,-320 Z`} fill={`url(#b${u})`} />
       <path d="M-200,200 C-120,300 120,300 200,200 C150,270 -150,270 -200,200 Z" fill={RED.belly} stroke="none" opacity={0.8} />
       {[0, 1, 2].map(i => <path key={i} d={`M${-120 + i * 120},-250 q20,30 0,60`} fill="none" stroke={RED.lo} strokeWidth={6} opacity={0.6} />)}
-      {([-1, 1] as const).map(d => <g key={d}><ellipse cx={d * 200} cy={-90} rx={96} ry={100} fill="#fff" />{mood === 'happy' ? <path d={`M${d * 200 - 50},-80 q50,-56 100,0`} fill="none" strokeWidth={13} /> : <Eye x={d * 200} y={-90} r={78} side={d} mood={mood as Mood} look={look} iris="#2a6ad0" lid={RED.base} line={INK} />}</g>)}
+      {([-1, 1] as const).map(d => <g key={d}><ellipse cx={d * 200} cy={-90} rx={96} ry={100} fill="#fff" />{mood === 'happy' ? <path d={`M${d * 200 - 50},-80 q50,-56 100,0`} fill="none" strokeWidth={13} /> : <Eye x={d * 200} y={-90} r={78} side={d} mood={mood as Mood} look={look} blink={bl} iris="#2a6ad0" lid={RED.base} line={INK} />}</g>)}
       {cheek > 0 && [-1, 1].map(d => <ellipse key={d} cx={d * 250} cy={60} rx={40} ry={22} fill="#ff4a7a" opacity={0.5 * cheek} stroke="none" />)}
       <ellipse cx={0} cy={110} rx={196} ry={mh + 26} fill="#ff7a6a" />
       <ellipse cx={0} cy={110} rx={170} ry={mh} fill="#6a1030" />
@@ -86,6 +87,9 @@ const FishSide: React.FC<{x: number; y: number; s: number; f: number; gill?: num
   );
 };
 
+const Tiny: React.FC<{x: number; y: number; s: number; f: number; c: string; flip?: boolean}> = ({x, y, s, f, c, flip}) => <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} stroke={INK} strokeWidth={6} strokeLinejoin="round"><path d={`M40,0 L${80 + Math.sin(f * 0.6) * 8},-30 L${80 + Math.sin(f * 0.6) * 8},30 Z`} fill={c} /><ellipse rx={50} ry={28} fill={c} /><circle cx={-26} cy={-6} r={9} fill="#fff" strokeWidth={4} /><circle cx={-28} cy={-6} r={4} fill={INK} stroke="none" /></g>;
+const School: React.FC<{f: number; y?: number; dir?: 1 | -1; speed?: number; scare?: number}> = ({f, y = 820, dir = 1, speed = 3, scare = 0}) => <g>{[0, 1, 2, 3, 4].map(i => { const c = ['#ffd23d', '#7fe0ff', '#ffd23d', '#b4f06a', '#ff9ad0'][i], x = (((i * 260 + f * (speed + scare * 14) * dir) % 1500) + 1500) % 1500 - 210; return <Tiny key={i} x={x} y={y + (i % 3) * 70 + Math.sin(f * 0.1 + i) * 14} s={0.7} f={f + i * 3} c={c} flip={dir > 0} />; })}</g>;
+
 // ---------- the sea ----------
 const Sea: React.FC<{f: number; dx?: number; children?: React.ReactNode}> = ({f, dx = 0, children}) => {
   const u = useId(), wrap = (v: number) => ((((v - dx) % 1400) + 1400) % 1400) - 160;
@@ -106,10 +110,10 @@ const Sea: React.FC<{f: number; dx?: number; children?: React.ReactNode}> = ({f,
 // 1: front fish, mouth wide: the louse is already in there at frame 0
 const ZkHook: React.FC<V> = ({f, sc}) => {
   const z1 = at(sc, 'ज़ुबान', 1, 53) - 4, kd = at(sc, 'कीड़ा', 1, 84) - 3;
-  if (f < z1) return <Svg><Sea f={f}><Cam z={1 + 0.04 * f / z1} cy={1150}><FishFront x={540} y={1120} s={1.18} f={f} open={1} mood="scared" look={[0, 0.7]} inner={<Louse x={0} y={150} s={0.74} f={f} mood="sly" mouth="grin" look={[0, -0.5]} wave={1} />} /></Cam></Sea></Svg>;
+  if (f < z1) return <Svg><Sea f={f}><School f={f} y={760} speed={2.5} /><Cam z={1 + 0.05 * f / z1} cy={1200}><FishFront x={540} y={1190} s={0.92} f={f} open={1} mood="scared" look={[0, 0.7]} inner={<Louse x={0} y={150} s={0.78} f={f} mood="sly" mouth="grin" look={[0, -0.5]} wave={1} />} /></Cam></Sea></Svg>;
   if (f < kd) {
     const q = f - z1, k = ip(q, [0, 8], [0.8, 1], back);
-    return <Svg><Rays f={f * 1.4} a="#e0453f" b="#ff7a4a" cy={1150} /><Cam z={k} cy={1150}><FishFront x={540} y={1060} s={1.5} f={f} open={1} mood="scared" look={[0.2, 0.6]} inner={<g><Tongue x={0} y={120} s={0.75} f={f} k={0.0} /><Louse x={0} y={150} s={0.62} f={f} mood="soft" mouth="o" look={[0.6, -0.3]} /></g>} />
+    return <Svg><Rays f={f * 1.4} a="#e0453f" b="#ff7a4a" cy={1150} /><Cam z={k} cy={1150}><FishFront x={540} y={1110} s={1.18} f={f} open={1} mood="scared" look={[0.2, 0.6]} inner={<g><Tongue x={0} y={120} s={0.75} f={f} k={0.0} /><Louse x={0} y={150} s={0.62} f={f} mood="soft" mouth="o" look={[0.6, -0.3]} /></g>} />
       <g transform="translate(540 1590)"><rect x={-330} y={-70} width={660} height={130} rx={30} fill="#fff" stroke={INK} strokeWidth={9} /><Txt x={0} y={30} s={78} fill="#e0303f">Zubaan Kahan?</Txt></g></Cam></Svg>;
   }
   const q = f - kd, k = ip(q, [0, 7], [0.7, 1], back);
@@ -120,10 +124,10 @@ const ZkHook: React.FC<V> = ({f, sc}) => {
 const ZkGill: React.FC<V> = ({f, sc, dur}) => {
   const ch = at(sc, 'छोटा', 1, 20), gh = at(sc, 'घुसता', 1, 98), mag = ip(f, [ch - 3, ch + 6], [0, 1], back) * ip(f, [ch + 40, ch + 48], [1, 0]);
   const p = ip(f, [ch + 30, gh], [0, 1], io), lx = lerp(980, -245, p), ly = lerp(1300, 1150, p) + Math.sin(f * 0.4) * 14, gill = ip(f, [gh - 16, gh - 6, gh + 8, gh + 16], [0, 1, 1, 0]), inside = f > gh + 2;
-  return <Svg><Sea f={f} dx={f * 2}><Cam z={1.02} cy={1150}>
-    <FishSide x={620} y={1150} s={0.92} f={f} gill={gill} mood={inside ? 'scared' : 'soft'} look={inside ? [0, 0] : [0.9, 0.2]} />
-    {!inside && <Louse x={620 + (lx - 620) * 0.92 + (p > 0.9 ? 0 : 0)} y={ly} s={0.34} f={f} r={-90 + Math.sin(f * 0.2) * 6} mood="sly" mouth="grin" walk={f * 0.6} />}
-    {inside && f < gh + 20 && <Dust x={410} y={1150} k={(f - gh) / 18} s={0.5} />}
+  return <Svg><Sea f={f} dx={f * 4}><School f={f} y={700} dir={-1} speed={4} /><Cam z={1.02} cy={1150}>
+    <FishSide x={600 + Math.sin(f * 0.05) * 20} y={1160 + Math.sin(f * 0.09) * 14} s={0.78} f={f} gill={gill} mood={inside ? 'scared' : 'soft'} look={inside ? [0, 0] : [0.9, 0.2]} />
+    {!inside && <Louse x={600 + (lx - 620) * 0.78} y={ly + 10} s={0.36} f={f} r={-90 + Math.sin(f * 0.2) * 6} mood="sly" mouth="grin" walk={f * 0.6} />}
+    {inside && f < gh + 20 && <Dust x={420} y={1160} k={(f - gh) / 18} s={0.5} />}
     {mag > 0.02 && <g transform={`translate(800 860) scale(${mag})`}><circle r={150} fill="#bff2ff" stroke={INK} strokeWidth={12} /><path d="M100,110 L190,210" stroke={INK} strokeWidth={30} strokeLinecap="round" /><Louse x={0} y={10} s={0.7} f={f} mood="sly" mouth="grin" r={-20} /></g>}
   </Cam></Sea></Svg>;
 };
@@ -132,17 +136,17 @@ const ZkGill: React.FC<V> = ({f, sc, dur}) => {
 const ZkGrab: React.FC<V> = ({f, sc}) => {
   const jk = at(sc, 'जकड़', 1, 42), k = ip(f, [0, jk], [0, 1], io), sq = ip(f, [jk - 2, jk + 4], [0, 1], back);
   return <Svg><Sea f={f}><Cam z={1.04} cy={1100} x={shake(f, jk, 16)} y={shake(f, jk, -10)}>
-    <FishFront x={540} y={1110} s={1.45} f={f} open={1} mood={f > jk ? 'scared' : 'soft'} look={[0, 0.8]} inner={<g><Tongue x={0} y={170} s={0.9} f={f} k={1} sq={sq * 0.4} /><Louse x={0} y={lerp(330, 150, k)} s={0.5} f={f} mood={f > jk ? 'angry' : 'sly'} mouth={f > jk ? 'laugh' : 'grin'} look={[0, -0.6]} walk={f < jk ? f * 0.7 : 0} /></g>} />
-    <Star x={760} y={1260} k={(f - jk) / 14} s={0.6} />
+    <FishFront x={540} y={1190} s={1.0} f={f} tilt={shake(f, jk, 9, 24)} open={1} mood={f > jk ? 'scared' : 'soft'} look={[0, 0.8]} inner={<g><Tongue x={0} y={170} s={0.9} f={f} k={1} sq={sq * 0.4} /><Louse x={0} y={lerp(330, 150, k)} s={0.5} f={f} mood={f > jk ? 'angry' : 'sly'} mouth={f > jk ? 'laugh' : 'grin'} look={[0, -0.6]} walk={f < jk ? f * 0.7 : 0} /></g>} />
+    <Star x={700} y={1330} k={(f - jk) / 14} s={0.45} />{f > jk && [-1, 1].map(d => <g key={d} transform={`translate(${540 + d * 330} ${820 - Math.abs(Math.sin((f - jk) * 0.3)) * 20}) rotate(${d * 14})`}><Txt x={0} y={0} s={110} fill="#fff" line={INK}>!</Txt></g>)}<School f={f} y={760} speed={3} scare={f > jk ? 1 : 0} />
   </Cam></Sea></Svg>;
 };
 
 // 4: the tongue withers, a clock ticks, poof
 const ZkGone: React.FC<V> = ({f, sc}) => {
   const ga = at(sc, 'गायब', 1, 75), k = ip(f, [6, ga], [1, 0.25], in2), poof = f >= ga, sad = f > ga + 6;
-  return <Svg><Sea f={f}><Cam z={1.04} cy={1100}>
-    <FishFront x={540} y={1110} s={1.45} f={f} open={1} mood={sad ? 'scared' : 'soft'} look={[0, 0.8]} inner={<g>{!poof && <Tongue x={0} y={170} s={0.9} f={f} k={k} />}<Louse x={0} y={poof ? 170 : 150} s={0.5} f={f} mood={poof ? 'happy' : 'sly'} mouth={poof ? 'laugh' : 'grin'} look={[0, -0.6]} /></g>} />
-    <Dust x={540} y={1340} k={(f - ga) / 18} s={0.6} />
+  return <Svg><Sea f={f}><Cam z={1.02 + 0.16 * ip(f, [0, ga], [0, 1], io) - 0.1 * ip(f, [ga, ga + 20], [0, 1], io)} cy={1330}>
+    <FishFront x={540} y={1190} s={1.0} f={f} open={1} mood={sad ? 'scared' : 'soft'} look={[0, 0.8]} inner={<g>{!poof && <Tongue x={0} y={170} s={0.9} f={f} k={k} />}<Louse x={0} y={poof ? 170 : 150} s={0.5} f={f} mood={poof ? 'happy' : 'sly'} mouth={poof ? 'laugh' : 'grin'} look={[0, -0.6]} /></g>} />
+    <Dust x={540} y={1360} k={(f - ga) / 18} s={0.45} />
     <g transform={`translate(890 ${1610 + Math.sin(f * 0.2) * 6})`}><circle r={90} fill="#fff" stroke={INK} strokeWidth={10} /><path d={`M0,0 L${Math.sin(f * 0.25) * 60},${-Math.cos(f * 0.25) * 60}`} stroke={INK} strokeWidth={10} strokeLinecap="round" /><path d={`M0,0 L${Math.sin(f * 0.02) * 40},${-Math.cos(f * 0.02) * 40}`} stroke="#e0303f" strokeWidth={10} strokeLinecap="round" /><circle r={10} fill={INK} /></g>
   </Cam></Sea></Svg>;
 };
@@ -153,13 +157,13 @@ const ZkTongue: React.FC<V> = ({f, sc}) => {
   const bn = at(sc, 'बनकर', 1, 70), kh = at(sc, 'खाना', 1, 140), cut = at(sc, 'मछली', 1, 110) - 4;
   if (f < cut) {
     const k = ip(f, [bn - 4, bn + 5], [0, 1], back);
-    return <Svg><Rays f={f} a="#7b2fd0" b="#9a4bea" cy={1150} /><Cam z={1.02 + 0.04 * k} cy={1100}><FishFront x={540} y={1110} s={1.45} f={f} open={1} mood="soft" look={[0, 0.8]} inner={<Louse x={0} y={lerp(180, 150, k)} s={0.5 + 0.06 * k} f={f} mood="happy" mouth="laugh" crown={k > 0.3} wave={k} />} />
-      {k > 0 && <g transform={`translate(540 1600) scale(${k})`}><rect x={-300} y={-70} width={600} height={130} rx={30} fill="#fff" stroke={INK} strokeWidth={9} /><Txt x={0} y={30} s={78} fill="#7b2fd0">Keeda = Zubaan</Txt></g>}</Cam></Svg>;
+    return <Svg><Rays f={f} a="#7b2fd0" b="#9a4bea" cy={1150} /><Cam z={1.02 + 0.04 * k} cy={1100}><FishFront x={540} y={1190} s={1.0} f={f} open={1} mood="soft" look={[0, 0.8]} inner={<Louse x={0} y={lerp(180, 150, k)} s={0.5 + 0.06 * k} f={f} mood="happy" mouth="laugh" crown={k > 0.3} wave={k} />} />
+      {k > 0 && <g transform={`translate(540 1640) scale(${k})`}><rect x={-300} y={-70} width={600} height={130} rx={30} fill="#fff" stroke={INK} strokeWidth={9} /><Txt x={0} y={30} s={78} fill="#7b2fd0">Keeda = Zubaan</Txt></g>}</Cam></Svg>;
   }
-  const q = f - cut, sx = lerp(1150, 560, ip(q, [0, kh - cut], [0, 1], out3)), eaten = f > kh + 2, open = eaten ? 0.25 + 0.75 * Math.max(0, Math.sin((f - kh) * 0.5)) : 1;
+  const q = f - cut, chase = ip(q, [0, kh - cut], [0, 1], io), fx = lerp(330, 560, chase), sx = lerp(1150, fx + 20, ip(q, [0, kh - cut], [0, 1], out3)), eaten = f > kh + 2, open = eaten ? 0.25 + 0.75 * Math.max(0, Math.sin((f - kh) * 0.5)) : 1;
   return <Svg><Sea f={f}><Cam z={1.02} cy={1150}>
-    <FishFront x={540} y={1150} s={1.3} f={f} open={open} mood={eaten ? 'happy' : 'soft'} cheek={eaten ? 1 : 0} look={[0.8, 0.3]} inner={<Louse x={0} y={150} s={0.62} f={f} mood="happy" mouth="laugh" crown />} />
-    {!eaten && <Shrimp x={sx} y={1290 + Math.sin(f * 0.3) * 20} s={1.2} f={f} />}
+    <FishFront x={eaten ? 560 : fx} y={1190} s={0.98} f={f} tilt={eaten ? 0 : 6} open={open} mood={eaten ? 'happy' : 'soft'} cheek={eaten ? 1 : 0} look={[0.8, 0.3]} inner={<Louse x={0} y={150} s={0.62} f={f} mood="happy" mouth="laugh" crown />} />
+    {!eaten && <Shrimp x={sx} y={1330 + Math.sin(f * 0.3) * 20} s={1.0} f={f} />}
     {eaten && Array.from({length: 6}).map((_, i) => { const p = ((f - kh) * 0.04 + i / 6) % 1; return <circle key={i} cx={540 + (i - 2.5) * 50} cy={1150 - p * 300} r={10 + i % 3 * 4} fill="#fff" fillOpacity={0.4} stroke="#fff" strokeWidth={3} opacity={1 - p} />; })}
     {eaten && <g transform={`translate(840 ${760 + Math.sin(f * 0.3) * 8})`}><rect x={-160} y={-62} width={320} height={110} rx={30} fill="#fff" stroke={INK} strokeWidth={9} /><Txt x={0} y={24} s={70} fill="#e0303f">Yummy!</Txt></g>}
   </Cam></Sea></Svg>;
