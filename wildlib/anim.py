@@ -15,7 +15,7 @@ MANDATORY_VOICE = {"engine": "gemini", "voice": "Algenib", "max_gap": 0.4,
 # 2. Format: 9:16, 1080x1920 (checked on the final file).
 FORMAT = (1080, 1920)
 # 3. Length: 30-40 s. Too long -> the voice is time-stretched (pitch unchanged) to fit.
-MIN_LEN, MAX_LEN, MAX_TEMPO = 30.0, 40.0, 1.15
+MIN_LEN, MAX_LEN, MAX_TEMPO = 15.0, 175.0, 1.15  # owner 2026-12-23: no fixed length; YouTube Shorts allow up to 3 min
 # 4. Text never cut: enforced in anim/src/parts/Text.tsx (fitSize, paragraphSize, gradientTitle);
 #    text_check.png (full-size title + narration crops of every scene and thumbnail) must be inspected.
 
@@ -297,8 +297,8 @@ def do_anim(topic, preview=False):
     if not external and not st.get("long"):
         # SHORTS PLAYBOOK (CLAUDE.md, 2026-12-15): 22-30 s with a loop ending is the standard on both channels.
         # owl_head_en (23.8 s) reached ~80% avg viewed vs 51-64% for the 35-40 s Shorts. style.long: true = old 30-40 s.
-        if not 22.0 <= total <= 30.0:
-            print(f"  LOOK AT THIS: Shorts standard is 22-30 s, got {total:.1f}s; adjust the script")
+        # owner 2026-12-23: "duration fix 25 nahi, jitni chahe utni": the story sets the length (Shorts max 3 min)
+        print(f"  length {total:.1f}s (no fixed target; the story decides, Shorts max 3 min)")
     # Speaking speed (owner 2026-12-23: the English voice was far too fast). Recent Shorts ran at ~200-210 words a
     # minute with tempo 1.06-1.08 and a "fast" style line; cleaner_fish_en (best avg viewed, ~109%) ran at ~159 wpm.
     # Target 150-165 wpm: about 60-70 words for 25 s, no tempo, no "fast" in the style line.
