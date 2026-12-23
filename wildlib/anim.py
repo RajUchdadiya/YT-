@@ -14,24 +14,18 @@ MANDATORY_VOICE = {"engine": "gemini", "voice": "Algenib", "max_gap": 0.4,
                    "fx": "highpass=f=60,acompressor=threshold=-20dB:ratio=2:attack=8:release=150,loudnorm=I=-16:TP=-1.5"}
 # 2. Format: 9:16, 1080x1920 (checked on the final file).
 FORMAT = (1080, 1920)
-# 3. Length: 30-40 s. Too long -> the voice is time-stretched (pitch unchanged) to fit.
+# 3. Length: free (owner 2026-12-23), never time-stretched; over the Shorts limit the story must be cut.
 MIN_LEN, MAX_LEN, MAX_TEMPO = 15.0, 175.0, 1.15  # owner 2026-12-23: no fixed length; YouTube Shorts allow up to 3 min
 # 4. Text never cut: enforced in anim/src/parts/Text.tsx (fitSize, paragraphSize, gradientTitle);
 #    text_check.png (full-size title + narration crops of every scene and thumbnail) must be inspected.
 
 
 def _fit_length(wav, segs, total, work, external=False):
-    """Speed the voice up just enough to end under MAX_LEN, scaling all timings with it."""
-    if external or total <= MAX_LEN:  # a video for someone else keeps its own length
-        return wav, segs, total
-    k = min(MAX_TEMPO, total / (MAX_LEN - 1.0))
-    out = os.path.join(work, "voice_fit.wav")
-    subprocess.run([FFMPEG, "-y", "-v", "error", "-i", wav, "-af", f"atempo={k:.4f}", out], check=True)
-    segs = [dict(start=g["start"] / k, dur=g["dur"] / k, words=[[w, a / k, b / k] for w, a, b in g["words"]]) for g in segs]
-    print(f"  voice sped up x{k:.3f} to fit {MAX_LEN:.0f}s ({total:.1f}s -> {total / k:.1f}s)")
-    if total / k > MAX_LEN:
-        print("  WARNING: script still too long for 40 s, shorten it")
-    return out, segs, total / k
+    """No speed-up, ever (owner 2026-12-23): a short video gets a shorter story, never a faster voice.
+    Only refuses a voice longer than the YouTube Shorts limit."""
+    if not external and total > MAX_LEN:
+        raise RuntimeError(f"voice is {total:.0f}s, over the Shorts limit: shorten the story (no speed-up allowed)")
+    return wav, segs, total
 
 
 def _probe(video):
@@ -267,6 +261,36 @@ def _sfx_times(items, sg):
     return out
 
 
+def quality_gate(video, topic, scenes, lang, total, vc):
+    """Small things that quietly fail a Short, checked on the FINAL file (owner 2026-12-23: "chote chote effect hee
+    daily hmare video ko fail kar rahe he"). Prints PASS or a list of problems to fix before delivering."""
+    from . import align
+    bad = []
+    if float(vc.get("tempo", 1.0)) > 1.0:
+        bad.append(f"voice sped up (tempo {vc['tempo']})")
+    nwords = sum(len(sc[lang].split()) for sc in topic["scenes"])
+    wpm = nwords / max(total, 1) * 60
+    if lang == "en" and wpm > 175:
+        bad.append(f"English speech {wpm:.0f} words/min (aim 150-165)")
+    w0 = scenes[0]["words"][0][1] if scenes[0]["words"] else 0
+    if w0 > 0.35:
+        bad.append(f"voice starts late at {w0:.2f}s (hook must speak from 0.0 s)")
+    gaps = [(b[1] - a[2], a[0]) for sc in scenes for a, b in zip(sc["words"], sc["words"][1:]) if b[1] - a[2] > 0.9]
+    if gaps:
+        bad.append(f"{len(gaps)} long silence(s) inside the speech (longest {max(gaps)[0]:.1f}s)")
+    try:                                            # can the words still be heard over music + sfx?
+        tmp = os.path.join(os.path.dirname(video), "_qc.wav")
+        subprocess.run([FFMPEG, "-y", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", tmp], check=True)
+        heard = align.transcribe(tmp, lang)
+        os.remove(tmp)
+        q = align.quality([w for sc in topic["scenes"] for w in sc[lang].split()], heard)
+        if q < (0.6 if lang == "en" else 0.5):
+            bad.append(f"speech hard to hear in the final mix (only {q:.0%} recognised): lower music/sfx")
+    except Exception as e:
+        bad.append(f"could not check speech clarity ({type(e).__name__})")
+    return [f"QUALITY GATE: {'PASS' if not bad else 'FIX BEFORE DELIVERING'} ({wpm:.0f} wpm, {total:.1f}s)"] + ["  - " + b for b in bad]
+
+
 def do_anim(topic, preview=False):
     slug = topic["slug"]
     work = os.path.join(ROOT, "build", slug); out = os.path.join(ROOT, "output", slug)
@@ -291,22 +315,24 @@ def do_anim(topic, preview=False):
     print("Voice...")
     vcfg = topic.setdefault("style", {}).setdefault("voice", {})
     vcfg[lang] = {**MANDATORY_VOICE, **vcfg.get(lang, {})}
+    # NEVER speed the voice up to make a video fit (owner 2026-12-23: "short ho to kahani hee short honi chahiye,
+    # na ki speed zyada karke"). A short video gets a shorter story, never a faster voice.
+    if float(vcfg[lang].get("tempo", 1.0)) > 1.0 and not external:
+        raise RuntimeError(f"style.voice.{lang}.tempo = {vcfg[lang]['tempo']}: speeding the voice up is not allowed; "
+                           "remove tempo and shorten the story instead")
+    if "fast" in vcfg[lang].get("style", "").lower() and lang == "en" and not external:
+        raise RuntimeError("the English voice style asks for 'fast' speech: use a clear, relaxed, natural pace")
     st = topic["style"]
     wav, segs, total = voice.narrate(topic, lang, work)
     wav, segs, total = _fit_length(wav, segs, total, work, external)
-    if not external and not st.get("long"):
-        # SHORTS PLAYBOOK (CLAUDE.md, 2026-12-15): 22-30 s with a loop ending is the standard on both channels.
-        # owl_head_en (23.8 s) reached ~80% avg viewed vs 51-64% for the 35-40 s Shorts. style.long: true = old 30-40 s.
-        # owner 2026-12-23: "duration fix 25 nahi, jitni chahe utni": the story sets the length (Shorts max 3 min)
-        print(f"  length {total:.1f}s (no fixed target; the story decides, Shorts max 3 min)")
+    # owner 2026-12-23: "duration fix 25 nahi, jitni chahe utni": the story sets the length (Shorts max 3 min)
+    print(f"  length {total:.1f}s (no fixed target; the story decides)")
     # Speaking speed (owner 2026-12-23: the English voice was far too fast). Recent Shorts ran at ~200-210 words a
     # minute with tempo 1.06-1.08 and a "fast" style line; cleaner_fish_en (best avg viewed, ~109%) ran at ~159 wpm.
     # Target 150-165 wpm: about 60-70 words for 25 s, no tempo, no "fast" in the style line.
     nwords = sum(len(sc[lang].split()) for sc in topic["scenes"])
     wpm = nwords / max(total, 1) * 60
     print(f"  speaking speed {wpm:.0f} words/min ({nwords} words)" + ("  LOOK AT THIS: too fast, aim 150-165 (fewer words, no tempo)" if wpm > (175 if lang == "en" else 225) and not external else ""))  # Hindi at ~200 is fine (owner)
-    elif total < MIN_LEN and not external:
-        print(f"  NOTE: {total:.1f}s is under {MIN_LEN:.0f}s, consider a longer script")
     shutil.copy(wav, os.path.join(pub, "voice.wav"))
 
     print("Music + sfx...")
@@ -365,6 +391,9 @@ def do_anim(topic, preview=False):
             tf = os.path.join(work, f"thumb_props_{i}.json")
             json.dump(p2, open(tf, "w", encoding="utf-8"), ensure_ascii=False)
             _npx(f'remotion still src/index.ts Thumbnail "{os.path.join(out, f"thumbnail_{i + 1}.png")}" --props="{tf}" --log=warn')
+    if not preview and not external:
+        for line in quality_gate(video, topic, scenes, lang, total, vcfg[lang]):
+            print("  " + line)
     for line in hook_check(video, scenes, topic["scenes"][0]):
         print("  " + line)
     print(f"  hook frames: {hook_sheet(video, os.path.join(work, 'hook.png'))}  (look: whole animal + the strange thing at 0.0 s?)")
