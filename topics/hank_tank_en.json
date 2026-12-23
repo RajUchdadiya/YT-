@@ -1,0 +1,43 @@
+{
+ "slug": "hank_tank_en",
+ "format": "anim",
+ "lang": "en",
+ "channel": "en",
+ "style": {
+  "voice": {"en": {"engine": "gemini", "voice": "Algenib", "model": "gemini-3.8-flash-tts", "max_gap": 0.3, "tempo": 1.06,
+    "style": "Read this script aloud like a funny storyteller telling friends a crazy true story with a big twist, fast, amused and full of energy:"}},
+  "tone": "funny", "look": "bright", "loop_test": true, "music": "sneaky", "music_vol": 0.22, "particles": "none"
+ },
+ "title": {"en": "Hank the Tank: the bear everyone got wrong"},
+ "scenes": [
+  {"en": "This five hundred pound bear broke into twenty one homes, and everyone got him totally wrong.", "title": "500 lb Burglar!", "visual": "hk_hook", "intensity": 0.8,
+   "sfx": [[0.0, "impact", 0.35], [0.1, "crunch", 0.35], ["@twenty-0.1", "pop", 0.3], ["@homes", "ding", 0.25], ["@wrong", "boing", 0.35]]},
+  {"en": "Lake Tahoe. Doors smashed, fridges emptied. They named him Hank the Tank!", "title": "Lake Tahoe Panic", "visual": "hk_tahoe", "intensity": 0.7,
+   "sfx": [["@smashed-0.05", "impact", 0.45], ["@smashed+0.05", "stone", 0.3], ["@fridges", "creak", 0.3], ["@hank-0.1", "gavel", 0.4]]},
+  {"en": "Then the DNA came back. Not one bear. Three!", "title": "Not One Bear?!", "visual": "hk_dna", "intensity": 0.9,
+   "sfx": [["@back-0.1", "click", 0.3], ["@one", "pop", 0.3], ["@three-0.05", "impact", 0.45], ["@three+0.1", "pop", 0.3]]},
+  {"en": "When they finally caught the real Hank, surprise. Hank is a girl!", "title": "Hank Is A Girl!", "visual": "hk_girl", "intensity": 1.0,
+   "sfx": [["@caught", "stone", 0.45], ["@surprise-0.1", "pop", 0.4], ["@girl-0.05", "chime", 0.4], ["@girl+0.1", "boing", 0.25]]},
+  {"en": "A mom with three hungry cubs.", "title": "Mom Of Three!", "visual": "hk_cubs", "intensity": 0.6,
+   "sfx": [["@three-0.2", "pop", 0.3], ["@three", "pop", 0.3], ["@three+0.15", "pop", 0.3], ["@hungry", "groan", 0.3]]},
+  {"en": "She now lives in a Colorado sanctuary, as Henrietta.", "title": "New Name", "visual": "hk_colorado", "intensity": 0.5,
+   "sfx": [["@henrietta-0.1", "chime", 0.35]]},
+  {"en": "Send this to the mom who would do anything for her kids, just like this bear.", "title": "Send To Mom", "visual": "hk_share", "intensity": 0.6, "pause": 0.05,
+   "sfx": [["@anything-0.1", "whoosh", 0.25], ["@just", "crunch", 0.3]]}
+ ],
+ "sources": [
+  "https://www.npr.org/2022/02/25/1083003343/hank-the-tank-wasnt-on-a-one-bear-crime-spree-he-had-accomplices",
+  "https://www.cpr.org/2023/08/08/hank-the-tank-the-bear-behind-21-home-invasions-has-been-captured-near-lake-tahoe/",
+  "https://www.cbsnews.com/sanfrancisco/news/tahoe-bear-hank-the-tank-rehoused-in-colorado/"
+ ],
+ "upload": {
+  "titles": ["Hank the Tank: The Bear Everyone Got Wrong 🐻", "Hank the Tank Broke Into 21 Homes, Then This 🐻", "The Real Hank the Tank Story Nobody Expected 🐻"],
+  "title_hashtags": ["#shorts", "#hankthetank", "#bear"],
+  "hashtags": ["#laketahoe", "#blackbear", "#truestory", "#animals"],
+  "description": "A 500-pound black bear the whole town called Hank the Tank broke into homes around Lake Tahoe, California. Then DNA tests and one capture changed the whole story. 🐻 True story, told as a cartoon.\n\nWould you let her keep the fridge? Yes or no 👇\n\n#shorts #hankthetank #bear #truestory",
+  "tags": ["hank the tank", "hank the tank bear", "hank the tank lake tahoe", "hank the tank story", "lake tahoe bear", "bear breaks into house", "bear in kitchen", "black bear", "henrietta bear", "500 pound bear", "funny animal stories", "true animal stories", "animal animation", "bear cartoon", "shorts"],
+  "location": "South Lake Tahoe, California, USA",
+  "playlist": "Animal Criminals",
+  "pinned_comment": "Would you let her keep the fridge? 🐻 Yes or no?"
+ }
+}
