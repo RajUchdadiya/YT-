@@ -22,8 +22,8 @@ const BROWN: Coat = {base: '#d98a3d', hi: '#f2b36a', lo: '#a85f22', cream: '#fff
 const BLACK: Coat = {base: '#4a4458', hi: '#6e6782', lo: '#2c2838', cream: '#f4ecdf'};
 const WHITE: Coat = {base: '#f1e6d6', hi: '#fffaf0', lo: '#c9b49a', cream: '#ffffff'};
 type DMood = Mood | 'happy' | 'closed' | 'glow';
-type DogProps = {x: number; y: number; s: number; f: number; coat?: Coat; howl?: number; mood?: DMood; mouth?: 'smile' | 'o' | 'growl' | 'pant' | 'flat'; look?: P; tilt?: number; ear?: number; wag?: number; flip?: boolean; hop?: number; spot?: boolean};
-export const Dog: React.FC<DogProps> = ({x, y, s, f, coat = BROWN, howl = 0, mood = 'soft', mouth = 'smile', look = [0, 0], tilt = 0, ear = 0, wag = 0.3, flip, hop = 0, spot = true}) => {
+type DogProps = {x: number; y: number; s: number; f: number; coat?: Coat; howl?: number; mood?: DMood; mouth?: 'smile' | 'o' | 'growl' | 'pant' | 'flat'; look?: P; tilt?: number; ear?: number; wag?: number; flip?: boolean; hop?: number; spot?: boolean; floppy?: boolean};
+export const Dog: React.FC<DogProps> = ({x, y, s, f, coat = BROWN, howl = 0, mood = 'soft', mouth = 'smile', look = [0, 0], tilt = 0, ear = 0, wag = 0.3, flip, hop = 0, spot = true, floppy}) => {
   const u = useId(), k = coat, br = Math.sin(f * 0.12), tw = Math.sin(f * wag) * 26, hy = -430 - 34 * howl + br * 3;
   const eyesShut = mood === 'closed' || howl > 0.5;
   return (
@@ -36,7 +36,7 @@ export const Dog: React.FC<DogProps> = ({x, y, s, f, coat = BROWN, howl = 0, moo
       {[-1, 1].map(d => <g key={d}><path d={`M${d * 24},-160 V-24 Q${d * 22},0 ${d * 54},0 Q${d * 92},0 ${d * 88},-30 L${d * 84},-170`} fill={`url(#c${u})`} /><path d={`M${d * 36},-6 v-14 M${d * 56},-4 v-16 M${d * 76},-8 v-12`} strokeWidth={5} /></g>)}
       <path d="M-92,-280 Q0,-246 92,-280 L90,-250 Q0,-216 -90,-250 Z" fill="#e8384f" /><circle cy={-222} r={17} fill="#ffd23d" strokeWidth={6} />
       <g transform={`translate(0 ${hy}) rotate(${tilt}) scale(1 ${1 - 0.06 * howl})`}>
-        {([-1, 1] as const).map(d => <g key={d} transform={`rotate(${d * (8 + ear * 14 + Math.sin(f * 0.2 + d) * 2)} ${d * 80} -90)`}><path d={`M${d * 44},-112 L${d * 110},-250 L${d * 150},-70 Z`} fill={`url(#c${u})`} /><path d={`M${d * 70},-112 L${d * 108},-206 L${d * 130},-92 Z`} fill="#f2a0a0" stroke="none" /></g>)}
+        {floppy ? ([-1, 1] as const).map(d => <path key={d} d={`M${d * 70},-130 C${d * 160},${-150 + ear * 30} ${d * 196},-40 ${d * 168},${50 - ear * 20} C${d * 140},84 ${d * 108},30 ${d * 104},-40 Z`} transform={`rotate(${d * Math.sin(f * 0.2 + d) * 4} ${d * 80} -120)`} fill={k.lo} />) : ([-1, 1] as const).map(d => <g key={d} transform={`rotate(${d * (8 + ear * 14 + Math.sin(f * 0.2 + d) * 2)} ${d * 80} -90)`}><path d={`M${d * 44},-112 L${d * 110},-250 L${d * 150},-70 Z`} fill={`url(#c${u})`} /><path d={`M${d * 70},-112 L${d * 108},-206 L${d * 130},-92 Z`} fill="#f2a0a0" stroke="none" /></g>)}
         <path d="M0,-150 C96,-154 146,-90 142,0 C140,74 88,126 0,126 C-88,126 -140,74 -142,0 C-146,-90 -96,-154 0,-150 Z" fill={`url(#c${u})`} />
         {spot && <path d="M-142,-10 C-150,-80 -110,-130 -56,-130 C-40,-90 -44,-30 -60,10 C-90,20 -120,12 -142,-10 Z" fill={k.lo} stroke="none" opacity={0.7} />}
         <path d="M0,-30 C60,-30 96,20 92,62 C88,104 50,124 0,124 C-50,124 -88,104 -92,62 C-96,20 -60,-30 0,-30 Z" fill={k.cream} />

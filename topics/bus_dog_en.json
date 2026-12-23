@@ -1,0 +1,224 @@
+{
+ "slug": "bus_dog_en",
+ "format": "anim",
+ "lang": "en",
+ "channel": "en",
+ "style": {
+  "voice": {
+   "en": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-tts",
+    "max_gap": 0.4,
+    "style": "Read this script aloud like a warm, amused storyteller telling a true story, at a relaxed, clear pace with natural pauses:"
+   }
+  },
+  "tone": "funny",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.2,
+  "particles": "none"
+ },
+ "title": {
+  "en": "The dog who rides the bus alone"
+ },
+ "scenes": [
+  {
+   "en": "This dog rides the city bus all by herself. No owner. No leash.",
+   "title": "Solo Rider!",
+   "visual": "bd_hook",
+   "intensity": 0.85,
+   "sfx": [
+    [
+     0.0,
+     "ding",
+     0.25
+    ],
+    [
+     "@herself",
+     "pop",
+     0.3
+    ],
+    [
+     "@leash",
+     "boing",
+     0.2
+    ]
+   ]
+  },
+  {
+   "en": "Her name is Eclipse, and she lives in Seattle.",
+   "title": "Meet Eclipse",
+   "visual": "bd_meet",
+   "intensity": 0.5,
+   "sfx": [
+    [
+     "@Eclipse",
+     "chime",
+     0.3
+    ]
+   ]
+  },
+  {
+   "en": "One day, her owner stopped for a moment at the bus stop. The bus came. And Eclipse did not wait.",
+   "title": "She Didn't Wait",
+   "visual": "bd_stop",
+   "intensity": 0.75,
+   "sfx": [
+    [
+     "@came",
+     "ding",
+     0.3
+    ],
+    [
+     "@wait",
+     "whoosh",
+     0.2
+    ]
+   ]
+  },
+  {
+   "en": "She hopped on alone. And she knew exactly which bus to take. The red one.",
+   "title": "The Red One!",
+   "visual": "bd_board",
+   "intensity": 0.8,
+   "sfx": [
+    [
+     "@hopped",
+     "boing",
+     0.25
+    ],
+    [
+     "@red",
+     "pop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "en": "A few stops later, she got off, right at the dog park.",
+   "title": "Her Stop!",
+   "visual": "bd_park",
+   "intensity": 0.9,
+   "sfx": [
+    [
+     "@off",
+     "ding",
+     0.3
+    ],
+    [
+     "@park",
+     "pop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "en": "Her owner caught up, and found her already playing.",
+   "title": "Too Late, Dad!",
+   "visual": "bd_owner",
+   "intensity": 0.6,
+   "sfx": [
+    [
+     "@found",
+     "boing",
+     0.2
+    ]
+   ]
+  },
+  {
+   "en": "After that, she rode solo again and again. Seattle loved her.",
+   "title": "Seattle Star",
+   "visual": "bd_star",
+   "intensity": 0.6,
+   "sfx": [
+    [
+     "@again",
+     "chime",
+     0.25
+    ]
+   ]
+  },
+  {
+   "en": "So, smart dog, or just impatient?",
+   "title": "Smart Or Impatient?",
+   "visual": "bd_ask",
+   "intensity": 0.6,
+   "pause": 0.2,
+   "sfx": [
+    [
+     "@smart",
+     "chime",
+     0.3
+    ],
+    [
+     "@impatient",
+     "boing",
+     0.25
+    ]
+   ]
+  }
+ ],
+ "thumb": {
+  "title": "Solo Rider!",
+  "sub": "",
+  "visual": "bd_hook",
+  "mood": "day",
+  "scene": 0,
+  "f": 30,
+  "top": "This Dog Rides...",
+  "big": "ALONE!",
+  "ring": [
+   540,
+   1000,
+   215
+  ],
+  "arrow": [
+   775,
+   850,
+   40
+  ]
+ },
+ "sources": [
+  "https://www.npr.org/sections/thetwo-way/2015/01/13/377023829/how-urbane-dog-rides-seattle-bus-to-get-to-the-park",
+  "https://www.cbc.ca/news/canada/british-columbia/seattle-pooch-eclipse-catches-bus-to-dog-park-on-her-own-1.2899389",
+  "https://www.npr.org/2022/10/16/1129328505/eclipse-seattle-bus-riding-dog-park-dead"
+ ],
+ "upload": {
+  "titles": [
+   "The Dog Who Rides the Bus Alone 🐕🚌",
+   "This Dog Takes the Bus to the Park by Herself 🐕",
+   "Seattle's Bus-Riding Dog: True Story 🐕🚌"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#dog",
+   "#truestory"
+  ],
+  "hashtags": [
+   "#seattle",
+   "#dogs",
+   "#animals",
+   "#funny"
+  ],
+  "description": "Eclipse the dog figured out how to ride Seattle's city bus all by herself, hopping on the red D Line and getting off right at the dog park. 🐕🚌 True story, told as a cartoon.\n\nSmart dog or just impatient? 👇\n\n#shorts #dog #truestory #seattle",
+  "tags": [
+   "dog rides bus alone",
+   "eclipse the dog",
+   "seattle bus dog",
+   "dog takes bus to dog park",
+   "smart dog",
+   "dog true story",
+   "funny dog stories",
+   "seattle dog",
+   "king county metro dog",
+   "animal animation",
+   "true animal stories",
+   "shorts"
+  ],
+  "location": "Seattle, Washington, USA",
+  "playlist": "Animal Criminals",
+  "pinned_comment": "SMART dog 🧠 or just IMPATIENT 🐕? Tell me below 👇"
+ }
+}
