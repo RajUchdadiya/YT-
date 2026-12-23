@@ -1,0 +1,249 @@
+{
+ "slug": "inky_escape_en",
+ "format": "anim",
+ "lang": "en",
+ "channel": "en",
+ "style": {
+  "voice": {
+   "en": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-tts",
+    "max_gap": 0.4,
+    "style": "Read this script aloud like a warm, amused storyteller telling a true story, at a relaxed, clear pace with natural pauses:"
+   }
+  },
+  "tone": "funny",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.2,
+  "particles": "none"
+ },
+ "title": {
+  "en": "The octopus that escaped its aquarium"
+ },
+ "scenes": [
+  {
+   "en": "This octopus escaped from an aquarium, and nobody saw him do it.",
+   "title": "Great Escape!",
+   "visual": "ik_hook",
+   "intensity": 0.85,
+   "sfx": [
+    [
+     0.0,
+     "boing",
+     0.25
+    ],
+    [
+     "@escaped",
+     "whoosh",
+     0.15
+    ],
+    [
+     "@nobody",
+     "pop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "en": "Meet Inky. He lived at New Zealand's National Aquarium.",
+   "title": "Meet Inky",
+   "visual": "ik_meet",
+   "intensity": 0.5,
+   "sfx": [
+    [
+     "@Inky",
+     "chime",
+     0.3
+    ]
+   ]
+  },
+  {
+   "en": "One night, after cleaning, someone left the lid of his tank open. Just a tiny gap.",
+   "title": "A Tiny Gap",
+   "visual": "ik_gap",
+   "intensity": 0.7,
+   "sfx": [
+    [
+     "@open",
+     "click",
+     0.3
+    ],
+    [
+     "@tiny",
+     "pop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "en": "An octopus has no bones. So Inky squeezed his whole body through it.",
+   "title": "No Bones!",
+   "visual": "ik_squeeze",
+   "intensity": 0.9,
+   "sfx": [
+    [
+     "@bones",
+     "boing",
+     0.25
+    ],
+    [
+     "@squeezed",
+     "wobble",
+     0.25
+    ],
+    [
+     "@through",
+     "pop",
+     0.35
+    ]
+   ]
+  },
+  {
+   "en": "Then he crept across the floor in the dark, all the way to a drain.",
+   "title": "Sneaking Out",
+   "visual": "ik_floor",
+   "intensity": 0.6,
+   "sfx": [
+    [
+     "@crept",
+     "click",
+     0.2
+    ],
+    [
+     "@drain",
+     "impact",
+     0.3
+    ]
+   ]
+  },
+  {
+   "en": "But here's the best part. That drain was a pipe, fifty meters long. And at the end? The ocean!",
+   "title": "Pipe To Freedom",
+   "visual": "ik_pipe",
+   "intensity": 1.0,
+   "sfx": [
+    [
+     "@best",
+     "whoosh",
+     0.2
+    ],
+    [
+     "@fifty",
+     "pop",
+     0.25
+    ],
+    [
+     "@ocean",
+     "flyaway",
+     0.25
+    ],
+    [
+     "@ocean+0.4",
+     "impact",
+     0.3
+    ]
+   ]
+  },
+  {
+   "en": "In the morning, the staff found an empty tank, and a wet trail.",
+   "title": "Gone!",
+   "visual": "ik_morning",
+   "intensity": 0.6,
+   "sfx": [
+    [
+     "@empty",
+     "boing",
+     0.25
+    ],
+    [
+     "@trail",
+     "pop",
+     0.25
+    ]
+   ]
+  },
+  {
+   "en": "Inky never came back. Genius escape, or rude goodbye?",
+   "title": "Genius Or Rude?",
+   "visual": "ik_ask",
+   "intensity": 0.6,
+   "pause": 0.2,
+   "sfx": [
+    [
+     "@Genius",
+     "chime",
+     0.3
+    ],
+    [
+     "@rude",
+     "boing",
+     0.25
+    ]
+   ]
+  }
+ ],
+ "thumb": {
+  "title": "Great Escape!",
+  "sub": "",
+  "visual": "ik_hook",
+  "mood": "night",
+  "scene": 0,
+  "f": 30,
+  "top": "This Octopus...",
+  "big": "ESCAPED!",
+  "ring": [
+   505,
+   800,
+   190
+  ],
+  "arrow": [
+   715,
+   820,
+   90
+  ]
+ },
+ "sources": [
+  "https://npr.org/2016/04/16/474412283/inky-the-octopuss-great-escape",
+  "https://www.nationalgeographic.com/animals/article/160414-inky-octopus-escapes-intelligence",
+  "https://www.nzherald.co.nz/hawkes-bay-today/news/inkys-done-a-runner-the-great-octopus-escape/EMUAN6GMDT5VS5544NA6KNVUH4/"
+ ],
+ "upload": {
+  "titles": [
+   "The Octopus That Escaped Its Aquarium 🐙",
+   "How Inky the Octopus Escaped to the Ocean 🐙",
+   "This Octopus Broke Out of an Aquarium 🐙"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#octopus",
+   "#truestory"
+  ],
+  "hashtags": [
+   "#animals",
+   "#newzealand",
+   "#ocean",
+   "#funny"
+  ],
+  "description": "Inky the octopus slipped through a tiny gap in his tank at New Zealand's National Aquarium, crept across the floor at night and slid down a 50-meter drainpipe straight into the ocean. 🐙 True story, 2016, told as a cartoon.\n\nGenius escape or rude goodbye? 👇\n\n#shorts #octopus #truestory #animals",
+  "tags": [
+   "octopus escape",
+   "octopus escapes aquarium",
+   "inky the octopus",
+   "octopus escapes tank",
+   "smart octopus",
+   "octopus true story",
+   "national aquarium new zealand",
+   "octopus no bones",
+   "funny animal stories",
+   "animal animation",
+   "true animal stories",
+   "shorts"
+  ],
+  "location": "Napier, New Zealand",
+  "playlist": "Animal Criminals",
+  "pinned_comment": "GENIUS escape 🧠 or RUDE goodbye 👋? Inky never came back 🐙👇"
+ }
+}
