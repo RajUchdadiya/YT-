@@ -299,6 +299,12 @@ def do_anim(topic, preview=False):
         # owl_head_en (23.8 s) reached ~80% avg viewed vs 51-64% for the 35-40 s Shorts. style.long: true = old 30-40 s.
         if not 22.0 <= total <= 30.0:
             print(f"  LOOK AT THIS: Shorts standard is 22-30 s, got {total:.1f}s; adjust the script")
+    # Speaking speed (owner 2026-12-23: the English voice was far too fast). Recent Shorts ran at ~200-210 words a
+    # minute with tempo 1.06-1.08 and a "fast" style line; cleaner_fish_en (best avg viewed, ~109%) ran at ~159 wpm.
+    # Target 150-165 wpm: about 60-70 words for 25 s, no tempo, no "fast" in the style line.
+    nwords = sum(len(sc[lang].split()) for sc in topic["scenes"])
+    wpm = nwords / max(total, 1) * 60
+    print(f"  speaking speed {wpm:.0f} words/min ({nwords} words)" + ("  LOOK AT THIS: too fast, aim 150-165 (fewer words, no tempo)" if wpm > 175 and not external else ""))
     elif total < MIN_LEN and not external:
         print(f"  NOTE: {total:.1f}s is under {MIN_LEN:.0f}s, consider a longer script")
     shutil.copy(wav, os.path.join(pub, "voice.wav"))
