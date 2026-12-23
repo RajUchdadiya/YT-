@@ -1,0 +1,527 @@
+{
+  "slug": "samundar_gehraai_hi",
+  "lang": "hi",
+  "format": "long",
+  "title": "Samundar Ki Gehraai Mein Kya Hai?",
+  "_note": "First LONG video (16:9, 1920x1080, ~7 min), Hindi channel. Full plan: plans/samundar_gehraai_plan.md. Voice script (hi) is Devanagari; every on-screen label is Hinglish. depth = metres shown on the depth meter during that scene. Voice = 3 TTS requests (voice_parts), not 8.",
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.55
+      }
+    },
+    "music": "deep",
+    "gap": 0.7,
+    "captions": "none"
+  },
+  "voice_parts": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      6,
+      7
+    ]
+  ],
+  "_voice_parts_note": "3 Gemini requests instead of 8: each part = these sections read in ONE take (~2:10, ~2:03, ~2:42). Sections still drive chapters, music and scenes. Fallback if part 3 fails: [[0,1,2],[3,4],[5,6],[7]] (4 requests).",
+  "sections": [
+    {
+      "name": "Hook",
+      "scenes": [
+        {
+          "hi": "अगर दुनिया के सबसे ऊँचे पहाड़ माउंट एवरेस्ट को उठाकर समुंदर के सबसे गहरे गड्ढे में डाल दो, तो पता है क्या होगा?",
+          "label": "Everest Ko Samundar Mein Daalo?",
+          "visual": "everest_drop",
+          "depth": 0,
+          "sfx": [
+            [
+              "@एवरेस्ट",
+              "whoosh"
+            ]
+          ]
+        },
+        {
+          "hi": "वो पूरा डूब जाएगा। और उसकी चोटी के ऊपर भी करीब दो किलोमीटर पानी बचा रहेगा।",
+          "label": "Upar Abhi Bhi 2 Km Paani!",
+          "visual": "everest_sunk",
+          "depth": 10935,
+          "sfx": [
+            [
+              "@डूब",
+              "impact"
+            ]
+          ]
+        },
+        {
+          "hi": "इस जगह का नाम है मारियाना ट्रेंच। गहराई लगभग ग्यारह किलोमीटर। यहाँ सूरज की रोशनी आज तक कभी नहीं पहुँची।",
+          "label": "Mariana Trench",
+          "visual": "globe_trench",
+          "depth": 10935,
+          "map": {
+            "lat": 11.35,
+            "lon": 142.2,
+            "label": "Mariana Trench"
+          }
+        },
+        {
+          "hi": "आज हम इसी पीली पनडुब्बी में बैठकर ऊपर से नीचे तक जाएँगे। रास्ते में ऐसे जानवर मिलेंगे जो किसी दूसरे ग्रह के लगते हैं।",
+          "label": "Aaj Ka Safar: 11 Km Neeche",
+          "visual": "sub_intro",
+          "depth": 0
+        },
+        {
+          "hi": "और सबसे नीचे हमें क्या मिला, वो मैं आपको आखिर में बताऊँगा। तो चलिए, गोता लगाते हैं।",
+          "label": "Sabse Neeche Kya Mila?",
+          "visual": "teaser_dark",
+          "depth": 0,
+          "sfx": [
+            [
+              "@गोता",
+              "whoosh"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dhoop Wala Samundar (0-200 m)",
+      "scenes": [
+        {
+          "hi": "पहला हिस्सा है धूप वाला समुंदर। सतह से दो सौ मीटर तक। यहाँ रोशनी है, गर्मी है, और ये ज़िंदगी से भरा हुआ है।",
+          "label": "0-200 Meter: Dhoop",
+          "visual": "dive_splash",
+          "depth": 0,
+          "sfx": [
+            [
+              0.2,
+              "whoosh"
+            ]
+          ]
+        },
+        {
+          "hi": "रंग बिरंगी मछलियाँ, कछुए, डॉल्फ़िन। समुंदर के जो जानवर आपने टीवी पर देखे हैं, उनमें से ज़्यादातर यहीं रहते हैं।",
+          "label": "Rang Birangi Duniya",
+          "visual": "reef_life",
+          "depth": 30
+        },
+        {
+          "hi": "और यहीं तैरती है ब्लू व्हेल, जिसे धरती का अब तक का सबसे बड़ा जानवर माना जाता है। लंबाई तीस मीटर तक, यानी लगभग तीन बसें एक के पीछे एक।",
+          "label": "Blue Whale: 30 Meter",
+          "visual": "blue_whale",
+          "depth": 80
+        },
+        {
+          "hi": "लेकिन जैसे जैसे हम नीचे जाते हैं, एक अजीब चीज़ होती है। रंग गायब होने लगते हैं। सबसे पहले लाल, फिर नारंगी, फिर पीला।",
+          "label": "Pehle Laal Rang Gayab",
+          "visual": "colors_fade",
+          "depth": 150
+        },
+        {
+          "hi": "इसीलिए गहरे समुंदर के बहुत से जानवर लाल रंग के होते हैं। क्योंकि वहाँ लाल रंग दिखता ही नहीं। वहाँ लाल होने का मतलब है गायब होना।",
+          "label": "Laal = Invisible",
+          "visual": "red_fish_dark",
+          "depth": 200
+        }
+      ]
+    },
+    {
+      "name": "Twilight Zone (200-1000 m)",
+      "scenes": [
+        {
+          "hi": "अब हम आ गए हैं दूसरे हिस्से में, जिसे कहते हैं ट्वाइलाइट ज़ोन। यहाँ हल्की नीली सी रोशनी है, जैसे शाम का धुंधलका।",
+          "label": "Twilight Zone: 200 m",
+          "visual": "twilight_enter",
+          "depth": 250
+        },
+        {
+          "hi": "यहाँ रहती हैं ये छोटी सी लालटेन मछलियाँ। इनके शरीर पर छोटी छोटी बत्तियाँ जलती हैं। और गिनती में ये अरबों में हैं।",
+          "label": "Lanternfish",
+          "visual": "lanternfish",
+          "depth": 400
+        },
+        {
+          "hi": "और ये हर रात एक कमाल करती हैं। अंधेरा होते ही अरबों जीव ऊपर खाना खाने आते हैं, और सुबह होते ही वापस नीचे छिप जाते हैं। धरती की सबसे बड़ी यात्रा हर रात समुंदर में होती है, और किसी को दिखती भी नहीं।",
+          "label": "Har Raat Sabse Badi Yatra",
+          "visual": "night_migration",
+          "depth": 500
+        },
+        {
+          "hi": "अब ज़रा इस मछली को देखो। इसका सिर काँच जैसा पारदर्शी है। और ये जो दो आँखें आपको दिख रही हैं, वो आँखें हैं ही नहीं। वो इसकी नाक है।",
+          "label": "Barreleye: Sheeshe Ka Sir",
+          "visual": "barreleye",
+          "depth": 650
+        },
+        {
+          "hi": "असली आँखें सिर के अंदर हैं, ये दो हरे गोले। ये अंदर ही अंदर ऊपर की तरफ़ घूम सकती हैं, ताकि ऊपर से आने वाले खाने की परछाईं पकड़ सकें।",
+          "label": "Asli Aankhein Andar!",
+          "visual": "barreleye_eyes",
+          "depth": 650,
+          "sfx": [
+            [
+              "@असली",
+              "pop"
+            ]
+          ]
+        },
+        {
+          "hi": "और ये है वैम्पायर स्क्विड। नाम से डरावना लगता है, लेकिन असल में ये न वैम्पायर है, न स्क्विड। डर लगने पर ये अपनी बाँहों की झिल्ली उठाकर खुद को एक लबादे में ढक लेता है।",
+          "label": "Vampire Squid",
+          "visual": "vampire_squid",
+          "depth": 800,
+          "sfx": [
+            [
+              "@ढक",
+              "wobble"
+            ]
+          ]
+        },
+        {
+          "hi": "और खाता क्या है? ऊपर से गिरने वाले छोटे छोटे कण, जिन्हें वैज्ञानिक कहते हैं मरीन स्नो, यानी समुंदर की बर्फ़।",
+          "label": "Khana: Samundar Ki Barf",
+          "visual": "marine_snow",
+          "depth": 800
+        }
+      ]
+    },
+    {
+      "name": "Andhere Ki Ladai (1000 m)",
+      "scenes": [
+        {
+          "hi": "एक हज़ार मीटर। यहाँ आकर सूरज की आखिरी रोशनी भी खत्म हो जाती है। इसके नीचे हमेशा का अंधेरा है। लेकिन यहीं से कहानी पलटती है।",
+          "label": "1000 Meter: Roshni Khatam",
+          "visual": "light_gone",
+          "depth": 1000,
+          "in": "light"
+        },
+        {
+          "hi": "ऊपर से एक विशाल परछाईं नीचे आ रही है। ये है स्पर्म व्हेल। ये साँस रोककर एक घंटे से भी ज़्यादा पानी के अंदर रह सकती है, और दो किलोमीटर तक गोता लगा सकती है।",
+          "label": "Sperm Whale Aa Rahi Hai",
+          "visual": "sperm_whale_dive",
+          "depth": 1000
+        },
+        {
+          "hi": "अंधेरे में ये देखती नहीं, सुनती है। ये ज़ोर ज़ोर से क्लिक की आवाज़ निकालती है, और उसकी गूँज से पता लगाती है कि शिकार कहाँ है। इसकी क्लिक धरती के किसी भी जानवर की सबसे तेज़ आवाज़ों में से है।",
+          "label": "Click... Click...",
+          "visual": "sonar_click",
+          "depth": 1000,
+          "sfx": [
+            [
+              "@क्लिक",
+              "click"
+            ],
+            [
+              "@क्लिक+0.4",
+              "click"
+            ],
+            [
+              "@क्लिक:2",
+              "click"
+            ]
+          ]
+        },
+        {
+          "hi": "और इसका शिकार कौन है? जायंट स्क्विड। बारह मीटर तक लंबा, और इसकी आँख फ़ुटबॉल जितनी बड़ी। किसी भी जानवर की सबसे बड़ी आँखों में से एक।",
+          "label": "Giant Squid",
+          "visual": "giant_squid",
+          "depth": 1000,
+          "sfx": [
+            [
+              "@जायंट",
+              "impact"
+            ]
+          ]
+        },
+        {
+          "hi": "अंधेरे में दोनों का सामना होता है। और ये लड़ाई आज तक किसी इंसान ने अपनी आँखों से नहीं देखी। तो फिर हमें इसका पता कैसे चला?",
+          "label": "Andhere Mein Ladai",
+          "visual": "whale_vs_squid",
+          "depth": 1000,
+          "sfx": [
+            [
+              "@सामना",
+              "whoosh"
+            ]
+          ]
+        },
+        {
+          "hi": "स्पर्म व्हेल के शरीर पर गोल गोल निशान मिलते हैं, स्क्विड के चूसने वाले कपों के निशान। यानी ये लड़ाई सच में होती है, बस हमारी नज़रों से दूर, अंधेरे में।",
+          "label": "Saboot: Gol Nishaan",
+          "visual": "sucker_scars",
+          "depth": 1000
+        }
+      ]
+    },
+    {
+      "name": "Midnight Zone (1000-4000 m)",
+      "scenes": [
+        {
+          "hi": "अब हम हैं मिडनाइट ज़ोन में। चारों तरफ़ घुप अंधेरा। लेकिन रुको, पनडुब्बी की बत्ती एक बार बंद करके देखो।",
+          "label": "Midnight Zone",
+          "visual": "midnight_dark",
+          "depth": 1500,
+          "sfx": [
+            [
+              "@बंद",
+              "click"
+            ]
+          ]
+        },
+        {
+          "hi": "पूरा समुंदर चमकने लगता है। नीली, हरी बत्तियाँ। यहाँ के बहुत से जानवर खुद रोशनी बनाते हैं। एक रिसर्च में सतह से चार हज़ार मीटर तक दिखे जानवरों में से लगभग तीन चौथाई ऐसा कर सकते थे।",
+          "label": "Andhere Mein Roshni",
+          "visual": "glow_show",
+          "depth": 1800,
+          "sfx": [
+            [
+              "@चमकने",
+              "chime"
+            ]
+          ]
+        },
+        {
+          "hi": "और इस अंधेरे का सबसे मशहूर शिकारी है एंगलरफ़िश। इसके सिर पर एक डंडी है, और उसके सिरे पर जलती है एक बत्ती। छोटी मछलियाँ सोचती हैं खाना है, पास आती हैं, और फिर एक ही झटके में खेल खत्म।",
+          "label": "Anglerfish",
+          "visual": "angler_lure",
+          "depth": 2000,
+          "sfx": [
+            [
+              "@झटके",
+              "gulp"
+            ]
+          ]
+        },
+        {
+          "hi": "इसके दाँत अंदर की तरफ़ मुड़े होते हैं। एक बार शिकार अंदर गया, तो बाहर निकलने का कोई रास्ता नहीं।",
+          "label": "Andar Mude Daant",
+          "visual": "angler_teeth",
+          "depth": 2000
+        },
+        {
+          "hi": "लेकिन असली कहानी तो अब शुरू होती है। ये बड़ी मछली मादा है। तो फिर नर कहाँ है? ध्यान से देखो, ये छोटा सा जो इसके शरीर से चिपका है, वही इसका पति है।",
+          "label": "Aur Iska Pati?",
+          "visual": "angler_male",
+          "depth": 2000,
+          "sfx": [
+            [
+              "@पति",
+              "boing"
+            ]
+          ]
+        },
+        {
+          "hi": "कुछ प्रजातियों में नर एक बार मादा से चिपकता है, तो फिर कभी नहीं छूटता। धीरे धीरे दोनों का खून तक एक हो जाता है। सोचो, शादी के बाद पति सच में हमेशा के लिए चिपक गया।",
+          "label": "Hamesha Ke Liye Chipak Gaya",
+          "visual": "angler_fused",
+          "depth": 2000
+        },
+        {
+          "hi": "और ये है गल्पर ईल। शरीर पतला सा, लेकिन मुँह इतना बड़ा कि बाकी शरीर से भी बड़ा लगता है। जैसे किसी ने पूरी मछली को बस एक बड़ा सा थैला बना दिया हो।",
+          "label": "Gulper Eel: Muh Hi Muh",
+          "visual": "gulper_eel",
+          "depth": 2100,
+          "sfx": [
+            [
+              "@थैला",
+              "gulp"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Abyss (4000-6000 m)",
+      "scenes": [
+        {
+          "hi": "चार हज़ार मीटर। अब हम पहुँच गए हैं समुंदर की असली तलहटी पर, जिसे कहते हैं एबिस। पानी लगभग फ़्रिज जितना ठंडा, चार डिग्री से भी कम।",
+          "label": "Abyss: 4000 m",
+          "visual": "abyss_floor",
+          "depth": 4000
+        },
+        {
+          "hi": "और यहाँ मिलता है समुंदर का शायद सबसे प्यारा जानवर, डम्बो ऑक्टोपस। इसके सिर पर दो छोटे पंख हैं, बिल्कुल हाथी के कानों जैसे, और इन्हीं को हिला हिला कर ये तैरता है।",
+          "label": "Dumbo Octopus",
+          "visual": "dumbo",
+          "depth": 4500
+        },
+        {
+          "hi": "ये अब तक सबसे गहराई में देखा गया ऑक्टोपस है। एक डम्बो को लगभग सात हज़ार मीटर पर कैमरे में देखा गया है।",
+          "label": "Sabse Gehra Octopus",
+          "visual": "dumbo_record",
+          "depth": 4500
+        },
+        {
+          "hi": "यहाँ खाना बहुत कम मिलता है। इसलिए जब कभी कोई बूढ़ी व्हेल अपनी उम्र पूरी करके नीचे आती है, तो वो यहाँ के जानवरों के लिए सालों तक चलने वाली दावत बन जाती है। पूरा एक छोटा सा शहर बस जाता है।",
+          "label": "Whale Fall: Ek Daawat",
+          "visual": "whale_fall",
+          "depth": 4800
+        },
+        {
+          "hi": "और इस दावत में आते हैं ये, सी पिग। यानी समुंदर का सूअर। गुलाबी, गोल मटोल, और तलहटी पर छोटे छोटे पैरों जैसी नलियों पर चलता हुआ।",
+          "label": "Sea Pig",
+          "visual": "sea_pig",
+          "depth": 5000,
+          "sfx": [
+            [
+              "@सूअर",
+              "boing"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hadal Zone (6000-11000 m)",
+      "scenes": [
+        {
+          "hi": "छह हज़ार मीटर के नीचे समुंदर का फ़र्श खत्म हो जाता है और शुरू होती है एक गहरी खाई। इसे कहते हैं हैडल ज़ोन। ये नाम आया है पाताल लोक के यूनानी देवता हेडीज़ से।",
+          "label": "Hadal Zone: Paatal Lok",
+          "visual": "trench_edge",
+          "depth": 6000
+        },
+        {
+          "hi": "और इतनी गहराई में भी कोई तैर रहा है। ये है स्नेलफ़िश। जापान के पास एक छोटी सी स्नेलफ़िश को आठ हज़ार तीन सौ छत्तीस मीटर पर कैमरे में देखा गया। आज तक कैमरे में दिखी सबसे गहरी मछली।",
+          "label": "Snailfish: 8,336 m",
+          "visual": "snailfish",
+          "depth": 8336
+        },
+        {
+          "hi": "इसका शरीर जेली जैसा नरम है, और इसके अंदर हवा की कोई थैली नहीं है। यही इसका राज़ है। दबाव सबसे ज़्यादा उन चीज़ों को पिचकाता है जिनके अंदर हवा होती है, और इसके अंदर हवा है ही नहीं।",
+          "label": "Jelly Jaisa Sharir",
+          "visual": "snailfish_body",
+          "depth": 8336
+        },
+        {
+          "hi": "वैज्ञानिक थर्माकोल के कप गहरे समुंदर में भेजते हैं, और वो सिकुड़ कर छोटे छोटे बनकर वापस आते हैं। और ट्रेंच की तली पर दबाव ऊपर से लगभग हज़ार गुना ज़्यादा है।",
+          "label": "1000 Guna Dabaav",
+          "visual": "pressure",
+          "depth": 9000,
+          "sfx": [
+            [
+              "@सिकुड़",
+              "crunch"
+            ]
+          ]
+        },
+        {
+          "hi": "और ट्रेंच के कीचड़ में घूमते हैं ये झींगे जैसे जीव, एम्फ़िपॉड। चैलेंजर डीप की तली पर भी ये ढेरों मिलते हैं। और गहरे समुंदर की एक प्रजाति तो लगभग एक फ़ुट तक लंबी हो जाती है।",
+          "label": "Amphipod: 1 Foot Tak!",
+          "visual": "amphipod",
+          "depth": 10500
+        }
+      ]
+    },
+    {
+      "name": "Sabse Neeche (10,935 m)",
+      "scenes": [
+        {
+          "hi": "और ये रहा समुंदर का सबसे गहरा बिंदु, चैलेंजर डीप। लगभग ग्यारह किलोमीटर नीचे। हम पहुँच गए।",
+          "label": "Challenger Deep: 10,935 m",
+          "visual": "bottom",
+          "depth": 10935,
+          "sfx": [
+            [
+              "@पहुँच",
+              "stone"
+            ]
+          ]
+        },
+        {
+          "hi": "यहाँ सबसे पहले इंसान पहुँचे थे साल उन्नीस सौ साठ में। दो लोग, एक छोटी सी पनडुब्बी, और नीचे सिर्फ़ बीस मिनट रुके। रास्ते में एक खिड़की में दरार आ गई थी, और पूरी पनडुब्बी हिल गई थी।",
+          "label": "1960: Pehli Baar",
+          "visual": "trieste_1960",
+          "depth": 10935,
+          "sfx": [
+            [
+              "@दरार",
+              "glass"
+            ]
+          ]
+        },
+        {
+          "hi": "तो सबसे नीचे हमें क्या मिला? पास की एक और गहरी जगह, साढ़े दस किलोमीटर से भी नीचे, वैज्ञानिकों को मिला एक ऐसा जीव जो सिर्फ़ एक कोशिका का बना है। हमारा शरीर खरबों कोशिकाओं से बना है, और ये बस एक कोशिका है, लेकिन दस सेंटीमीटर से भी बड़ी, लगभग हथेली जितनी। नाम है ज़ेनोफ़ायोफ़ोर। घुप अंधेरे में, ज़िंदा।",
+          "label": "Sirf 1 Cell, Hatheli Jitna!",
+          "visual": "xeno_reveal",
+          "depth": 10935,
+          "sfx": [
+            [
+              "@एक",
+              "chime"
+            ]
+          ],
+          "meter": false
+        },
+        {
+          "hi": "सोचो, चाँद पर बारह लोग चल चुके हैं। लेकिन समुंदर की तलहटी का अभी तीस प्रतिशत से भी कम हिस्सा ठीक से नक्शे पर आया है। बाकी सब अभी भी अंधेरे में है।",
+          "label": "Chaand Pe 12 Log, Yahan?",
+          "visual": "moon_vs_sea",
+          "depth": 10935
+        },
+        {
+          "hi": "अब आप बताइए, अगर आपको इस पीली पनडुब्बी में बैठने का मौका मिले, तो आप कहाँ तक जाओगे? सिर्फ़ दो सौ मीटर की धूप तक, या पूरे ग्यारह किलोमीटर नीचे? कमेंट में लिखिए, दो सौ या ग्यारह हज़ार।",
+          "label": "200 m Ya 11,000 m?",
+          "visual": "question",
+          "depth": 10935
+        },
+        {
+          "hi": "जानवरों के ऐसे ही और राज़ जानने के लिए जानवर के राज़ को सब्सक्राइब कर लीजिए। मिलते हैं अगले सफ़र पर।",
+          "label": "Milte Hain Agle Safar Par",
+          "visual": "outro_surface",
+          "depth": 0,
+          "sfx": [
+            [
+              0.3,
+              "whoosh"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "visual": "thumb_angler",
+    "top": "Samundar Ki Gehraai",
+    "big": "11 KM NEECHE",
+    "note": "1280x720. Peelu (yellow sub) on the left, its headlight hits a HUGE anglerfish face on the right with the glowing lure; red ring around the lure; dark-blue to black background; big yellow text top-left."
+  },
+  "upload": {
+    "titles": [
+      "Samundar Ki Gehraai Mein Kya Hai? 11 Km Neeche Ka Safar",
+      "Samundar Ke Andar Kya Hai? Mariana Trench Tak Ka Safar",
+      "Mariana Trench Mein Kya Rehta Hai? Samundar Ki Gehraai Ka Raaz"
+    ],
+    "description": "Ek peeli pandubbi mein baithkar samundar ki satah se 11 km neeche Mariana Trench tak ka safar. Raaste mein milenge sheeshe ke sir wali machhli, apne pati se hamesha ke liye chipki anglerfish, aur andhere mein sperm whale aur giant squid ki ladai.\n\nAap kahan tak jaaoge, 200 meter ya 11,000 meter? Comment mein bataiye.\n\n#samundar #marianatrench #jaanwarkeraaz #deepsea",
+    "tags": [
+      "samundar ki gehrai",
+      "samundar ki gehraiyon mein kya hai",
+      "samundar ke andar ki duniya",
+      "samundar ke andar kya hai",
+      "mariana trench in hindi",
+      "mariana trench",
+      "deep sea creatures",
+      "samudra ke rahasyamayi janwar",
+      "anglerfish",
+      "giant squid",
+      "sperm whale",
+      "barreleye fish",
+      "dumbo octopus",
+      "snailfish",
+      "jaanwar ke raaz",
+      "hindi documentary"
+    ],
+    "playlist": "Samundar Ke Raaz",
+    "location": "Mariana Trench, Pacific Ocean",
+    "pinned_comment": "Aap is pandubbi mein kahan tak jaaoge? 200 meter ya 11,000 meter?",
+    "category": "Education",
+    "chapters_note": "After the render, add chapter timestamps (start of each section) at the top of the description: 0:00 Hook, then Dhoop Wala Samundar, Twilight Zone, Andhere Ki Ladai, Midnight Zone, Abyss, Hadal Zone, Sabse Neeche."
+  },
+  "_facts_checked": "All facts web-checked 2026-12-23; sources listed in plans/samundar_gehraai_plan.md section 6."
+}

@@ -6,6 +6,7 @@ import {StoryProps} from './types';
 import {ShortContact} from './ShortContact';
 import {ZombieStill} from './parts/ZombieScenes';
 import {MonkeyStill} from './parts/MonkeyScenes';
+import {LongTest} from './parts/LongTest';
 import {ElephantTest, ElTestProps} from './parts/ElephantScenes';
 
 export const FPS = 30;
@@ -29,6 +30,7 @@ export const Root: React.FC = () => (
       defaultProps={{cuts: [2.6, 4.2, 5.3, 6.4], total: 8} as ElTestProps}
       calculateMetadata={({props}) => ({durationInFrames: Math.ceil((props as ElTestProps).total * FPS)})}
     />
+    <Still id="LongTest" component={LongTest as any} width={1920} height={1080} defaultProps={{i: 0}} />
     <Still id="MonkeyStill" component={MonkeyStill as any} width={1080} height={1920} defaultProps={{i: 0}} />
     <Still id="ZombieStill" component={ZombieStill as any} width={1080} height={1920} defaultProps={{i: 0}} />
   </>
