@@ -261,6 +261,18 @@ def _sfx_times(items, sg):
     return out
 
 
+def _like(spec, sg):
+    """Scene "like": "@word" or {"at": "@word", "text": "..."}: the like button pops on that word (LikePop.tsx)."""
+    if not spec:
+        return None
+    if not isinstance(spec, dict):
+        spec = {"at": spec}
+    out = {"at": _sfx_times([[spec["at"], ""]], sg)[0][0]}
+    if spec.get("text"):
+        out["text"] = spec["text"]
+    return out
+
+
 def quality_gate(video, topic, scenes, lang, total, vc):
     """Small things that quietly fail a Short, checked on the FINAL file (owner 2026-12-23: "chote chote effect hee
     daily hmare video ko fail kar rahe he"). Prints PASS or a list of problems to fix before delivering."""
@@ -356,7 +368,7 @@ def do_anim(topic, preview=False):
                            title=sc.get("title"), sub=sc.get("sub"), visual=sc.get("visual", "outro"),
                            mood=sc.get("mood", "dusk"), highlight=sc.get("highlight", []),
                            counter=sc.get("counter"), sfx=_sfx_times(sc.get("sfx", []), sg),
-                           clip=clips.get(len(scenes)),
+                           clip=clips.get(len(scenes)), like=_like(sc.get("like"), sg),
                            **{k: sc[k] for k in ("in", "cam", "fg", "map") if k in sc}))  # cinematic options
     props = dict(total=round(total + 0.3, 2), voice=f"{slug}/voice.wav", music=f"{slug}/music.wav",
                  musicVol=st.get("music_vol", 0.22), drums=drums, scenes=scenes, thumb=topic.get("thumb"),

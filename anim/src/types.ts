@@ -4,6 +4,7 @@ export type Scene = {
   title?: string; sub?: string; visual: string; mood: string;
   highlight?: string[]; counter?: {to: number; label: string};
   sfx?: [number, string, number?][]; clip?: string | null;
+  like?: {at: number; text?: string}; // like call-to-action pop (LikePop.tsx), `at` = seconds into the scene
   // cinematic options (2026-12-10): transition into the scene, camera move, foreground depth layer, globe target
   in?: 'zoom' | 'fade' | 'light' | 'cut' | 'whip' | 'down'; cam?: 'push' | 'pull' | 'left' | 'right' | 'rise';
   fg?: 'grass' | 'leaves' | 'reeds' | 'rocks'; map?: {lat: number; lon: number; label?: string; zoom?: number};

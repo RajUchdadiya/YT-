@@ -1,5 +1,5 @@
 """AI voiceover with per-word timings (edge-tts neural voices)."""
-import asyncio, hashlib, json, os, shutil, subprocess, wave
+import asyncio, hashlib, json, os, re, shutil, subprocess, wave
 import numpy as np
 import edge_tts
 from .config import FFMPEG, SR, PAUSE, LANGS
@@ -63,14 +63,14 @@ def _cap_gaps(pcm, words, max_gap, thr=300, win=0.02):
             drop = run - max_gap
             a = i * hop + int((max_gap / 2) * SR)
             keep.append(pcm[i * hop:a]); keep.append(pcm[a + int(drop * SR):j * hop])
-            cuts.append((i * win, drop))
+            cuts.append((i * win + max_gap / 2, drop))   # silence removed from here, `drop` seconds long
             i = j
         else:
             k = max(j, i + 1)
             keep.append(pcm[i * hop:k * hop]); i = k
     keep.append(pcm[n * hop:])
-    def shift(t):
-        return t - sum(d for at, d in cuts if t > at)
+    def shift(t):   # a time inside a removed stretch lands at its cut point (before 2026-12-23 it jumped back past it)
+        return t - sum(min(d, t - at) for at, d in cuts if t > at)
     return np.concatenate(keep), [[w, shift(a), shift(b)] for w, a, b in words]
 
 
@@ -210,6 +210,13 @@ def _narrate_gemini(topic, lang, work, cfg):
         heard = align.hear(raw, tokens, lang)
         dur = pcm_len / 2 / gemini_tts.SR / tempo
         i0 = align.script_start(tokens, heard)
+        if i0 > 0 and lang != "en":
+            # The instructions are English, the script is not: never cut past the first script word after the LAST English
+            # word heard (billi_rasta_hi 2026-12-23: the cut landed 1.4 s late and ate the hook "रुको! बिल्ली ने").
+            lat = [j for j in range(i0) if re.search(r"[A-Za-z]", heard[j][0])]
+            if lat and lat[-1] + 1 < i0:
+                print(f"  cut moved back to just after the last English word ({heard[lat[-1]][0].strip()!r})")
+                i0 = lat[-1] + 1
         if i0 > 0:                                    # the model read the instructions first: cut them off
             cut = max(0.0, heard[i0][1] - 0.08)
             shutil.copy(raw, raw + ".orig.wav")       # keep the full take: a wrong cut must never lose the voice
@@ -239,7 +246,25 @@ def _narrate_gemini(topic, lang, work, cfg):
     for tx in texts:                                  # script tokens map 1:1 onto aligned words
         n = len(tx.split())
         groups.append(words[wi:wi + n]); wi += n
-    starts = [0.0] + [max(0.0, g[0][1] - 0.12) for g in groups[1:]]
+    loud = np.abs(pcm) > 300
+    for g in groups[1:]:   # a scene's first word placed in silence (whisper guessed early): move it to where speech starts
+        if g:
+            a = int(g[0][1] * SR)
+            if a < len(loud) and not loud[max(0, a - int(0.03 * SR)):a + int(0.03 * SR)].any():
+                on = np.argmax(loud[a:a + int(0.8 * SR)])
+                if loud[a:a + int(0.8 * SR)].any():
+                    t = (a + on) / SR
+                    g[0] = [g[0][0], t, max(g[0][2], t + 0.1)]
+    starts = [0.0]
+    for i, g in enumerate(groups[1:], 1):
+        s = max(0.0, g[0][1] - 0.12)
+        # a scene never starts before the previous scene's last word has ended (billi_rasta_hi 2026-12-23: whisper put
+        # "गलत" 0.3 s too early, so Ullu's scene began while Dadi was still saying "काट दिया")
+        prev_end = groups[i - 1][-1][2] if groups[i - 1] else s
+        if prev_end > s + 0.12 and (len(g) < 2 or prev_end < g[1][1]):
+            s = prev_end - 0.05
+            g[0] = [g[0][0], max(g[0][1], prev_end), max(g[0][2], prev_end + 0.1)]
+        starts.append(max(s, starts[-1] + 0.3))
     segs = [dict(start=starts[i], dur=(starts[i + 1] if i + 1 < len(groups) else total) - starts[i], words=g)
             for i, g in enumerate(groups)]
     wav = os.path.join(work, f"voice_{lang}.wav")

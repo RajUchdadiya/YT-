@@ -7,6 +7,7 @@ import {TitleCard, CaptionBox} from './parts/Text';
 import {Footage} from './parts/Footage';
 import {BrightTitle} from './parts/ElephantScenes';
 import {Finish, Foreground} from './parts/Finish';
+import {LikePop} from './parts/LikePop';
 
 const XF = 0.5; // transition seconds
 const HOOK = 0.45; // seconds of camera punch-in at the very start (stops the scroll)
@@ -62,6 +63,7 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
                   {i === 0 && <HookGleam f={f} fps={fps} />}
                   {s.title && bright && <BrightTitle text={s.title} f={i === 0 ? f + 60 : f - 4} />}
                   {s.title && !bright && <TitleCard title={s.title} sub={s.sub} f={f} instant={i === 0} />}
+                  {s.like && <LikePop f={f} fps={fps} at={Math.round((s.start + s.like.at - a) * fps)} text={s.like.text} />}
                 </>
               )}
             </SceneView>
