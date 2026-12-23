@@ -1,0 +1,78 @@
+{
+ "slug": "billi_rasta_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-tts",
+    "max_gap": 0.35,
+    "speakers": {"Dadi": "Gacrux", "Ullu": "Algenib"},
+    "style": "Read this funny Hindi cartoon conversation aloud with natural comic timing, lively and clear. Dadi is a stubborn, dramatic old Indian grandmother, loud and sweet. Ullu is a smart, confident young professor owl, witty and a little cheeky. Speak only the lines:"
+   }
+  },
+  "tone": "funny",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.22,
+  "particles": "none"
+ },
+ "title": {"hi": "बिल्ली रास्ता काटे तो क्या होता है", "en": "What happens if a cat crosses your path"},
+ "scenes": [
+  {"who": "Dadi", "hi": "रुको! बिल्ली ने रास्ता काट दिया!", "en": "Stop! A cat crossed our path!",
+   "title": "Billi Ne Rasta Kaata!", "visual": "du_hook", "intensity": 0.85,
+   "sfx": [[0.0, "impact", 0.3], ["@बिल्ली", "meow", 0.35], ["@काट+0.3", "snore", 0.25]]},
+  {"who": "Ullu", "hi": "गलत, दादी! बिल्ली को तो पता भी नहीं, कि आप कौन हो।", "en": "Wrong, Dadi! The cat doesn't even know who you are.",
+   "title": "Professor Ullu!", "visual": "du_galat", "intensity": 0.8, "in": "whip",
+   "sfx": [["@गलत", "gavel", 0.35], ["@कौन", "boing", 0.2]]},
+  {"who": "Dadi", "hi": "चुप कर उल्लू! हमारे ज़माने में, बिल्ली रास्ता काटे, तो सब रुक जाते थे!", "en": "Shut up, owl! In our day, if a cat crossed the road, everyone stopped!",
+   "title": "Humare Zamane Mein", "visual": "du_zamana", "intensity": 0.7, "in": "whip",
+   "sfx": [["@ज़माने", "pop", 0.3], ["@रुक", "stone", 0.25]]},
+  {"who": "Ullu", "hi": "कहते हैं, पहले रात को बैलगाड़ी चलती थी। अँधेरे में बिल्ली की चमकती आँखें देखकर, बैल डर जाते थे, और गाड़ी रुक जाती थी।", "en": "They say carts once travelled at night. Seeing a cat's shining eyes in the dark, the bullocks got scared and the cart stopped.",
+   "title": "Asli Wajah", "visual": "du_raat", "intensity": 0.75, "in": "whip",
+   "sfx": [["@पहले", "chime", 0.25], ["@चमकती", "ding", 0.3], ["@डर", "impact", 0.35], ["@रुक", "creak", 0.3]]},
+  {"who": "Ullu", "hi": "बिल्ली अपशकुन नहीं है दादी, वो तो बस चूहे के पीछे भाग रही थी!", "en": "The cat isn't bad luck, Dadi, it was just chasing a mouse!",
+   "title": "Chuhe Ke Peeche!", "visual": "du_chuha", "intensity": 0.8, "in": "whip",
+   "sfx": [["@नहीं", "pop", 0.3], ["@चूहे", "whoosh", 0.3], ["@भाग", "boing", 0.2]]},
+  {"who": "Dadi", "hi": "अच्छा? तो ये देख! दोबारा काट दिया! अब तो डबल अपशकुन!", "en": "Oh really? Then look! It crossed again! Now it's double bad luck!",
+   "title": "Double Apshakun!", "visual": "du_double", "intensity": 0.95, "in": "light",
+   "sfx": [["@देख", "meow", 0.3], ["@दोबारा", "impact", 0.3], ["@डबल", "stone", 0.35]]},
+  {"who": "Ullu", "hi": "दादी, दो बार काटा, तो कट कैंसिल!", "en": "Dadi, crossed twice means it cancels out!",
+   "title": "Do Baar Kaata?", "visual": "du_cancel", "intensity": 0.8, "in": "whip",
+   "sfx": [["@दो", "click", 0.3], ["@कैंसिल", "ding", 0.35]]},
+  {"who": "Dadi", "hi": "ठीक है, चलो। रुको! दिन में उल्लू दिख गया! ये तो सबसे बड़ा अपशकुन है!", "en": "Fine, let's go. Stop! An owl in the daytime! That's the biggest bad omen!",
+   "title": "Din Mein Ullu!", "visual": "du_twist", "intensity": 1.0, "in": "whip",
+   "sfx": [["@रुको", "impact", 0.35], ["@उल्लू", "boing", 0.3], ["@अपशकुन", "gavel", 0.35]]},
+  {"who": "Ullu", "hi": "अरे दादी! ये वीडियो अपनी दादी को भेजो, जो आज भी बिल्ली देखकर कहती हैं,", "en": "Oh Dadi! Send this video to your grandma, who still sees a cat and says,",
+   "title": "Dadi Ko Bhejo!", "visual": "du_send", "intensity": 0.6, "in": "whip", "pause": 0.1,
+   "sfx": [["@अरे", "groan", 0.3], ["@भेजो", "pop", 0.35], ["@कहती", "meow", 0.25]]}
+ ],
+ "thumb": {
+  "title": "Billi Ne Rasta Kaata!", "visual": "du_hook", "scene": 0, "f": 30,
+  "top": "Billi Ne Rasta Kaata...", "big": "RUKO!",
+  "ring": [560, 1440, 230], "arrow": [800, 1260, 40]
+ },
+ "sources": [
+  "https://www.thebetterindia.com/51153/explanation-behind-superstitions-in-india/",
+  "https://www.thedailyjagran.com/spiritual/superstitions-myths-why-black-cat-crossing-path-is-considered-a-bad-omen-10273518",
+  "https://www.history.com/news/black-cats-superstitions"
+ ],
+ "upload": {
+  "titles": [
+   "Billi Rasta Kaate To Kya Hota Hai? 😂",
+   "Billi Ne Rasta Kaata, Dadi Ruk Gayi! 😂",
+   "Dadi vs Ullu: Billi Rasta Kaate To? 😂"
+  ],
+  "title_hashtags": ["#shorts", "#billi", "#dadi"],
+  "hashtags": ["#jaanwarkeraaz", "#comedy", "#cartoon", "#funny"],
+  "description": "Billi ne rasta kaata aur Dadi ne sabko rok diya! 😂 Par Professor Ullu ke paas jawab hai: kehte hain pehle raat ko bailgaadi chalti thi, aur andhere mein chamakti aankhen dekh ke bail dar jaate the. Phir Dadi ne naya apshakun dhoondh liya...\n\nAapke ghar mein billi dekh ke kaun rukta hai: Dadi ya Mummy? 👇\n\n#shorts #billi #dadi #jaanwarkeraaz",
+  "tags": ["billi rasta kaate to kya hota hai", "billi rasta katna", "billi ka rasta katna shubh ya ashubh", "kali billi rasta kaate", "black cat crossing path", "billi apshakun", "dadi vs ullu", "dadi comedy", "funny cartoon hindi", "billi cartoon", "ullu cartoon", "jaanwar ke raaz", "shorts"],
+  "location": "India",
+  "playlist": "Dadi vs Ullu",
+  "pinned_comment": "Aapke ghar mein billi dekh ke kaun rukta hai: DADI 👵 ya MUMMY 👩? 👇"
+ }
+}

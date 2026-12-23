@@ -9,18 +9,29 @@ DEFAULT_MODEL = "gemini-3.8-flash-tts"
 SR = 24000
 
 
-def synth(text, voice="Charon", style="", model=DEFAULT_MODEL, tries=4):
-    """Returns raw PCM bytes (s16le, 24 kHz, mono)."""
+def synth(text, voice="Charon", style="", model=DEFAULT_MODEL, tries=4, speakers=None):
+    """Returns raw PCM bytes (s16le, 24 kHz, mono).
+    speakers = {"Dadi": "Gacrux", "Ullu": "Algenib"}: a two-voice dialogue in one take; text lines start "Dadi: ..."."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY missing in .env")
     prompt = f"{style.strip()}\n\n{text}" if style else text
+    if speakers:
+        speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+            {"speaker": n, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for n, v in speakers.items()]}}
+    else:
+        speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}
+    parts = [{"text": prompt}]
+    if speakers:                                  # the API wants one text part per line, each naming its speaker
+        parts = []
+        for ln in text.splitlines():
+            who, _, line = ln.partition(":")
+            parts.append({"text": line.strip(), "speechMetadata": {"speaker": who.strip()}})
+        if style:
+            parts[0]["text"] = f"{style.strip()} {parts[0]['text']}"
     body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
-        },
+        "contents": [{"parts": parts}],
+        "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech},
     }).encode()
     last = None
     for i in range(tries):

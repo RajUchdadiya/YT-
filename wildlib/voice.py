@@ -173,6 +173,20 @@ def _narrate_gemini(topic, lang, work, cfg):
     model = cfg.get("model", gemini_tts.DEFAULT_MODEL)
     tempo = cfg.get("tempo", 1.0)                  # >1 = faster speech, same pitch (time-stretch)
     tk = f"|t{tempo}" if tempo != 1.0 else ""
+    speakers = cfg.get("speakers")                  # character dialogue: {"Dadi": "Gacrux", "Ullu": "Algenib"}, scene "who"
+    prompt_text = text
+    if speakers:
+        lines = []
+        for s in topic["scenes"]:
+            who = s.get("who")
+            if who not in speakers:
+                raise ValueError(f"scene {s.get('title')!r}: 'who' must be one of {list(speakers)}")
+            if lines and lines[-1][0] == who:
+                lines[-1][1].append(s[lang])
+            else:
+                lines.append((who, [s[lang]]))
+        prompt_text = "\n".join(f"{w}: {' '.join(t)}" for w, t in lines)
+        tk += "|sp" + json.dumps(speakers, sort_keys=True) + prompt_text
     key = hashlib.md5(f"gemini|{model}|{cfg['voice']}|{style}|{text}{tk}".encode()).hexdigest()[:10]
     raw = os.path.join(work, f"vo_{lang}_gemini_{key}.wav")
     wj = raw + ".json"
@@ -183,7 +197,7 @@ def _narrate_gemini(topic, lang, work, cfg):
                 n_samples = w.getnframes() / (w.getframerate() / gemini_tts.SR)
             pcm_len = int(n_samples * 2 * tempo)      # file is already tempo-adjusted
         else:
-            pcm = gemini_tts.synth(text, voice=cfg["voice"], style=style, model=model)
+            pcm = gemini_tts.synth(prompt_text, voice=cfg["voice"], style=style, model=model, speakers=speakers)
             with wave.open(raw, "wb") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(gemini_tts.SR)
                 w.writeframes(pcm)

@@ -112,7 +112,8 @@ export const Human: React.FC<HuProps> = ({x, y, s, f, kind, mood = 'soft', mouth
     <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
       <defs><radialGradient id={`k${u}`} cx="0.42" cy="0.3" r="0.8"><stop offset="0" stopColor={cop ? '#e2a97c' : alt ? '#f6cba6' : '#ffe3cb'} /><stop offset="0.65" stopColor={skin} /><stop offset="1" stopColor={lo} /></radialGradient></defs>
       <ellipse cx={0} cy={4} rx={190} ry={26} fill="#20183a" opacity={0.28} />
-      {[-1, 1].map(d => <g key={d}><path d={`M${d * 10},-260 L${d * 22},-30 L${d * 106},-30 L${d * 122},-280 Z`} fill={pants} stroke={INK} strokeWidth={8} /><path d={`M${d * 16},-36 L${d * 114},-36 Q${d * 148},0 ${d * 98},0 L${d * 16},0 Z`} fill={cop ? '#2b2433' : '#fff'} stroke={INK} strokeWidth={7} /></g>)}
+      {dadi ? <g><path d={`M-130,-270 Q-150,-120 ${-176 + w * 4},-12 Q0,10 ${176 + w * 4},-12 Q150,-120 130,-270 Z`} fill={shirt} stroke={INK} strokeWidth={8} /><path d={`M${-172 + w * 4},-30 Q0,-8 ${172 + w * 4},-30 L${176 + w * 4},-12 Q0,10 ${-176 + w * 4},-12 Z`} fill="#ffc83d" stroke={INK} strokeWidth={6} /><path d="M-40,-250 Q-50,-130 -60,-30 M40,-250 Q46,-130 54,-30" stroke="#c42f62" strokeWidth={7} fill="none" /><path d="M-70,-2 q30,-14 60,0 M10,-2 q30,-14 60,0" fill="#6b3a2a" stroke={INK} strokeWidth={6} /></g>
+        : [-1, 1].map(d => <g key={d}><path d={`M${d * 10},-260 L${d * 22},-30 L${d * 106},-30 L${d * 122},-280 Z`} fill={pants} stroke={INK} strokeWidth={8} /><path d={`M${d * 16},-36 L${d * 114},-36 Q${d * 148},0 ${d * 98},0 L${d * 16},0 Z`} fill={cop ? '#2b2433' : '#fff'} stroke={INK} strokeWidth={7} /></g>)}
       {kind === 'clerk' && <path d="M-130,-640 C-250,-560 -196,-400 -140,-390 L140,-390 C196,-400 250,-560 130,-640 Z" fill={hair} stroke={INK} strokeWidth={8} />}
       <path d="M-128,-244 L-138,-470 Q-128,-556 0,-562 Q128,-556 138,-470 L128,-244 Q0,-222 -128,-244 Z" fill={shirt} stroke={INK} strokeWidth={8} />
       {cop ? <g><path d="M0,-556 V-244" stroke={INK} strokeWidth={6} opacity={0.6} /><path d="M-134,-280 Q0,-256 134,-280 L130,-244 Q0,-222 -130,-244 Z" fill="#2b2433" stroke={INK} strokeWidth={6} /><path d="M54,-470 l12,24 l26,3 l-19,18 l5,26 l-24,-13 l-24,13 l5,-26 l-19,-18 l26,-3 Z" fill="#ffd23d" stroke={INK} strokeWidth={5} /></g>
@@ -128,6 +129,7 @@ export const Human: React.FC<HuProps> = ({x, y, s, f, kind, mood = 'soft', mouth
         {[-1, 1].map(d => <path key={d} d={mood === 'scared' ? `M${d * 28},-66 Q${d * 60},-92 ${d * 98},-66` : `M${d * 26},-54 Q${d * 60},-72 ${d * 98},-54`} fill="none" stroke={hair} strokeWidth={13} />)}
         <path d="M-10,36 Q0,54 14,38" fill="none" stroke={INK} strokeWidth={8} />
         {dadi && <g fill="none" stroke="#6b3a2a" strokeWidth={8}>{[-1, 1].map(d => <circle key={d} cx={d * 58} cy={0} r={46} />)}<path d="M-12,-4 q12,-10 24,0" /></g>}
+        {dadi && <circle cy={-64} r={11} fill="#e0203a" stroke={INK} strokeWidth={3} />}
         {bumps > 0 && [[-90, 30], [70, -60], [100, 60], [-40, -100], [20, 90], [-110, -40]].slice(0, Math.ceil(bumps * 6)).map(([bx, by], i) => <g key={`bp${i}`}><circle cx={bx} cy={by} r={17} fill="#ff5a6a" stroke={INK} strokeWidth={4} /><circle cx={bx - 5} cy={by - 5} r={5} fill="#ffb0b8" stroke="none" /></g>)}
         {!cop && [-1, 1].map(d => <ellipse key={d} cx={d * 88} cy={54} rx={24} ry={14} fill="#ff8f7a" opacity={0.55} />)}
         {mouth === 'smile' && <path d="M-46,76 Q0,92 46,76 Q36,118 0,118 Q-36,118 -46,76 Z" fill="#fff" stroke={INK} strokeWidth={7} />}
