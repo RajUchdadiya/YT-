@@ -1,0 +1,221 @@
+{
+ "slug": "chhipkali_poonchh_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-tts",
+    "max_gap": 0.3,
+    "tempo": 1.08,
+    "style": "Read this Hindi script aloud like a dramatic, playful Indian storyteller, fast, surprised and full of energy:"
+   }
+  },
+  "tone": "funny",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.24,
+  "particles": "none"
+ },
+ "title": {
+  "hi": "छिपकली की कटी पूँछ क्यों नाचती है",
+  "en": "Why does a lizard's cut tail dance"
+ },
+ "scenes": [
+  {
+   "hi": "छिपकली की कटी पूँछ, अकेले नाच रही है! पर ये भूत नहीं, एक चाल है!",
+   "en": "A lizard's cut tail is dancing by itself! But it is not a ghost, it is a trick!",
+   "title": "Poonchh Naach Rahi!",
+   "visual": "cp_hook",
+   "intensity": 0.85,
+   "sfx": [
+    [
+     0.0,
+     "boing",
+     0.25
+    ],
+    [
+     "@नाच",
+     "wobble",
+     0.2
+    ],
+    [
+     "@भूत",
+     "impact",
+     0.35
+    ],
+    [
+     "@चाल",
+     "pop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "hi": "बिल्ली ने झपट्टा मारा, और छिपकली ने खुद अपनी पूँछ छोड़ दी!",
+   "en": "The cat pounced, and the lizard dropped its own tail!",
+   "title": "Khud Chhod Di!",
+   "visual": "cp_drop",
+   "intensity": 0.95,
+   "sfx": [
+    [
+     "@झपट्टा-0.1",
+     "whoosh",
+     0.2
+    ],
+    [
+     "@छोड़",
+     "pop",
+     0.4
+    ],
+    [
+     "@छोड़+0.1",
+     "impact",
+     0.3
+    ]
+   ]
+  },
+  {
+   "hi": "बिल्ली नाचती पूँछ में उलझी रही, और छिपकली फुर्र!",
+   "en": "The cat got busy with the dancing tail, and the lizard was gone!",
+   "title": "Billi Ko Chakma!",
+   "visual": "cp_trick",
+   "intensity": 0.9,
+   "sfx": [
+    [
+     "@उलझी",
+     "boing",
+     0.2
+    ],
+    [
+     "@फुर्र",
+     "flyaway",
+     0.3
+    ]
+   ]
+  },
+  {
+   "hi": "ये पूँछ, आधे घंटे तक तड़प सकती है, ताकि दुश्मन का ध्यान भटका रहे।",
+   "en": "This tail can keep twitching for up to half an hour, to keep the enemy busy.",
+   "title": "Aadha Ghanta Tak!",
+   "visual": "cp_clock",
+   "intensity": 0.7,
+   "sfx": [
+    [
+     "@आधे",
+     "click",
+     0.3
+    ],
+    [
+     "@भटका",
+     "wobble",
+     0.15
+    ]
+   ]
+  },
+  {
+   "hi": "और कुछ हफ़्तों में, नई पूँछ उग आती है! बस थोड़ी छोटी।",
+   "en": "And in a few weeks, a new tail grows back! Just a bit shorter.",
+   "title": "Nayi Poonchh!",
+   "visual": "cp_grow",
+   "intensity": 0.6,
+   "sfx": [
+    [
+     "@नई",
+     "chime",
+     0.3
+    ],
+    [
+     "@छोटी",
+     "boing",
+     0.2
+    ]
+   ]
+  },
+  {
+   "hi": "आपके सामने पूँछ नाचे, तो? चीखोगे, या वीडियो बनाओगे?",
+   "en": "If a tail dances in front of you: scream, or film it?",
+   "title": "Cheekh Ya Video?",
+   "visual": "cp_ask",
+   "intensity": 0.6,
+   "pause": 0.1,
+   "sfx": [
+    [
+     "@चीखोगे",
+     "pop",
+     0.3
+    ],
+    [
+     "@वीडियो",
+     "click",
+     0.3
+    ]
+   ]
+  }
+ ],
+ "thumb": {
+  "title": "Poonchh Naach Rahi!",
+  "sub": "",
+  "visual": "cp_hook",
+  "mood": "day",
+  "scene": 0,
+  "f": 20,
+  "top": "Kati Poonchh...",
+  "big": "NAACH RAHI!",
+  "ring": [
+   610,
+   1545,
+   240
+  ],
+  "arrow": [
+   830,
+   1330,
+   40
+  ]
+ },
+ "sources": [
+  "https://askdruniverse.wsu.edu/2018/06/15/lizards-lose-tails/",
+  "https://www.nationalgeographic.com/science/phenomena/2012/12/21/what-do-lizar-tails-have-in-common-with-toilet-paper/",
+  "https://www.discovermagazine.com/ask-discover-10-39442"
+ ],
+ "upload": {
+  "titles": [
+   "Chhipkali Ki Poonch Kati Hui Kyun Nachti Hai? 🦎",
+   "Chhipkali Ki Puch Katne Se Kya Hota Hai? 🦎",
+   "Chhipkali Khud Apni Poonch Kyun Todti Hai? 🦎"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#chhipkali",
+   "#lizard"
+  ],
+  "hashtags": [
+   "#jaanwarkeraaz",
+   "#facts",
+   "#gecko",
+   "#animalfacts"
+  ],
+  "description": "Chhipkali ki kati poonchh akele naachti hai, par ye bhoot nahi, ek chaal hai! 🦎 Chhipkali dushman se bachne ke liye khud apni poonchh chhod deti hai. Poonchh aadhe ghante tak tadap sakti hai, aur kuch hafton mein nayi poonchh ug aati hai.\n\nAapke saamne poonchh naache to: cheekhoge ya video banaoge? 👇\n\n#shorts #chhipkali #lizard #jaanwarkeraaz",
+  "tags": [
+   "chhipkali ki poonch",
+   "chhipkali ki poonch kati hui",
+   "chipkali ki puch katne se kya hota hai",
+   "chhipkali ki poonch kaise cut jaati hai",
+   "chipkali ki puch",
+   "lizard tail",
+   "lizard tail cut moving",
+   "gecko tail",
+   "chhipkali facts",
+   "chhipkali ki kahani",
+   "jaanwar ke raaz",
+   "shorts"
+  ],
+  "location": "India",
+  "playlist": "Ghar Ke Jaanwar",
+  "pinned_comment": "Aapke saamne poonchh naache to: CHEEKHOGE 😱 ya VIDEO BANAOGE 📱? 👇"
+ }
+}

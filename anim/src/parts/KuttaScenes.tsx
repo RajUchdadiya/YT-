@@ -55,7 +55,7 @@ export const Dog: React.FC<DogProps> = ({x, y, s, f, coat = BROWN, howl = 0, moo
     </g>
   );
 };
-const Cat: React.FC<{x: number; y: number; s: number; f: number; glow?: number; wave?: number}> = ({x, y, s, f, glow = 0, wave = 0}) => (
+export const Cat: React.FC<{x: number; y: number; s: number; f: number; glow?: number; wave?: number}> = ({x, y, s, f, glow = 0, wave = 0}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} stroke={INK} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round">
     <path d={`M70,-20 Q170,-30 ${150 + Math.sin(f * 0.2) * 20},-170`} fill="none" stroke={INK} strokeWidth={40} /><path d={`M70,-20 Q170,-30 ${150 + Math.sin(f * 0.2) * 20},-170`} fill="none" stroke="#ff9a3c" strokeWidth={26} />
     <path d="M-100,0 C-120,-150 -70,-220 0,-220 C70,-220 120,-150 100,0 Z" fill="#ff9a3c" /><path d="M-40,-4 C-50,-110 -26,-170 0,-170 C26,-170 50,-110 40,-4 Z" fill="#fff4e0" stroke="none" />
