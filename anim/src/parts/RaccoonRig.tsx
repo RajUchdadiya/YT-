@@ -104,9 +104,9 @@ export const RacFlat: React.FC<{x: number; y: number; s: number; f: number; sy?:
 };
 
 // ---------- people ----------
-type HuProps = {x: number; y: number; s: number; f: number; kind: 'clerk' | 'officer' | 'dadi' | 'boy'; mood?: Mood | 'happy'; mouth?: 'smile' | 'shock' | 'flat'; lh?: P; rh?: P; lb?: number; rb?: number; look?: P; tilt?: number; held?: React.ReactNode; alt?: boolean};
-export const Human: React.FC<HuProps> = ({x, y, s, f, kind, mood = 'soft', mouth = 'smile', lh = [-160, -300], rh = [160, -300], lb = 24, rb = -24, look = [0, 0], tilt = 0, held, alt}) => {
-  const u = useId(), cop = kind === 'officer', dadi = kind === 'dadi', boy = kind === 'boy', w = Math.sin(f * 0.09), skin = cop ? '#c98a5c' : dadi ? '#e8b48c' : boy ? '#d99a6c' : alt ? '#e0a87c' : '#ffcfa8', lo = cop ? '#9a603a' : '#e8a377', shirt = cop ? '#8fa05a' : dadi ? '#e8457b' : boy ? '#3f9bff' : '#fff1cf', hair = cop ? '#2a1a22' : dadi ? '#ececf4' : boy ? '#22161e' : alt ? '#4a3a9a' : '#d9502e', pants = cop ? '#4f5a34' : '#3d5aa8';
+type HuProps = {x: number; y: number; s: number; f: number; kind: 'clerk' | 'officer' | 'dadi' | 'boy'; mood?: Mood | 'happy'; mouth?: 'smile' | 'shock' | 'flat'; lh?: P; rh?: P; lb?: number; rb?: number; look?: P; tilt?: number; held?: React.ReactNode; alt?: boolean; shirtC?: string; bumps?: number};
+export const Human: React.FC<HuProps> = ({x, y, s, f, kind, mood = 'soft', mouth = 'smile', lh = [-160, -300], rh = [160, -300], lb = 24, rb = -24, look = [0, 0], tilt = 0, held, alt, shirtC, bumps = 0}) => {
+  const u = useId(), cop = kind === 'officer', dadi = kind === 'dadi', boy = kind === 'boy', w = Math.sin(f * 0.09), skin = cop ? '#c98a5c' : dadi ? '#e8b48c' : boy ? '#d99a6c' : alt ? '#e0a87c' : '#ffcfa8', lo = cop ? '#9a603a' : '#e8a377', shirt = shirtC || (cop ? '#8fa05a' : dadi ? '#e8457b' : boy ? '#3f9bff' : '#fff1cf'), hair = cop ? '#2a1a22' : dadi ? '#ececf4' : boy ? '#22161e' : alt ? '#4a3a9a' : '#d9502e', pants = cop ? '#4f5a34' : '#3d5aa8';
   const hand = (p: P) => <circle cx={p[0]} cy={p[1]} r={34} fill={skin} stroke={INK} strokeWidth={7} />;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
@@ -128,6 +128,7 @@ export const Human: React.FC<HuProps> = ({x, y, s, f, kind, mood = 'soft', mouth
         {[-1, 1].map(d => <path key={d} d={mood === 'scared' ? `M${d * 28},-66 Q${d * 60},-92 ${d * 98},-66` : `M${d * 26},-54 Q${d * 60},-72 ${d * 98},-54`} fill="none" stroke={hair} strokeWidth={13} />)}
         <path d="M-10,36 Q0,54 14,38" fill="none" stroke={INK} strokeWidth={8} />
         {dadi && <g fill="none" stroke="#6b3a2a" strokeWidth={8}>{[-1, 1].map(d => <circle key={d} cx={d * 58} cy={0} r={46} />)}<path d="M-12,-4 q12,-10 24,0" /></g>}
+        {bumps > 0 && [[-90, 30], [70, -60], [100, 60], [-40, -100], [20, 90], [-110, -40]].slice(0, Math.ceil(bumps * 6)).map(([bx, by], i) => <g key={`bp${i}`}><circle cx={bx} cy={by} r={17} fill="#ff5a6a" stroke={INK} strokeWidth={4} /><circle cx={bx - 5} cy={by - 5} r={5} fill="#ffb0b8" stroke="none" /></g>)}
         {!cop && [-1, 1].map(d => <ellipse key={d} cx={d * 88} cy={54} rx={24} ry={14} fill="#ff8f7a" opacity={0.55} />)}
         {mouth === 'smile' && <path d="M-46,76 Q0,92 46,76 Q36,118 0,118 Q-36,118 -46,76 Z" fill="#fff" stroke={INK} strokeWidth={7} />}
         {mouth === 'flat' && <path d="M-34,94 Q0,84 34,94" fill="none" stroke={INK} strokeWidth={10} />}
