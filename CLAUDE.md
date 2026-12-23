@@ -55,7 +55,7 @@ Owner's orders: **no moral, motivation or lesson**, only fun stories (theft, tri
 - **Action on the spoken word:** in scene code `at(sc, 'डंक', 2)` = the frame the word is said; in the topic, sfx times take `"@word"`, `"@word:2"`, `"@word+0.3"` and an optional volume. New sfx: buzz, sting, wobble, pop, boing, click, stone, kick, flyaway, groan.
 - First 4 s need 2-3 different shots (hook, big reveal, joke). Rigs to reuse: `Roach`, `Wasp`, `Night` (`ZombieScenes.tsx`), `Snail` (`ZombieAnim.tsx`), `Monkey`, `Man` (`MonkeyScenes.tsx`).
 - **Description is back** (owner 2026-12-21, replaces "no description" in rule 8): `upload.description`, 2-3 natural lines + question + 3-4 hashtags. Never a list of tags in it (YouTube policy).
-- **Speaking speed 150-165 words/min** (owner 2026-12-23: "speech ki speed bahot jyada he"). Recent Shorts ran at ~200-210 wpm (tempo 1.06-1.08 + "fast" in the style line); cleaner_fish_en, our best avg viewed (~109%), ran at ~159 wpm. Write ~60-70 words for 25 s, leave `tempo` out, never put "fast" in `style`; `anim.py` prints the wpm and warns above 175.
+- **English speaking speed 150-165 words/min** (owner 2026-12-23: English "kuch samaj bhi nahi aa rha"; Hindi at ~200 wpm is fine, keep it). Recent Shorts ran at ~200-210 wpm (tempo 1.06-1.08 + "fast" in the style line); cleaner_fish_en, our best avg viewed (~109%), ran at ~159 wpm. Write ~60-70 words for 25 s, leave `tempo` out, never put "fast" in `style`; `anim.py` prints the wpm and warns above 175.
 - If Gemini reads the English instructions aloud, `align.hear` finds the real start by itself; check the printed length and transcribe before rendering.
 
 ## INSTAGRAM LESSONS (Hindi page @reali.tyscene, audit 2026-12-16; apply to both platforms)
