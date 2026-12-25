@@ -315,12 +315,14 @@ def do_long(topic, prep=False, frames=None, scale=None, sections=None):
             chapters.append({"time": _fmt_ts(0 if idx == 0 else sg["start"]), "start": round(sg["start"], 2), "name": cur_sec})
         d = {k: v for k, v in sc.items() if k not in ("hi", "sfx")}
         sc_sfx = _sfx_times(sc.get("sfx", []), sg) if sc.get("sfx") else []
-        prev_depth = scenes[-1]["depth"] if scenes else sc.get("depth", 0)
+        prev_depth = scenes[-1].get("depth") if scenes else sc.get("depth", 0)
+        prev_stop = scenes[-1].get("stop") if scenes else sc.get("stop")
         scenes.append(dict(
             d,
             start=round(sg["start"], 3),
             dur=round(sg["dur"], 3),
             prevDepth=prev_depth,
+            prevStop=prev_stop,
             words=sg["words"],
             sec=sec["name"],
             sfx=sc_sfx,
@@ -334,6 +336,7 @@ def do_long(topic, prep=False, frames=None, scale=None, sections=None):
         scenes=scenes,
         chapters=chapters,
         title=topic["title"],
+        route=topic.get("route"),
     )
     pfile = os.path.join(work, "props.json")
     json.dump(props, open(pfile, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

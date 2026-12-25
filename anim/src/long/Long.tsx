@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurre
 import {FONT, TITLE_FONT, fitSize} from '../parts/Text';
 import {INK} from '../parts/RaccoonRig';
 import {ALL_LONG_VISUALS, LongThumbArt} from './SeaScenes';
+import {AMAZON_VISUALS, AmazonThumb} from './AmazonScenes';
 
 // 16:9 long cartoon video composition (1920x1080, 30 fps).
 // Persistent overlays (label pill at top centre, depth meter on the right) are drawn by the composition,
@@ -43,6 +44,7 @@ export type LongProps = {
   scenes: LongScene[];
   chapters?: {time: string; start: number; name: string}[];
   title: string;
+  route?: string[];
 };
 
 export type LongThumbProps = {
@@ -59,7 +61,7 @@ export type LongVisualProps = {
   sc: LongScene;
 };
 
-export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = ALL_LONG_VISUALS;
+export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = {...ALL_LONG_VISUALS, ...AMAZON_VISUALS};
 
 // Placeholder shown until scene art is registered in LONG_VISUALS.
 const PlaceholderVisual: React.FC<LongVisualProps> = ({sc}) => (
@@ -71,7 +73,7 @@ const PlaceholderVisual: React.FC<LongVisualProps> = ({sc}) => (
   </AbsoluteFill>
 );
 
-export const Long: React.FC<LongProps> = ({scenes, voice, music, musicVol = 0.16, total}) => {
+export const Long: React.FC<LongProps> = ({scenes, voice, music, musicVol = 0.16, total, route}) => {
   const {fps} = useVideoConfig();
   const N = scenes.length;
   return (
@@ -84,7 +86,7 @@ export const Long: React.FC<LongProps> = ({scenes, voice, music, musicVol = 0.16
         const showMeter = s.meter !== false && !HIDE_METER_VISUALS.has(s.visual) && typeof s.depth === 'number';
         return (
           <Sequence key={i} from={from} durationInFrames={len}>
-            <LongSceneView i={i} n={N} s={s} len={len} fps={fps} showMeter={showMeter} />
+            <LongSceneView i={i} n={N} s={s} len={len} fps={fps} showMeter={showMeter} route={route} />
           </Sequence>
         );
       })}
@@ -127,7 +129,8 @@ const LongSceneView: React.FC<{
   len: number;
   fps: number;
   showMeter: boolean;
-}> = ({i, n, s, len, fps, showMeter}) => {
+  route?: string[];
+}> = ({i, n, s, len, fps, showMeter, route}) => {
   const f = useCurrentFrame();
   const xf = XF * fps;
   const kin = i === 0 ? 'cut' : s.in || 'fade';
@@ -171,6 +174,7 @@ const LongSceneView: React.FC<{
       )}
       {s.label && <LabelPill text={s.label} f={f} fps={fps} dur={len} first={i === 0} />}
       {showMeter && <DepthMeter depth={dispDepth} />}
+      {route && typeof s.stop === 'number' && <RouteBadge route={route} stop={s.stop} prev={typeof s.prevStop === 'number' ? s.prevStop : s.stop} f={f} fps={fps} />}
       {i === n - 1 && null}
     </AbsoluteFill>
   );
@@ -319,4 +323,29 @@ export const DepthMeter: React.FC<{depth: number}> = ({depth}) => {
 };
 
 // 1280x720 custom cartoon thumbnail (Peelu + huge anglerfish + glowing lure circled in red).
-export const LongThumb: React.FC<LongThumbProps> = (props) => <LongThumbArt {...props} />;
+export const LongThumb: React.FC<LongThumbProps> = (props) =>
+  props.visual === 'amz_thumb' ? <AmazonThumb {...props} /> : <LongThumbArt {...props} />;
+
+// Journey badge (bottom-right, inside the 16:9 safe area): the stops of the trip, current one lit.
+export const RouteBadge: React.FC<{route: string[]; stop: number; prev: number; f: number; fps: number}> = ({route, stop, prev, f, fps}) => {
+  const changed = prev !== stop;
+  const k = changed ? interpolate(f, [0.2 * fps, 0.8 * fps], [0, 1], cl) : 1;
+  const rowH = 44;
+  return (
+    <div style={{position: 'absolute', right: LSAFE_X, bottom: LSAFE_BOTTOM, width: 290, padding: '16px 18px', borderRadius: 26,
+      background: 'rgba(27,26,43,0.86)', border: '3px solid rgba(255,210,58,0.35)', boxShadow: '0 10px 28px rgba(0,0,0,0.5)', pointerEvents: 'none'}}>
+      {route.map((name, j) => {
+        const on = j === stop ? k : j === prev && changed ? 1 - k : 0;
+        const done = j < stop;
+        return (
+          <div key={j} style={{height: rowH, display: 'flex', alignItems: 'center', gap: 14}}>
+            <div style={{width: 22, height: 22, borderRadius: 11, flexShrink: 0, background: on > 0.5 ? '#ffd23a' : done ? '#7dffb0' : '#3a3f55',
+              border: '3px solid #1b1a2b', transform: `scale(${1 + on * 0.35})`}} />
+            <span style={{fontFamily: TITLE_FONT, fontWeight: 800, fontSize: 28, lineHeight: 1.2, whiteSpace: 'nowrap',
+              color: on > 0.5 ? '#ffd23a' : done ? '#cfeedd' : '#8d93a8'}}>{name}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
