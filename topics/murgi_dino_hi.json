@@ -1,0 +1,234 @@
+{
+ "slug": "murgi_dino_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-tts",
+    "max_gap": 0.3,
+    "style": "Read this Hindi script aloud like a playful, amazed Indian storyteller talking to a friend, full of energy:"
+   }
+  },
+  "tone": "funny",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.24,
+  "particles": "none"
+ },
+ "title": {
+  "hi": "क्या मुर्गी डायनासोर है",
+  "en": "Is a chicken a dinosaur"
+ },
+ "scenes": [
+  {
+   "hi": "ये मुर्गी असल में एक डायनासोर है!",
+   "en": "This hen is actually a dinosaur!",
+   "title": "Murgi = Dinosaur!",
+   "visual": "md_hook",
+   "intensity": 0.85,
+   "sfx": [
+    [
+     0.0,
+     "whoosh",
+     0.3
+    ],
+    [
+     "@डायनासोर",
+     "impact",
+     0.35
+    ]
+   ]
+  },
+  {
+   "hi": "ये कुड़कुड़ करती है, पर इसकी परछाई कहती है, रॉर!",
+   "en": "It clucks, but its shadow goes ROAR!",
+   "title": "Kud Kud... ROAR!",
+   "visual": "md_roar",
+   "sfx": [
+    [
+     "@कुड़",
+     "pop",
+     0.25
+    ],
+    [
+     "@रॉर",
+     "impact",
+     0.4
+    ],
+    [
+     "@रॉर",
+     "groan",
+     0.3
+    ],
+    [
+     "@रॉर+0.2",
+     "boing",
+     0.25
+    ]
+   ]
+  },
+  {
+   "hi": "साइंटिस्ट्स ने टी रेक्स की हड्डी से प्रोटीन निकाला। उसका सबसे क़रीबी मेल मिला, मुर्गी से!",
+   "en": "Scientists pulled protein out of a T. rex bone. Its closest match was the chicken!",
+   "title": "Haddi Ka Saboot!",
+   "visual": "md_bone",
+   "sfx": [
+    [
+     "@हड्डी",
+     "pop",
+     0.25
+    ],
+    [
+     "@मेल",
+     "click",
+     0.25
+    ],
+    [
+     "@मुर्गी",
+     "chime",
+     0.35
+    ]
+   ]
+  },
+  {
+   "hi": "अब इसके पैर देखो। वही पपड़ीदार खाल, वही तीन नुकीले पंजे, जो टी रेक्स के थे!",
+   "en": "Now look at its feet. The same scaly skin, the same three sharp claws that T. rex had!",
+   "title": "Paon Dekho!",
+   "visual": "md_feet",
+   "like": {
+    "at": "@पपड़ीदार",
+    "text": "Wow Laga? Like Karo!"
+   },
+   "sfx": [
+    [
+     "@वही",
+     "whoosh",
+     0.25
+    ],
+    [
+     "@पपड़ीदार",
+     "pop",
+     0.3
+    ],
+    [
+     "@पपड़ीदार+0.55",
+     "click",
+     0.3
+    ],
+    [
+     "@पंजे",
+     "ding",
+     0.25
+    ]
+   ]
+  },
+  {
+   "hi": "डायनासोर पूरे ख़त्म नहीं हुए। उनकी एक शाखा बच गई, जो आज चिड़िया बनकर उड़ रही है!",
+   "en": "Dinosaurs did not all die out. One branch survived, and today it flies around as birds!",
+   "title": "Aaj Bhi Zinda!",
+   "visual": "md_tree",
+   "sfx": [
+    [
+     "@ख़त्म",
+     "impact",
+     0.3
+    ],
+    [
+     "@शाखा",
+     "chime",
+     0.3
+    ],
+    [
+     "@चिड़िया",
+     "flyaway",
+     0.3
+    ]
+   ]
+  },
+  {
+   "hi": "तो अब बताओ, इसे मुर्गी बोलोगे, या डायनासोर? सच तो ये है:",
+   "en": "So tell me, will you call it a hen, or a dinosaur? The truth is:",
+   "title": "Aap Kya Bologe?",
+   "visual": "md_ask",
+   "sfx": [
+    [
+     "@मुर्गी",
+     "pop",
+     0.25
+    ],
+    [
+     "@डायनासोर",
+     "pop",
+     0.25
+    ]
+   ]
+  }
+ ],
+ "thumb": {
+  "title": "Murgi = Dinosaur!",
+  "sub": "",
+  "visual": "md_hook",
+  "mood": "day",
+  "scene": 0,
+  "f": 64,
+  "top": "Ye Murgi Asal Mein...",
+  "big": "DINOSAUR!",
+  "ring": [
+   680,
+   1150,
+   270
+  ],
+  "arrow": [
+   820,
+   890,
+   40
+  ]
+ },
+ "sources": [
+  "https://news.harvard.edu/gazette/story/2008/04/molecular-analysis-confirms-t-rexs-evolutionary-link-to-birds/",
+  "https://www.scientificamerican.com/article/t-rex-protein-sequenced-similar-to-chicken/",
+  "https://www.nhm.ac.uk/discover/how-dinosaurs-evolved-into-birds",
+  "https://theconversation.com/take-a-t-rex-and-a-chicken-and-youll-see-how-dinosaurs-shrank-survived-and-evolved-into-birds-29996"
+ ],
+ "upload": {
+  "titles": [
+   "Kya Murgi Dinosaur Hai? 🐔🦖",
+   "Murgi Aur T-Rex Ka Kya Rishta Hai? 🐔🦖",
+   "Dinosaur Abhi Bhi Zinda Hain? 🐔🦖"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#murgi",
+   "#dinosaur"
+  ],
+  "hashtags": [
+   "#jaanwarkeraaz",
+   "#trex",
+   "#facts",
+   "#animalfacts"
+  ],
+  "description": "Ye murgi asal mein ek dinosaur hai! 🐔🦖 Scientists ne T-Rex ki haddi ka protein dekha to sabse kareebi mel murgi se mila. Murgi ke paon par aaj bhi wahi papdidaar khaal aur teen nukeele panje hain.\n\nAap ise kya bologe: MURGI ya DINOSAUR? 👇\n\n#shorts #murgi #dinosaur #jaanwarkeraaz",
+  "tags": [
+   "kya murgi dinosaur hai",
+   "murgi dinosaur hai",
+   "murgi dinosaur",
+   "dinosaur murgi kaise bani",
+   "murgi aur t rex",
+   "chicken dinosaur",
+   "birds are dinosaurs",
+   "t rex chicken",
+   "dinosaur abhi bhi zinda hai",
+   "dinosaur facts hindi",
+   "jaanwar ke raaz",
+   "shorts"
+  ],
+  "location": "India",
+  "playlist": "Ghar Ke Jaanwar",
+  "pinned_comment": "Aap ise kya bologe: MURGI 🐔 ya DINOSAUR 🦖? 👇"
+ }
+}

@@ -15,12 +15,13 @@ const at = (sc: Scene, w: string, n = 1, fallback = 40) => { const h = sc.words.
 const back = Easing.out(Easing.back(1.8)), out3 = Easing.out(Easing.cubic), io = Easing.inOut(Easing.quad);
 const shake = (f: number, t: number, a = 16, d = 12) => f >= t && f < t + d ? Math.sin((f - t) * 2.5) * a * (1 - (f - t) / d) : 0;
 const Cam: React.FC<{x?: number; y?: number; z?: number; cx?: number; cy?: number; children: React.ReactNode}> = ({x = 0, y = 0, z = 1, cx = 540, cy = 1100, children}) => <g transform={`translate(${cx + x} ${cy + y}) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>;
-const SKIN = '#c9d48a', SKIN_LO = '#9aa860', NEW = '#8f8a6a';
+const SKIN = '#c9d48a', SKIN_C = SKIN, SKIN_LO = '#9aa860', NEW = '#8f8a6a';
 
 // ---------- house lizard, seen from above, facing up; about 420 long with the tail ----------
-type GProps = {x: number; y: number; s: number; f: number; r?: number; tail?: number; newTail?: number; mood?: Mood | 'happy'; walk?: number; look?: P; stub?: boolean};
-export const Gecko: React.FC<GProps> = ({x, y, s, f, r = 0, tail = 1, newTail = 0, mood = 'soft', walk, look = [0, -0.6], stub}) => {
-  const w = walk === undefined ? 0 : Math.sin(walk), br = Math.sin(f * 0.15) * 3;
+type GProps = {x: number; y: number; s: number; f: number; r?: number; tail?: number; newTail?: number; mood?: Mood | 'happy'; walk?: number; look?: P; stub?: boolean; belly?: boolean; sw?: number};
+// belly: seen from below (pale, no spots); sw: tail swing -1..1 (added for chhipkali_gire_hi)
+export const Gecko: React.FC<GProps> = ({x, y, s, f, r = 0, tail = 1, newTail = 0, mood = 'soft', walk, look = [0, -0.6], stub, belly, sw}) => {
+  const SKIN = belly ? '#eef0c4' : SKIN_C, w = sw !== undefined ? sw : walk === undefined ? 0 : Math.sin(walk), br = Math.sin(f * 0.15) * 3;
   const leg = (sx: number, sy: number, d: 1 | -1, ph: number) => { const k = walk === undefined ? 0 : Math.sin(walk + ph) * 22; return <g><path d={`M${d * 30},${sy} Q${d * 80},${sy - 10 + k} ${d * 92},${sy - 50 + k}`} fill="none" stroke={INK} strokeWidth={30} strokeLinecap="round" /><path d={`M${d * 30},${sy} Q${d * 80},${sy - 10 + k} ${d * 92},${sy - 50 + k}`} fill="none" stroke={SKIN} strokeWidth={18} strokeLinecap="round" />{[-1, 0, 1].map(i => <circle key={i} cx={d * 92 + i * 16} cy={sy - 62 + k - Math.abs(i) * 4} r={9} fill={SKIN} stroke={INK} strokeWidth={4} />)}</g>; };
   const tl = (len: number, c: string) => <g><path d={`M0,70 C${10 + w * 20},${70 + len * 0.4} ${-30 - w * 30},${70 + len * 0.7} ${w * 20},${70 + len}`} fill="none" stroke={INK} strokeWidth={38} strokeLinecap="round" /><path d={`M0,70 C${10 + w * 20},${70 + len * 0.4} ${-30 - w * 30},${70 + len * 0.7} ${w * 20},${70 + len}`} fill="none" stroke={c} strokeWidth={24} strokeLinecap="round" /></g>;
   return (
@@ -29,7 +30,7 @@ export const Gecko: React.FC<GProps> = ({x, y, s, f, r = 0, tail = 1, newTail = 
       {newTail > 0.02 && tl(220 * 0.7 * newTail, NEW)}
       {leg(0, 40, -1, 0)}{leg(0, 40, 1, Math.PI)}{leg(0, -40, -1, Math.PI)}{leg(0, -40, 1, 0)}
       <path d={`M0,-70 C44,-70 52,-20 48,${20 + br} C44,60 24,84 0,86 C-24,84 -44,60 -48,${20 + br} C-52,-20 -44,-70 0,-70 Z`} fill={SKIN} stroke={INK} strokeWidth={7} />
-      {[[-14, -20], [16, 4], [-10, 34], [12, 52]].map(([a, b], i) => <circle key={i} cx={a} cy={b} r={7} fill={SKIN_LO} />)}
+      {!belly && [[-14, -20], [16, 4], [-10, 34], [12, 52]].map(([a, b], i) => <circle key={i} cx={a} cy={b} r={7} fill={SKIN_LO} />)}
       {stub && <ellipse cx={0} cy={84} rx={14} ry={8} fill="#e8a8a0" stroke={INK} strokeWidth={5} />}
       <path d="M0,-150 C36,-150 58,-120 56,-92 C54,-70 32,-60 0,-60 C-32,-60 -54,-70 -56,-92 C-58,-120 -36,-150 0,-150 Z" fill={SKIN} stroke={INK} strokeWidth={7} />
       {([-1, 1] as const).map(d => mood === 'happy' ? <path key={d} d={`M${d * 40 - 14},-104 q14,-16 28,0`} fill="none" stroke={INK} strokeWidth={6} /> : <Eye key={d} x={d * 40} y={-104} r={20} side={d} mood={mood as Mood} look={look} iris="#c08a1a" lid={SKIN} line={INK} />)}
