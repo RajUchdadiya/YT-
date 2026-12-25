@@ -11,15 +11,15 @@ import {Human, INK, Rays, Txt, Dust, Zzz} from './RaccoonRig';
 // Myth origin kept soft ("kehte hain"): one popular explanation is that at night, cats' shining eyes startled the bullocks
 // pulling carts, so travellers stopped. Black cats are just going about their business (here: a mouse).
 type V = {f: number; dur: number; sc: Scene; fps: number};
-const OFF = (sc: Scene) => (sc.start > 0 ? 0.25 : 0);
-const at = (sc: Scene, w: string, n = 1, fallback = 40) => { const h = sc.words.filter(x => x[0].includes(w))[n - 1]; return h ? Math.max(0, Math.round((h[1] - sc.start + OFF(sc)) * 30)) : fallback; };
+export const OFF = (sc: Scene) => (sc.start > 0 ? 0.25 : 0);
+export const at = (sc: Scene, w: string, n = 1, fallback = 40) => { const h = sc.words.filter(x => x[0].includes(w))[n - 1]; return h ? Math.max(0, Math.round((h[1] - sc.start + OFF(sc)) * 30)) : fallback; };
 // mouth open on this frame? (only while a word of this scene is being spoken; flaps ~5 times a second)
-const talk = (sc: Scene, f: number) => { const t = sc.start + f / 30 - OFF(sc); const w = sc.words.find(x => t >= x[1] - 0.02 && t <= x[2] + 0.02); return w ? (Math.floor(f / 3) % 2 === 0 ? 1 : 0.35) : 0; };
-const back = Easing.out(Easing.back(1.8)), out3 = Easing.out(Easing.cubic);
-const shake = (f: number, t: number, a = 16, d = 12) => f >= t && f < t + d ? Math.sin((f - t) * 2.5) * a * (1 - (f - t) / d) : 0;
-const Cam: React.FC<{x?: number; y?: number; z?: number; cx?: number; cy?: number; children: React.ReactNode}> = ({x = 0, y = 0, z = 1, cx = 540, cy = 1200, children}) => <g transform={`translate(${cx + x} ${cy + y}) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>;
-const useId = () => React.useId().replace(/:/g, '');
-const dMouth = (o: number): 'shock' | 'flat' | 'smile' => (o > 0.6 ? 'shock' : 'flat');
+export const talk = (sc: Scene, f: number) => { const t = sc.start + f / 30 - OFF(sc); const w = sc.words.find(x => t >= x[1] - 0.02 && t <= x[2] + 0.02); return w ? (Math.floor(f / 3) % 2 === 0 ? 1 : 0.35) : 0; };
+export const back = Easing.out(Easing.back(1.8)), out3 = Easing.out(Easing.cubic);
+export const shake = (f: number, t: number, a = 16, d = 12) => f >= t && f < t + d ? Math.sin((f - t) * 2.5) * a * (1 - (f - t) / d) : 0;
+export const Cam: React.FC<{x?: number; y?: number; z?: number; cx?: number; cy?: number; children: React.ReactNode}> = ({x = 0, y = 0, z = 1, cx = 540, cy = 1200, children}) => <g transform={`translate(${cx + x} ${cy + y}) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>;
+export const useId = () => React.useId().replace(/:/g, '');
+export const dMouth = (o: number): 'shock' | 'flat' | 'smile' => (o > 0.6 ? 'shock' : 'flat');
 
 // ---------- Professor Ullu: front view, round glasses, about 480 high, origin between the feet ----------
 type UProps = {x: number; y: number; s: number; f: number; talk?: number; mood?: Mood | 'closed' | 'happy'; look?: P; lw?: number; rw?: number; cap?: boolean;
@@ -133,7 +133,7 @@ const Cart: React.FC<{x: number; y: number; s: number; f: number; roll?: number}
 );
 
 // ---------- sets ----------
-const Gali: React.FC<{f: number; dx?: number; wall?: boolean; children?: React.ReactNode}> = ({f, dx = 0, wall = true, children}) => {
+export const Gali: React.FC<{f: number; dx?: number; wall?: boolean; children?: React.ReactNode}> = ({f, dx = 0, wall = true, children}) => {
   const u = useId();
   return (
     <g>
@@ -157,22 +157,22 @@ const Gali: React.FC<{f: number; dx?: number; wall?: boolean; children?: React.R
 };
 // the cat's path: a red dashed line ("rasta kaat diya")
 const Trail: React.FC<{x0: number; x1: number; y: number; k?: number}> = ({x0, x1, y, k = 1}) => k <= 0 ? null : <path d={`M${x0},${y} H${lerp(x0, x1, Math.min(1, k))}`} stroke="#ff3b4e" strokeWidth={14} strokeDasharray="34 26" strokeLinecap="round" opacity={0.85} />;
-const Bang: React.FC<{x: number; y: number; k: number; s?: number; c?: string; text?: string}> = ({x, y, k, s = 1, c = '#ff3b4e', text = '!'}) => k <= 0 ? null : <g transform={`translate(${x} ${y}) scale(${s * Math.min(1, k)}) rotate(${Math.sin(k * 8) * 6})`}><Txt x={0} y={0} s={130} fill={c} line={INK} lw={0.14}>{text}</Txt></g>;
-const Stamp: React.FC<{x: number; y: number; k: number; text: string; c?: string; r?: number; s?: number}> = ({x, y, k, text, c = '#ff3b4e', r = -10, s = 1}) => k <= 0 ? null : (
+export const Bang: React.FC<{x: number; y: number; k: number; s?: number; c?: string; text?: string}> = ({x, y, k, s = 1, c = '#ff3b4e', text = '!'}) => k <= 0 ? null : <g transform={`translate(${x} ${y}) scale(${s * Math.min(1, k)}) rotate(${Math.sin(k * 8) * 6})`}><Txt x={0} y={0} s={130} fill={c} line={INK} lw={0.14}>{text}</Txt></g>;
+export const Stamp: React.FC<{x: number; y: number; k: number; text: string; c?: string; r?: number; s?: number}> = ({x, y, k, text, c = '#ff3b4e', r = -10, s = 1}) => k <= 0 ? null : (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s * lerp(1.6, 1, Math.min(1, k))})`} opacity={Math.min(1, k * 2)}>
     <rect x={-text.length * 34 - 30} y={-80} width={text.length * 68 + 60} height={120} rx={20} fill="#fff" stroke={c} strokeWidth={14} />
     <Txt x={0} y={14} s={96} fill={c}>{text}</Txt>
   </g>
 );
-const Tag: React.FC<{x: number; y: number; k: number; text: string; c?: string}> = ({x, y, k, text, c = '#3f7fff'}) => k <= 0 ? null : (
+export const Tag: React.FC<{x: number; y: number; k: number; text: string; c?: string}> = ({x, y, k, text, c = '#3f7fff'}) => k <= 0 ? null : (
   <g transform={`translate(${x} ${y}) scale(${Math.min(1, k)})`}><rect x={-text.length * 19 - 26} y={-50} width={text.length * 38 + 52} height={72} rx={36} fill={c} stroke={INK} strokeWidth={7} /><Txt x={0} y={4} s={52} fill="#fff">{text}</Txt></g>
 );
-const Board: React.FC<{x: number; y: number; w: number; h: number; children?: React.ReactNode}> = ({x, y, w, h, children}) => (
+export const Board: React.FC<{x: number; y: number; w: number; h: number; children?: React.ReactNode}> = ({x, y, w, h, children}) => (
   <g transform={`translate(${x} ${y})`}><rect x={-w / 2 - 20} y={-20} width={w + 40} height={h + 40} rx={16} fill="#a8642c" stroke={INK} strokeWidth={9} /><rect x={-w / 2} y={0} width={w} height={h} rx={8} fill="#2f5a46" stroke={INK} strokeWidth={6} />
     <path d={`M${-w / 2 + 30},${h - 30} q60,-10 120,0`} stroke="#fff" strokeWidth={5} opacity={0.2} fill="none" />{children}</g>
 );
-const chalk = {stroke: '#fffdf2', strokeWidth: 10, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
-const Bubble: React.FC<{x: number; y: number; r: number; k: number; tail: P; children?: React.ReactNode; id: string}> = ({x, y, r, k, tail, children, id}) => k <= 0 ? null : (
+export const chalk = {stroke: '#fffdf2', strokeWidth: 10, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
+export const Bubble: React.FC<{x: number; y: number; r: number; k: number; tail: P; children?: React.ReactNode; id: string}> = ({x, y, r, k, tail, children, id}) => k <= 0 ? null : (
   <g transform={`translate(${x} ${y}) scale(${Math.min(1, k)})`}>
     <clipPath id={id}><circle r={r} /></clipPath>
     {[0.35, 0.6].map((q, i) => <circle key={i} cx={tail[0] * q} cy={tail[1] * q} r={22 - i * 8} fill="#fff" stroke={INK} strokeWidth={6} />)}
