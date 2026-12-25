@@ -1,0 +1,382 @@
+{
+  "slug": "ice_age_hi",
+  "lang": "hi",
+  "format": "long",
+  "title": "Ice Age Ke Daitya",
+  "_note": "Fourth LONG video (16:9 cartoon), Hindi channel, 'Peelu Ka Safar' series, SEQUEL to dinosaur_hi: Peelu's time machine goes from 66 million to ~20,000 years ago. Family audience, Studio: Made for Kids = NO. Voice in ONE Gemini request. stop = route badge (0 Mammoth, 1 Sabertooth, 2 Ajeeb Daitya, 3 Bharat, 4 Aaj Ki Duniya). Facts web-checked 2026-12-25 (see sources). Build plan: plans/ice_age_plan.md. SCRIPT ONLY: scene code (IceScenes.tsx) not written yet.",
+  "route": [
+    "Mammoth",
+    "Sabertooth",
+    "Ajeeb Daitya",
+    "Bharat",
+    "Aaj Ki Duniya"
+  ],
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.55,
+        "style": "Read the following Hindi script aloud as a warm, curious Indian male storyteller narrating a cartoon time-travel adventure about Ice Age animals for the whole family on YouTube: full of wonder, friendly and conversational, a little playful on the funny lines, smooth continuous flow with only short natural pauses. Speak only the script."
+      }
+    },
+    "music": "wonder",
+    "gap": 0.7,
+    "captions": "none"
+  },
+  "voice_parts": [
+    [0, 1, 2, 3, 4, 5, 6, 7]
+  ],
+  "sections": [
+    {
+      "name": "Hook",
+      "scenes": [
+        {
+          "visual": "ice_hook",
+          "label": "Pyramid Aur Mammoth!",
+          "stop": 0,
+          "hi": "जब मिस्र में पिरामिड बन चुके थे, तब भी धरती पर ये बालों वाले हाथी ज़िंदा घूम रहे थे। इन्हें कहते हैं मैमथ।",
+          "sfx": [["@मैमथ", "impact"]]
+        },
+        {
+          "visual": "ice_back",
+          "label": "Wapas Aayenge?",
+          "hi": "और हैरानी की बात ये है, कि आज कुछ वैज्ञानिक इन्हें वापस लाने की कोशिश कर रहे हैं।"
+        },
+        {
+          "visual": "ice_peelu",
+          "label": "Peelu Phir Se!",
+          "hi": "याद है पीलू की टाइम मशीन? पिछली बार हमने डायनासोर देखे थे। इस बार हम चलेंगे बर्फ़ के ज़माने में, यानी आइस एज।"
+        },
+        {
+          "visual": "ice_route",
+          "label": "5 Padaav",
+          "hi": "सफ़र में पाँच पड़ाव हैं। मैमथ, तलवार जैसे दाँत वाली बिल्ली, अजीब दैत्य, भारत का महा हाथी, और आखिर में आज की दुनिया।"
+        }
+      ]
+    },
+    {
+      "name": "Barf Ki Duniya",
+      "scenes": [
+        {
+          "visual": "ice_clock",
+          "label": "20,000 Saal Pehle",
+          "hi": "पीलू की घड़ी घूमती है। डायनासोर तो छह करोड़ साल पहले चले गए थे। अब हम पहुँचे हैं सिर्फ़ बीस हज़ार साल पहले।",
+          "sfx": [["@घूमती", "rewind"]]
+        },
+        {
+          "visual": "ice_shrew",
+          "label": "Chhote Se Daitya",
+          "hi": "डायनासोर के जाने के बाद, बिलों में छुपे छोटे-छोटे जानवरों का ज़माना आया। धीरे-धीरे इनमें से कुछ बन गए पहाड़ जैसे दैत्य।"
+        },
+        {
+          "visual": "ice_sheet",
+          "label": "3 KM Moti Barf",
+          "hi": "और बाहर देखो! धरती का बड़ा हिस्सा बर्फ़ से ढका है। कई जगह बर्फ़ की चादर तीन किलोमीटर तक मोटी है।",
+          "sfx": [["@देखो", "whoosh"]]
+        },
+        {
+          "visual": "ice_sea",
+          "label": "Samundar Neeche!",
+          "hi": "इतना पानी बर्फ़ बन गया, कि समुद्र आज से करीब एक सौ बीस मीटर नीचे चला गया।"
+        },
+        {
+          "visual": "ice_bridge",
+          "label": "Paidal Raasta",
+          "hi": "इसीलिए एशिया और अमेरिका के बीच ज़मीन का रास्ता खुल गया, और जानवर, और इंसान भी, पैदल एक महाद्वीप से दूसरे में चले गए।"
+        }
+      ]
+    },
+    {
+      "name": "Mammoth",
+      "scenes": [
+        {
+          "visual": "ice_herd",
+          "label": "Mammoth Ka Jhund",
+          "stop": 0,
+          "hi": "और ये रहा पहला पड़ाव। बर्फ़ीले घास के मैदान में मैमथ का पूरा झुंड।",
+          "sfx": [["@झुंड", "stone"]]
+        },
+        {
+          "visual": "ice_size",
+          "label": "Haathi Jitna!",
+          "stop": 0,
+          "hi": "एक मैमथ आज के हाथी जितना बड़ा था, कंधे तक करीब तीन मीटर ऊँचा, और छह टन तक भारी।"
+        },
+        {
+          "visual": "ice_tusks",
+          "label": "4 Meter Daant!",
+          "stop": 0,
+          "hi": "और इसके दाँत देखो! घुमावदार, और चार मीटर तक लंबे। यानी एक कार जितने लंबे दाँत।"
+        },
+        {
+          "visual": "ice_coat",
+          "label": "Jacket Pehna Haathi",
+          "stop": 0,
+          "hi": "ठंड से बचने के लिए इसने जैसे जैकेट पहन रखी थी। मोटे लंबे बाल, खाल के नीचे चर्बी की मोटी परत, और कान छोटे छोटे, ताकि गर्मी बाहर ना निकले।"
+        },
+        {
+          "visual": "ice_snow",
+          "label": "Barf Hatao!",
+          "stop": 0,
+          "hi": "खाने के लिए ये अपने दाँत और सूँड़ से बर्फ़ हटाता, और नीचे छुपी घास ढूँढ लेता।",
+          "sfx": [["@हटाता", "crunch"]]
+        },
+        {
+          "visual": "ice_lyuba",
+          "label": "Lyuba",
+          "stop": 0,
+          "hi": "सन दो हज़ार सात में साइबेरिया की बर्फ़ में एक चरवाहे को मैमथ का एक बच्चा मिला। चालीस हज़ार साल पुराना, फिर भी बिल्कुल सही सलामत। उसका नाम रखा गया ल्यूबा।",
+          "sfx": [["@ल्यूबा", "chime"]]
+        }
+      ]
+    },
+    {
+      "name": "Sabertooth",
+      "scenes": [
+        {
+          "visual": "ice_saber",
+          "label": "Sabertooth!",
+          "stop": 1,
+          "hi": "दूसरा पड़ाव, अमेरिका। झाड़ियों में कुछ छुपा है। अरे, ये तो है सेबरटूथ, तलवार जैसे दाँत वाली बड़ी बिल्ली।",
+          "sfx": [["@सेबरटूथ", "sting"]]
+        },
+        {
+          "visual": "ice_fangs",
+          "label": "Pencil Jitne Daant",
+          "stop": 1,
+          "hi": "इसके ऊपर के दो दाँत एक पेंसिल जितने लंबे थे, करीब अठारह सेंटीमीटर।"
+        },
+        {
+          "visual": "ice_gape",
+          "label": "120° Munh!",
+          "stop": 1,
+          "hi": "और इतने बड़े दाँत इस्तेमाल करने के लिए ये अपना मुँह एक सौ बीस डिग्री तक खोल लेता था। आज का शेर तो बस आधा ही खोल पाता है।",
+          "sfx": [["@डिग्री", "creak"]]
+        },
+        {
+          "visual": "ice_nottiger",
+          "label": "Tiger Nahi!",
+          "stop": 1,
+          "hi": "लोग इसे सेबरटूथ टाइगर कहते हैं। लेकिन मज़े की बात, ये टाइगर था ही नहीं! ये बिल्लियों के एक अलग परिवार से था, जो अब पूरा खत्म हो चुका है।",
+          "sfx": [["@नहीं", "buzz"]]
+        },
+        {
+          "visual": "ice_hunt",
+          "label": "Shikaar Ka Tareeka",
+          "stop": 1,
+          "hi": "ये तेज़ दौड़ता नहीं था। छुपकर इंतज़ार करता, फिर अपने ताकतवर अगले पैरों से बड़े जानवर को दबोच लेता।",
+          "sfx": [["@दबोच", "kick"]]
+        },
+        {
+          "visual": "ice_tar",
+          "label": "Chipchipa Gaddha",
+          "stop": 1,
+          "hi": "अमेरिका में एक जगह है, जहाँ ज़मीन से चिपचिपा तारकोल निकलता है। वहाँ से सेबरटूथ की हज़ारों हड्डियाँ मिली हैं। जो इसमें फँसा, वो फिर निकल नहीं पाया।"
+        }
+      ]
+    },
+    {
+      "name": "Ajeeb Daitya",
+      "scenes": [
+        {
+          "visual": "ice_sloth",
+          "label": "Daitya Sloth!",
+          "stop": 2,
+          "hi": "तीसरा पड़ाव, दक्षिण अमेरिका। और ये जो पेड़ जितना बड़ा जानवर पत्तियाँ खा रहा है, ये है स्लॉथ।",
+          "sfx": [["@स्लॉथ", "stone"]]
+        },
+        {
+          "visual": "ice_slothnow",
+          "label": "Aaj Ka Sloth",
+          "stop": 2,
+          "hi": "जी हाँ, वही स्लॉथ जो आज पेड़ से उल्टा लटक कर दिन भर सोता है। लेकिन उस ज़माने का स्लॉथ एक हाथी जितना भारी था, करीब चार टन।",
+          "sfx": [["@सोता", "snore"]]
+        },
+        {
+          "visual": "ice_glypto",
+          "label": "Car Jitna Kachhua?",
+          "stop": 2,
+          "hi": "और इसके पास देखो, ये चलती फिरती कार क्या है? ये है ग्लिप्टोडॉन, एक कार जितना बड़ा आर्माडिलो, जिसकी पीठ पर पत्थर जैसा कवच था।"
+        },
+        {
+          "visual": "ice_shelter",
+          "label": "Kavach Ka Ghar?",
+          "stop": 2,
+          "hi": "कहते हैं, उस ज़माने के इंसान कभी कभी इसके खाली कवच को छत बना कर उसके नीचे बैठ जाते थे।"
+        },
+        {
+          "visual": "ice_rhino",
+          "label": "Baalon Wala Gainda",
+          "stop": 2,
+          "hi": "और यूरोप की बर्फ़ में घूमता था बालों वाला गैंडा, जिसका आगे का सींग करीब एक मीटर लंबा था।",
+          "sfx": [["@गैंडा", "impact"]]
+        }
+      ]
+    },
+    {
+      "name": "Bharat Ka Maha Haathi",
+      "scenes": [
+        {
+          "visual": "ice_india",
+          "label": "Bharat Chalo!",
+          "stop": 3,
+          "hi": "अब चौथा पड़ाव, अपना भारत! भारत में मैमथ नहीं थे, क्योंकि यहाँ इतनी ठंड नहीं थी। लेकिन यहाँ था कुछ और भी बड़ा।"
+        },
+        {
+          "visual": "ice_narmada",
+          "label": "Narmada Ka Haathi",
+          "stop": 3,
+          "hi": "नर्मदा नदी के किनारे घूमता था एक महा हाथी। वैज्ञानिक इसे नाम देते हैं, नर्मदा का हाथी।",
+          "sfx": [["@हाथी", "stone"]]
+        },
+        {
+          "visual": "ice_scale",
+          "label": "4 Haathi Jitna?",
+          "stop": 3,
+          "hi": "एक अंदाज़ा कहता है कि ये शायद बीस टन से भी भारी था। यानी आज के तीन चार हाथियों जितना। अगर ये सच है, तो ये धरती पर चलने वाला अब तक का सबसे बड़ा स्तनधारी जानवर हो सकता है।"
+        },
+        {
+          "visual": "ice_bone",
+          "label": "Sirf Ek Haddi",
+          "stop": 3,
+          "hi": "लेकिन ये अंदाज़ा ज़्यादातर एक टूटी हुई जाँघ की हड्डी से लगाया गया है। इसलिए पक्का कोई नहीं कह सकता।"
+        },
+        {
+          "visual": "ice_valley",
+          "label": "Narmada Ki Haddiyan",
+          "stop": 3,
+          "hi": "नर्मदा और गोदावरी की घाटियों में आज भी इसके जीवाश्म मिलते हैं। यानी ये दैत्य हमारे ही देश में रहता था।"
+        }
+      ]
+    },
+    {
+      "name": "Kaise Khatam Hue?",
+      "scenes": [
+        {
+          "visual": "ice_melt",
+          "label": "Barf Pighli",
+          "hi": "फिर करीब बारह हज़ार साल पहले, धरती गर्म होने लगी, और बर्फ़ पिघलने लगी।",
+          "sfx": [["@पिघलने", "wobble"]]
+        },
+        {
+          "visual": "ice_grass",
+          "label": "Ghaas Gayab",
+          "hi": "मैमथ जिस घास के मैदान में रहते थे, वहाँ अब जंगल और दलदल उगने लगे। खाना कम होने लगा।"
+        },
+        {
+          "visual": "ice_humans",
+          "label": "Insaan Aaye",
+          "hi": "और उसी समय इंसान हर जगह फैल गए, भाले लेकर बड़े जानवरों का शिकार करने लगे।"
+        },
+        {
+          "visual": "ice_debate",
+          "label": "Garmi Ya Insaan?",
+          "hi": "तो दोषी कौन, गर्मी या इंसान? वैज्ञानिक आज भी बहस करते हैं। ज़्यादातर मानते हैं, शायद दोनों।",
+          "sfx": [["@दोनों", "gavel"]]
+        },
+        {
+          "visual": "ice_island",
+          "label": "Aakhri Mammoth",
+          "hi": "लेकिन कुछ मैमथ एक दूर के बर्फ़ीले टापू पर बच गए, जहाँ कोई इंसान नहीं पहुँचा। वहाँ वो हज़ारों साल और जिए।"
+        },
+        {
+          "visual": "ice_pyramid",
+          "label": "Pyramid Ke Baad Bhi!",
+          "hi": "यही थे वो आखिरी मैमथ, जो करीब चार हज़ार साल पहले तक ज़िंदा थे, जब मिस्र के पिरामिड बन चुके थे।",
+          "sfx": [["@पिरामिड", "chime"]]
+        }
+      ]
+    },
+    {
+      "name": "Aaj Ki Duniya",
+      "scenes": [
+        {
+          "visual": "ice_today",
+          "label": "Aaj Ki Duniya",
+          "stop": 4,
+          "hi": "पीलू वापस आज की दुनिया में आता है। तो क्या ये सारे दैत्य पूरी तरह गायब हो गए?",
+          "sfx": [["@आज", "whoosh"]]
+        },
+        {
+          "visual": "ice_cousins",
+          "label": "Rishtedaar Zinda!",
+          "stop": 4,
+          "hi": "नहीं! मैमथ का सबसे करीबी रिश्तेदार है आज का एशियाई हाथी, यानी हमारा अपना हाथी। और स्लॉथ और आर्माडिलो आज भी छोटे रूप में ज़िंदा हैं।"
+        },
+        {
+          "visual": "ice_mouse",
+          "label": "Baalon Wala Chooha!",
+          "stop": 4,
+          "hi": "और अब वो बात, जो शुरुआत में कही थी। एक कंपनी ने मैमथ के जीन से लंबे घने बालों वाले चूहे बना दिए हैं।",
+          "sfx": [["@चूहे", "pop"]]
+        },
+        {
+          "visual": "ice_lab",
+          "label": "Mammoth Wapas?",
+          "stop": 4,
+          "hi": "उनका सपना है, हाथी की माँ से मैमथ जैसा बच्चा पैदा करवाना। वो कहते हैं, आने वाले कुछ सालों में। लेकिन ये अभी पक्का नहीं है।"
+        },
+        {
+          "visual": "ice_end",
+          "label": "Haan Ya Na?",
+          "stop": 4,
+          "hi": "तो आप क्या चाहते हो, मैमथ फिर से धरती पर घूमे, हाँ या ना? कमेंट में बताइए।"
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "visual": "ice_thumb",
+    "top": "Pyramid Ke Zamane Mein",
+    "big": "MAMMOTH?",
+    "note": "1280x720. Huge woolly mammoth on the right, tusks curving, snow on its fur, standing beside a small Egyptian pyramid; small Peelu (time machine) on the left, kid peeking out; sabertooth peeking from a snow bank at the bottom; blue-white sky. Bright, no gore."
+  },
+  "sources": [
+    "https://www.smithsonianmag.com/smart-news/last-wooly-mammoths-died-isolated-and-alone-180955208/",
+    "https://www.guinnessworldrecords.com/world-records/last-population-of-woolly-mammoths",
+    "https://www.sciencenews.org/article/last-woolly-mammoths-species-extinct",
+    "https://en.wikipedia.org/wiki/Lyuba_(mammoth)",
+    "https://www.nhm.ac.uk/discover/news/2014/may/emotional-welcome-beautiful-mammoth-lyuba.html",
+    "https://en.wikipedia.org/wiki/Palaeoloxodon_namadicus",
+    "https://www.nationalgeographic.com/science/article/the-largest-beasts-to-walk-the-earth",
+    "https://www.wikipedia.org/wiki/Smilodon",
+    "https://hoopermuseum.earthsci.carleton.ca/sabretooth/SWORD.HTM",
+    "https://ielc.libguides.com/sdzg/factsheets/extinctsaber-toothedcat/characteristics",
+    "https://www.discoverwildlife.com/animal-facts/mammals/prehistoric-life/prehistoric-giant-ground-sloths",
+    "https://www.iflscience.com/plants-and-animals/extinct-gigantic-armadillos-could-grow-size-cars/",
+    "https://www.bloomberg.com/news/articles/2025-03-04/startup-trying-to-un-extinct-prehistoric-mammoth-creates-woolly-mouse"
+  ],
+  "upload": {
+    "titles": [
+      "Ice Age Ke Daitya: Mammoth Kaise Khatam Hue?",
+      "Dinosaur Ke Baad Dharti Par Kaun Aaya? Peelu Ka Ice Age Safar",
+      "Kya Mammoth Wapas Aayega? Ice Age Ka Rahasya"
+    ],
+    "description": "Peelu ki time machine phir chali, is baar 20,000 saal peeche, barf ke zamane mein: car jitne lambe daant wala mammoth, 120 degree munh kholne wali sabertooth billi, haathi jitna bhaari sloth, car jitna armadillo, aur Narmada ka maha haathi. Aur aakhir mein: kya mammoth sach mein wapas aa sakta hai?\n\nAap kya chahte ho, mammoth phir se dharti par ghoome? Haan ya Na? Comment mein bataiye.\n\n#iceage #mammoth #jaanwarkeraaz #peelukasafar",
+    "tags": [
+      "ice age",
+      "ice age hindi",
+      "mammoth kaise khatam hue",
+      "mammoth hathi",
+      "woolly mammoth",
+      "sabertooth tiger",
+      "sabertooth",
+      "giant sloth",
+      "glyptodon",
+      "narmada hathi",
+      "palaeoloxodon namadicus",
+      "dinosaur ke baad kaun aaya",
+      "ice age ke janwar",
+      "mammoth wapas aayega",
+      "peelu ka safar",
+      "jaanwar ke raaz"
+    ],
+    "playlist": "Peelu Ka Safar",
+    "location": "Narmada Valley, Madhya Pradesh",
+    "category": "Education",
+    "made_for_kids": "No (family video for everyone; Yes would turn off comments and notifications)",
+    "pinned_comment": "Mammoth phir se dharti par ghoome? HAAN 🦣 ya NA ❌? 👇",
+    "chapters_note": "Add chapter timestamps (start of each section) at the top of the description after the render."
+  }
+}
