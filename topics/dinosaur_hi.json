@@ -1,0 +1,417 @@
+{
+  "slug": "dinosaur_hi",
+  "lang": "hi",
+  "format": "long",
+  "title": "Dinosaur Kaise Khatam Hue",
+  "_note": "Third LONG video (16:9 cartoon), Hindi channel, 'Peelu Ka Safar' series: this time Peelu is a TIME machine (no place, a trip through time). Family audience (kids + parents), Studio: Made for Kids = NO. Voice in ONE Gemini request (owner 2026-12-25: as few voice requests as possible). stop = route badge (0 Pehle Dinosaur, 1 Lambi Gardan, 2 T-Rex, 3 Bharat, 4 Aaj Ki Duniya). Facts web-checked 2026-12-25 (see sources).",
+  "route": [
+    "Pehle Dinosaur",
+    "Lambi Gardan",
+    "T-Rex",
+    "Bharat",
+    "Aaj Ki Duniya"
+  ],
+  "style": {
+    "voice": {
+      "hi": {
+        "engine": "gemini",
+        "voice": "Algenib",
+        "max_gap": 0.55,
+        "style": "Read the following Hindi script aloud as a warm, curious Indian male storyteller narrating a cartoon time-travel adventure about dinosaurs for the whole family on YouTube: full of wonder, friendly and conversational, a little playful on the funny lines, smooth continuous flow with only short natural pauses. Speak only the script."
+      }
+    },
+    "music": "wonder",
+    "gap": 0.7,
+    "captions": "none"
+  },
+  "voice_parts": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "sections": [
+    {
+      "name": "Hook",
+      "scenes": [
+        {
+          "visual": "dino_hook",
+          "label": "T-Rex Ka Kaatna!",
+          "stop": 2,
+          "hi": "ये है टी-रेक्स। इसके काटने का ज़ोर इतना था, जैसे एक हाथी आपके ऊपर बैठ जाए।",
+          "sfx": [
+            [
+              "@रेक्स",
+              "impact"
+            ]
+          ]
+        },
+        {
+          "visual": "dino_kin",
+          "label": "Rishtedaar Zinda Hai?",
+          "hi": "और हैरानी की बात ये है, कि इसका एक रिश्तेदार आज भी ज़िंदा है, और शायद आपकी गली में ही घूम रहा है।"
+        },
+        {
+          "visual": "dino_rock",
+          "label": "Aasmaan Se Pathhar!",
+          "hi": "करोड़ों साल डायनासोर धरती पर राज करते रहे। फिर एक दिन आसमान से पहाड़ जितना बड़ा पत्थर गिरा।"
+        },
+        {
+          "visual": "dino_peelu",
+          "label": "Peelu Time Machine",
+          "hi": "तो चलिए, पीलू की टाइम मशीन में बैठकर करोड़ों साल पीछे चलते हैं, और ये राज़ खोलते हैं।"
+        },
+        {
+          "visual": "dino_route",
+          "label": "5 Padaav",
+          "hi": "सफ़र में पाँच पड़ाव हैं। पहले डायनासोर, लंबी गर्दन वाले दैत्य, टी-रेक्स, भारत के डायनासोर, और आखिर में आज की दुनिया।"
+        }
+      ]
+    },
+    {
+      "name": "Pehle Dinosaur",
+      "scenes": [
+        {
+          "visual": "dino_clock",
+          "label": "23 Crore Saal Pehle",
+          "stop": 0,
+          "hi": "पीलू की घड़ी उल्टी घूम रही है। तेईस करोड़ साल पीछे! उस समय सारे महाद्वीप आपस में जुड़े थे, एक बहुत बड़ी ज़मीन की तरह।"
+        },
+        {
+          "visual": "dino_first",
+          "label": "Kutte Jitna Dinosaur!",
+          "stop": 0,
+          "hi": "और यहीं दिखे शुरू के डायनासोर। सोचोगे बहुत बड़े होंगे? नहीं! कई तो बस एक कुत्ते जितने बड़े थे।"
+        },
+        {
+          "visual": "dino_legs",
+          "label": "Seedhe Pair",
+          "stop": 0,
+          "hi": "इनकी खास बात थी इनके पैर। छिपकली के पैर बगल में फैले होते हैं, पर डायनासोर के पैर सीधे शरीर के नीचे थे, खंभों जैसे। इसीलिए ये तेज़ दौड़ सकते थे।"
+        },
+        {
+          "visual": "dino_lizard",
+          "label": "Chhipkali Nahi!",
+          "stop": 0,
+          "hi": "डायनासोर का मतलब है भयानक छिपकली। पर मज़े की बात ये है, कि डायनासोर छिपकली थे ही नहीं!"
+        },
+        {
+          "visual": "dino_ptero",
+          "label": "Ye Dinosaur Nahi!",
+          "stop": 0,
+          "hi": "और ये जो आसमान में उड़ रहे हैं, टेरोसॉर, ये भी डायनासोर नहीं थे। ये उनके चचेरे भाई जैसे थे।"
+        }
+      ]
+    },
+    {
+      "name": "Lambi Gardan",
+      "scenes": [
+        {
+          "visual": "dino_dham",
+          "label": "Dham! Dham!",
+          "stop": 1,
+          "hi": "पीलू आगे बढ़ा, और ज़मीन हिलने लगी। धम! धम! धम!",
+          "sfx": [
+            [
+              3.75,
+              "stone"
+            ],
+            [
+              5.05,
+              "stone"
+            ],
+            [
+              6.2,
+              "stone"
+            ]
+          ],
+          "_sfx_note": "seconds measured from the voice loudness (whisper squeezed the 3 dham words together)"
+        },
+        {
+          "visual": "dino_giant",
+          "label": "12 Haathi Jitna!",
+          "stop": 1,
+          "hi": "ये हैं लंबी गर्दन वाले डायनासोर। इनमें सबसे भारी में से एक, अर्जेंटीनोसॉरस, लगभग बारह हाथियों जितना भारी माना जाता है।"
+        },
+        {
+          "visual": "dino_bus",
+          "label": "3 Bus Jitna Lamba",
+          "stop": 1,
+          "hi": "और लंबाई? तीन बसों को एक के पीछे एक खड़ा कर दो, उतना लंबा।"
+        },
+        {
+          "visual": "dino_gulp",
+          "label": "Chabaana Nahi!",
+          "stop": 1,
+          "hi": "इतना बड़ा शरीर चलाने के लिए ये दिन भर पत्ते खाते रहते थे। और खाना चबाते भी नहीं थे, सीधा निगल जाते थे!"
+        },
+        {
+          "visual": "dino_stego",
+          "label": "T-Rex Se Bhi Purana",
+          "stop": 1,
+          "hi": "यहाँ पीलू को मिला स्टेगोसॉरस, पीठ पर बड़ी बड़ी प्लेटें। और सुनिए, स्टेगोसॉरस और टी-रेक्स के बीच जितना समय था, उससे कम समय टी-रेक्स और हमारे बीच है!"
+        }
+      ]
+    },
+    {
+      "name": "T-Rex",
+      "scenes": [
+        {
+          "visual": "dino_trex",
+          "label": "T-Rex!",
+          "stop": 2,
+          "hi": "अब पीलू पहुँचा लगभग सात करोड़ साल पहले। और सामने खड़ा था, टी-रेक्स!",
+          "sfx": [
+            [
+              "@रेक्स",
+              "impact"
+            ]
+          ]
+        },
+        {
+          "visual": "dino_teeth",
+          "label": "Kele Jitne Daant",
+          "stop": 2,
+          "hi": "इसके दाँत केले जितने बड़े थे, और काटने का ज़ोर आज के मगरमच्छ से करीब दस गुना ज़्यादा।"
+        },
+        {
+          "visual": "dino_arms",
+          "label": "Chhote Haath!",
+          "stop": 2,
+          "hi": "पर इसके हाथ इतने छोटे थे, कि ये अपना मुँह भी नहीं छू पाता था!"
+        },
+        {
+          "visual": "dino_roar",
+          "label": "Gutar-Goon?",
+          "stop": 2,
+          "hi": "और फ़िल्मों वाली दहाड़? हो सकता है ऐसी थी ही नहीं। एक खोज के मुताबिक, कुछ डायनासोर मुँह बंद करके, कबूतर की गुटर-गूँ जैसी भारी आवाज़ निकालते होंगे।"
+        },
+        {
+          "visual": "dino_raptor",
+          "label": "Pankh Wala Raptor",
+          "stop": 2,
+          "hi": "और कई डायनासोर के शरीर पर पंख थे। फ़िल्मों का खतरनाक वेलोसिरैप्टर असल में बस एक टर्की जितना था, और पंखों वाला!"
+        },
+        {
+          "visual": "dino_tri",
+          "label": "Teen Seeng",
+          "stop": 2,
+          "hi": "और टी-रेक्स के पड़ोसी थे ट्राइसेराटॉप्स। सिर पर तीन सींग, और गर्दन पर बड़ी सी ढाल। इन्हें देखकर टी-रेक्स भी सोच में पड़ जाता होगा।"
+        }
+      ]
+    },
+    {
+      "name": "Bharat Ke Dinosaur",
+      "scenes": [
+        {
+          "visual": "dino_india",
+          "label": "Bharat Mein Dinosaur!",
+          "stop": 3,
+          "hi": "अब सबसे बड़ा सरप्राइज़। डायनासोर सिर्फ़ विदेश में नहीं थे। भारत में भी थे!"
+        },
+        {
+          "visual": "dino_drift",
+          "label": "Tairta Bharat",
+          "stop": 3,
+          "hi": "उस समय भारत एक बड़े द्वीप जैसा था, जो धीरे धीरे समुद्र में खिसकता हुआ एशिया की तरफ़ बढ़ रहा था।"
+        },
+        {
+          "visual": "dino_raja",
+          "label": "Rajasaurus",
+          "stop": 3,
+          "hi": "यहाँ नर्मदा घाटी में रहता था राजासॉरस, यानी राजा छिपकली। एक शिकारी, जिसके सिर पर छोटा सा सींग था।"
+        },
+        {
+          "visual": "dino_eggs",
+          "label": "Gujarat Mein Ande!",
+          "stop": 3,
+          "hi": "और गुजरात में बालासिनोर के पास, रैयोली गाँव में, डायनासोर के हज़ारों अंडे मिले हैं। इसे दुनिया की सबसे बड़ी डायनासोर नर्सरी में से एक माना जाता है।"
+        },
+        {
+          "visual": "dino_snake",
+          "label": "Ghonsle Mein Saanp!",
+          "stop": 3,
+          "hi": "और गुजरात के ही एक गाँव में मिला एक साढ़े तीन मीटर लंबा साँप, जो डायनासोर के घोंसले में एक अंडे के चारों तरफ़ कुंडली मारे बैठा था। करोड़ों साल से, ठीक उसी हालत में, पत्थर बनकर!"
+        },
+        {
+          "visual": "dino_lava",
+          "label": "Jwalamukhi!",
+          "stop": 3,
+          "hi": "और उसी दौर में भारत में ज़बरदस्त ज्वालामुखी फट रहे थे। महाराष्ट्र के काले पत्थर वाले पहाड़, आज भी उसी लावा की निशानी हैं।"
+        }
+      ]
+    },
+    {
+      "name": "Aakhri Din",
+      "scenes": [
+        {
+          "visual": "dino_sky",
+          "label": "10 KM Ka Pathhar!",
+          "hi": "फिर आया वो दिन। करीब छह करोड़ साठ लाख साल पहले, आसमान में एक चमकती चीज़ दिखी। करीब दस किलोमीटर बड़ा पत्थर, लगभग एवरेस्ट जितना।"
+        },
+        {
+          "visual": "dino_impact",
+          "label": "Mexico Ke Paas",
+          "hi": "ये पत्थर आज के मेक्सिको के पास समुद्र में गिरा। इतनी ज़ोर की टक्कर, कि पूरी धरती हिल गई।",
+          "sfx": [
+            [
+              "@गिरा",
+              "impact"
+            ]
+          ]
+        },
+        {
+          "visual": "dino_dark",
+          "label": "Andhera Aur Thand",
+          "hi": "आसमान धूल से ढक गया। सूरज की रोशनी कम हो गई, पौधे सूखने लगे, और ठंड बढ़ गई।"
+        },
+        {
+          "visual": "dino_gone",
+          "label": "Raaj Khatam",
+          "hi": "बड़े डायनासोर ये झटका सह नहीं पाए। और करोड़ों साल का उनका राज, खत्म हो गया।"
+        },
+        {
+          "visual": "dino_debate",
+          "label": "Pathhar Ya Jwalamukhi?",
+          "hi": "वैज्ञानिक आज भी बहस करते हैं, कि असली वजह पत्थर था, या भारत के ज्वालामुखी, या दोनों। ज़्यादातर मानते हैं, कि आखिरी धक्का पत्थर ने ही दिया।"
+        }
+      ]
+    },
+    {
+      "name": "Kaun Bacha?",
+      "scenes": [
+        {
+          "visual": "dino_survive",
+          "label": "Kaun Bacha?",
+          "stop": 4,
+          "hi": "पर सब खत्म नहीं हुए। कुछ जीव बच गए। मगरमच्छ, कछुए, और चूहे जितने छोटे स्तनधारी, यानी हमारे दूर के पुरखे।"
+        },
+        {
+          "visual": "dino_mammal",
+          "label": "Hum Na Hote?",
+          "stop": 4,
+          "hi": "डायनासोर के जाने के बाद ही स्तनधारी बड़े होने लगे। सोचिए, अगर वो पत्थर ना गिरता, तो शायद आज हम यहाँ ना होते!"
+        },
+        {
+          "visual": "dino_fossil",
+          "label": "Fossil",
+          "stop": 4,
+          "hi": "तो हमें डायनासोर के बारे में पता कैसे चला? उनकी हड्डियाँ लाखों साल में पत्थर बन गईं, जिन्हें फ़ॉसिल कहते हैं।"
+        },
+        {
+          "visual": "dino_dig",
+          "label": "Badi Paheli",
+          "stop": 4,
+          "hi": "वैज्ञानिक धीरे धीरे ब्रश से मिट्टी हटाते हैं, और हड्डियाँ जोड़कर पूरा ढाँचा बनाते हैं, जैसे एक बहुत बड़ी पहेली।"
+        },
+        {
+          "visual": "dino_park",
+          "label": "Ghoomne Chalo!",
+          "stop": 4,
+          "hi": "और भारत में भी, गुजरात के इंद्रोडा पार्क और रैयोली में, आप डायनासोर के अंडे और बड़े बड़े मॉडल देख सकते हैं।"
+        }
+      ]
+    },
+    {
+      "name": "Sabse Bada Raaz",
+      "scenes": [
+        {
+          "visual": "dino_secret",
+          "label": "Sabse Bada Raaz",
+          "stop": 4,
+          "hi": "अब वो राज़, जो शुरू में बताया था। टी-रेक्स का ज़िंदा रिश्तेदार कौन है?"
+        },
+        {
+          "visual": "dino_murga",
+          "label": "Murga!",
+          "stop": 4,
+          "hi": "ये रहा। मुर्गा!",
+          "sfx": [
+            [
+              "@मुर्गा",
+              "pop"
+            ]
+          ]
+        },
+        {
+          "visual": "dino_protein",
+          "label": "Murgi Aur Shuturmurg",
+          "stop": 4,
+          "hi": "टी-रेक्स की हड्डी से मिले प्रोटीन की जाँच हुई, तो वो सबसे ज़्यादा मुर्गी और शुतुरमुर्ग से मिलता था।"
+        },
+        {
+          "visual": "dino_birds",
+          "label": "Dinosaur Ud Gaye!",
+          "stop": 4,
+          "hi": "वैज्ञानिक मानते हैं कि पक्षी डायनासोर के ही वंशज हैं। मतलब डायनासोर पूरी तरह गायब नहीं हुए, उनमें से कुछ उड़ गए!"
+        },
+        {
+          "visual": "dino_gali",
+          "label": "Chhota Dinosaur!",
+          "stop": 4,
+          "hi": "तो अगली बार छत पर कबूतर गुटर-गूँ करे, या गली में मुर्गा बाँग दे, तो याद रखना, आप एक छोटे से डायनासोर को देख रहे हो!"
+        },
+        {
+          "visual": "dino_end",
+          "label": "T-Rex Ya Lambi Gardan?",
+          "stop": 4,
+          "hi": "आप पीलू के साथ कौनसा डायनासोर देखने चलोगे, टी-रेक्स या लंबी गर्दन वाला? कमेंट में बताइए।"
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "visual": "dino_thumb",
+    "top": "Dinosaur Kaise",
+    "big": "KHATAM HUE?",
+    "note": "1280x720. Huge T-rex head on the right, jaws open toward small Peelu (time machine) on the left; a glowing asteroid streaking across the sky behind; a small chicken at the bottom with a '?' (the open loop). Bright, no gore."
+  },
+  "sources": [
+    "https://www.nationalgeographic.com/science/article/120228-t-rex-bite-bates-science-biology-letters-dinosaurs",
+    "https://news.utexas.edu/2016/07/11/dinosaurs-may-have-cooed-like-doves",
+    "https://www.wikiwand.com/en/articles/Raiyoli_fossil_park",
+    "https://en.wikipedia.org/wiki/Rajasaurus",
+    "https://pubs.usgs.gov/gip/dinosaurs/together.html",
+    "https://www.nhm.ac.uk/discover/dino-directory/Argentinosaurus.html",
+    "https://news.harvard.edu/gazette/story/2008/04/molecular-analysis-confirms-t-rexs-evolutionary-link-to-birds/",
+    "https://www.nationalgeographic.com/science/article/sanajeh-the-snake-the-ate-baby-dinosaurs"
+  ],
+  "upload": {
+    "titles": [
+      "Dinosaur Kaise Khatam Hue? Kya Aaj Bhi Zinda Hain?",
+      "Dinosaur Ki Duniya Ka Rahasya: T-Rex Se Gujarat Ke Ande Tak",
+      "Dinosaur Aaj Bhi Zinda Hai Kya? Peelu Ka Time Safar"
+    ],
+    "description": "Peelu ki time machine mein 23 crore saal peeche ka safar: kutte jitne pehle dinosaur, 12 haathi jitna bhaari Argentinosaurus, T-rex ke kele jitne daant, Gujarat mein mile dinosaur ke hazaaron ande, aur wo din jab aasmaan se 10 km ka pathhar gira. Aur aakhir mein sabse bada raaz: T-rex ka zinda rishtedaar kaun hai?\n\nAap Peelu ke saath kaunsa dinosaur dekhne chaloge, T-rex ya lambi gardan wala? Comment mein bataiye.\n\n#dinosaur #trex #jaanwarkeraaz #peelukasafar",
+    "tags": [
+      "dinosaur kaise khatam hue",
+      "dinosaur ki duniya",
+      "dinosaur ki kahani",
+      "dinosaur aaj bhi jinda hai kya",
+      "dinosaur ka rahasya",
+      "dinosaur ka anda",
+      "dinosaur kaise awaaz nikalta hai",
+      "t rex",
+      "rajasaurus",
+      "balasinor dinosaur",
+      "raiyoli dinosaur park",
+      "dinosaur cartoon hindi",
+      "dinosaur hindi documentary",
+      "birds are dinosaurs",
+      "peelu ka safar",
+      "jaanwar ke raaz"
+    ],
+    "playlist": "Peelu Ka Safar",
+    "location": "Raiyoli Dinosaur Fossil Park, Balasinor, Gujarat",
+    "category": "Education",
+    "made_for_kids": "No (family video for everyone; Yes would turn off comments and notifications)",
+    "pinned_comment": "Peelu ke saath kaunsa dinosaur dekhne chaloge: T-REX 🦖 ya LAMBI GARDAN WALA 🦕? 👇",
+    "chapters_note": "Add chapter timestamps (start of each section) at the top of the description after the render."
+  }
+}

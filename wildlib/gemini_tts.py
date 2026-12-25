@@ -38,13 +38,17 @@ def synth(text, voice="Charon", style="", model=DEFAULT_MODEL, tries=4, speakers
         req = urllib.request.Request(URL.format(model=model), data=body,
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
-            r = json.load(urllib.request.urlopen(req, timeout=400))
+            r = json.load(urllib.request.urlopen(req, timeout=1200))  # a ~7-min one-take long voice can take minutes
             part = r["candidates"][0]["content"]["parts"][0]
             return base64.b64decode(part["inlineData"]["data"])
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code}: {e.read()[:2000].decode('utf-8', 'replace')}"
             # Never retry HTTP 429: quota resets after ~22 h and retrying burns requests uselessly.
             if e.code not in (500, 503):
+                break
+        except (TimeoutError, OSError) as e:  # timed out waiting: the server may still have counted it, never re-send
+            last = f"{type(e).__name__}: {e}"
+            if isinstance(e, TimeoutError) or "timed out" in str(e):
                 break
         except Exception as e:  # network hiccup / empty answer
             last = f"{type(e).__name__}: {e}"

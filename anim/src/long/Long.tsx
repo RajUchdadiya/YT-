@@ -4,6 +4,7 @@ import {FONT, TITLE_FONT, fitSize} from '../parts/Text';
 import {INK} from '../parts/RaccoonRig';
 import {ALL_LONG_VISUALS, LongThumbArt} from './SeaScenes';
 import {AMAZON_VISUALS, AmazonThumb} from './AmazonScenes';
+import {DINO_VISUALS, DinoThumb} from './DinoScenes';
 
 // 16:9 long cartoon video composition (1920x1080, 30 fps).
 // Persistent overlays (label pill at top centre, depth meter on the right) are drawn by the composition,
@@ -61,7 +62,7 @@ export type LongVisualProps = {
   sc: LongScene;
 };
 
-export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = {...ALL_LONG_VISUALS, ...AMAZON_VISUALS};
+export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = {...ALL_LONG_VISUALS, ...AMAZON_VISUALS, ...DINO_VISUALS};
 
 // Placeholder shown until scene art is registered in LONG_VISUALS.
 const PlaceholderVisual: React.FC<LongVisualProps> = ({sc}) => (
@@ -324,7 +325,7 @@ export const DepthMeter: React.FC<{depth: number}> = ({depth}) => {
 
 // 1280x720 custom cartoon thumbnail (Peelu + huge anglerfish + glowing lure circled in red).
 export const LongThumb: React.FC<LongThumbProps> = (props) =>
-  props.visual === 'amz_thumb' ? <AmazonThumb {...props} /> : <LongThumbArt {...props} />;
+  props.visual === 'amz_thumb' ? <AmazonThumb {...props} /> : props.visual === 'dino_thumb' ? <DinoThumb {...props} /> : <LongThumbArt {...props} />;
 
 // Journey badge (bottom-right, inside the 16:9 safe area): the stops of the trip, current one lit.
 export const RouteBadge: React.FC<{route: string[]; stop: number; prev: number; f: number; fps: number}> = ({route, stop, prev, f, fps}) => {
