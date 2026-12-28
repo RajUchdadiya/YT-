@@ -11,10 +11,10 @@ import {at} from '../parts/DadiUlluScenes';
 type Vis = React.FC<{f: number; dur: number; sc: Scene; fps: number}>;
 const W = 1080, H = 1920;
 const v3 = (p: V) => new T.Vector3(...p);
-const tube = (pts: V[], r: number, seg = 24) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v3)), seg, r, 10);
+export const tube = (pts: V[], r: number, seg = 24) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v3)), seg, r, 10);
 
 // ---------- cast ----------
-const makeBee = () => {
+export const makeBee = () => {
   const root = new T.Group(), yel = C('#f2a90f'), blk = C('#1c1009');
   const G = mesh(blend(0.12, ell([0, 0, 0.12], [0.34, 0.33, 0.34]), ell([0, -0.02, -0.42], [0.36, 0.35, 0.48])), [-0.5, -0.5, -1.05], [0.5, 0.5, 0.6], 0.03, (_, _y, z) => (z < -0.02 && Math.floor((z + 2) * 4.4) % 2 ? blk.clone() : yel.clone()));
   add(root, G, std({vertexColors: true})); root.add(fur(G, 14000, () => 0.05, [0, -0.2, -0.4], 5, 0.0045));
@@ -48,7 +48,7 @@ const makeRoach = () => {
   for (const s of [-1, 1]) { add(root, tube([[s * 0.04, 0.24, 0.46], [s * 0.18, 0.5, 0.7], [s * 0.42, 0.56, 0.86]], 0.01), dk); for (let i = 0; i < 3; i++) add(root, tube([[s * 0.16, 0.13, 0.2 - i * 0.24], [s * 0.38, 0.24, 0.24 - i * 0.3], [s * 0.5, 0.0, 0.26 - i * 0.36]], 0.018), dk); }
   return {root, eyes};
 };
-const makeFarmer = () => {
+export const makeFarmer = () => {
   const root = new T.Group(), skin = std({color: '#8a5433'}), shirt = std({color: '#c8341f', roughness: 0.85}), pant = std({color: '#26406b', roughness: 0.9}), straw = std({color: '#d9a640', roughness: 0.95});
   for (const s of [-1, 1]) { add(root, new T.CapsuleGeometry(0.17, 0.5, 8, 18), pant, [s * 0.2, 0.42, 0]); add(root, BALL, std({color: '#3a2415'}), [s * 0.21, 0.09, 0.1], [0.17, 0.1, 0.27]); }
   add(root, mesh(blend(0.2, ell([0, 1.12, 0], [0.42, 0.5, 0.32]), ell([0, 1.45, 0], [0.4, 0.2, 0.26])), [-0.6, 0.5, -0.5], [0.6, 1.8, 0.5], 0.035), shirt);
@@ -62,8 +62,8 @@ const makeFarmer = () => {
   const arms = [-1, 1].map((s) => { const a = grp(root, [s * 0.4, 1.46, 0.02]); add(a, new T.CapsuleGeometry(0.105, 0.38, 8, 16), shirt, [0, -0.2, 0]); const b = grp(a, [0, -0.44, 0]); add(b, new T.CapsuleGeometry(0.075, 0.34, 8, 16), skin, [0, -0.18, 0]); add(b, BALL, skin, [0, -0.42, 0], 0.105); return {a, b}; });
   return {root, head, eyes, brows, arms, grin};
 };
-type Ele = ReturnType<typeof makeElephant> & {hang: number};
-const tailed = (e: ReturnType<typeof makeElephant>, hang = 0): Ele => { add(e.root, tube([[0, 3.0, -3.15], [0.15, 2.5, -3.6], [0.3, 1.7, -3.55]], 0.07), std({color: '#647391'})); add(e.root, BALL, std({color: '#2b3040'}), [0.31, 1.6, -3.55], [0.1, 0.24, 0.1]); return {...e, hang}; };
+export type Ele = ReturnType<typeof makeElephant> & {hang: number};
+export const tailed = (e: ReturnType<typeof makeElephant>, hang = 0): Ele => { add(e.root, tube([[0, 3.0, -3.15], [0.15, 2.5, -3.6], [0.3, 1.7, -3.55]], 0.07), std({color: '#647391'})); add(e.root, BALL, std({color: '#2b3040'}), [0.31, 1.6, -3.55], [0.1, 0.24, 0.1]); return {...e, hang}; };
 
 const make = () => {
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
@@ -95,9 +95,9 @@ let WORLD: World | null = null;
 const world = () => (WORLD ??= make());
 
 // ---------- acting ----------
-type P = {x?: number; y?: number; z?: number; ry?: number; s?: number; sq?: number; yaw?: number; pitch?: number; roll?: number; eye?: number; big?: number; lx?: number; ly?: number; worry?: number; brow?: number; m?: number; fan?: number; flap?: number; tip?: V; lift?: number};
+export type EleP = {x?: number; y?: number; z?: number; ry?: number; s?: number; sq?: number; yaw?: number; pitch?: number; roll?: number; eye?: number; big?: number; lx?: number; ly?: number; worry?: number; brow?: number; m?: number; fan?: number; flap?: number; tip?: V; lift?: number};
 /** worry 1 = scared brows, -1 = confident; fan = ears spread; tip = trunk tip in head space; lift 0 hangs .. 1 reaches out */
-const ele = (e: Ele, t: number, o: P) => {
+export const ele = (e: Ele, t: number, o: EleP) => {
   const {x = 0, y = 0, z = 0, ry = 0, s = 0.8, sq = 0, yaw = 0, pitch = 0, roll = 0, eye: op = 0.85, big = 0, lx = 0, ly = 0, worry = 0, brow = 0, m = 0, fan = 0, flap = 1, tip = [Math.sin(t * 1.8) * 0.14, -2.35, 1.3] as V, lift = 0} = o;
   e.root.visible = true; e.root.position.set(x, y, z); e.root.rotation.set(0, ry, 0); e.root.scale.set(s * (1 + sq * 0.4), s * (1 - sq), s * (1 + sq * 0.4));
   e.head.rotation.set(pitch, yaw, roll);
@@ -109,11 +109,11 @@ const ele = (e: Ele, t: number, o: P) => {
   const T1 = v3(tip), c1 = new T.Vector3(0, mix(-0.85, -0.25, lift), mix(1.35, 2.2, lift)), c2 = T1.clone().add(new T.Vector3(0, mix(0.85, -0.5, lift), mix(0, 0.75, lift)));
   e.trunk.geometry.dispose(); e.trunk.geometry = taper(new T.CubicBezierCurve3(new T.Vector3(0, -0.08, 0.72), c1, c2, T1), (k) => mix(0.4, 0.13, Math.pow(k, 0.75)) * (1 + Math.pow(Math.abs(Math.sin(k * 46)), 3) * -0.07) * (k > 0.97 ? 1.12 : 1), 80);
 };
-const buzz = (b: ReturnType<typeof makeBee>, t: number, p: V, s: number, ry: number, angry = 0, i = 0) => {
+export const buzz = (b: ReturnType<typeof makeBee>, t: number, p: V, s: number, ry: number, angry = 0, i = 0) => {
   b.root.visible = true; b.root.position.set(p[0] + Math.sin(t * 5 + i) * 0.05, p[1] + Math.sin(t * 7 + i * 2) * 0.07, p[2]); b.root.scale.setScalar(s); b.root.rotation.set(0.1, ry, Math.sin(t * 6 + i) * 0.1);
   b.wings.forEach((w, k) => { w.rotation.z = (k ? 1 : -1) * (0.25 + Math.sin(t * 95 + i) * 0.55); }); b.eyes.forEach((q, k) => setEye(q, 0.95 - angry * 0.3, 0, 0, (k ? 1 : -1) * angry * 0.4)); b.brows.forEach((q, k) => (q.rotation.z = Math.PI / 2 + (k ? 1 : -1) * mix(-0.15, 0.5, angry)));
 };
-const farmer = (m: World['man'], t: number, x: number, z: number, s: number, ry: number, wave: number, hold = 0) => {
+export const farmer = (m: World['man'], t: number, x: number, z: number, s: number, ry: number, wave: number, hold = 0) => {
   m.root.visible = true; m.root.position.set(x, Math.abs(Math.sin(t * 5)) * 0.05 * wave, z); m.root.scale.setScalar(s); m.root.rotation.y = ry; m.head.rotation.set(0, Math.sin(t * 1.7) * 0.12, Math.sin(t * 3) * 0.05);
   m.eyes.forEach((q) => setEye(q, 0.95 * blink(t % 3.3, [2]), 0, 0, 0)); m.arms.forEach((a, i) => { const d = i ? 1 : -1, up = i ? wave : 0; a.a.rotation.set(-hold * 0.75, 0, d * mix(0.22, 2.5 + Math.sin(t * 9) * 0.18, up)); a.b.rotation.set(-hold * 0.95, 0, -d * hold * 0.55 + d * up * 0.3); });
 };

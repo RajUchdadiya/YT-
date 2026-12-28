@@ -13,9 +13,9 @@ type Vis = React.FC<{f: number; dur: number; sc: Scene; fps: number}>;
 const W = 1080, H = 1920;
 
 // ---------- cast + props ----------
-type Lion = ReturnType<typeof makeLion> & {smile: T.Mesh; pant: T.Mesh; sweat: T.Mesh[]; tear: T.Mesh; shades: T.Group; board: T.Group};
+export type Lion = ReturnType<typeof makeLion> & {smile: T.Mesh; pant: T.Mesh; sweat: T.Mesh[]; tear: T.Mesh; shades: T.Group; board: T.Group};
 export const water = new T.MeshPhysicalMaterial({color: '#5cc3f2', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.88});
-const dress = (l: ReturnType<typeof makeLion>): Lion => {
+export const dress = (l: ReturnType<typeof makeLion>): Lion => {
   const arc = new T.TorusGeometry(0.105, 0.0125, 10, 30, 2.1); arc.rotateZ(-Math.PI / 2 - 1.05);
   const smile = add(l.head, arc, std({color: '#4a1c12'}), [0, -0.12, 0.585], 1, false);
   const pant = add(l.head, BALL, std({color: '#ea6f7c', roughness: 0.3}), [0, -0.44, 0.55], [0.085, 0.19, 0.03]);
@@ -60,8 +60,8 @@ let WORLD: World | null = null;
 const world = () => (WORLD ??= make());
 
 // ---------- acting ----------
-type P = {x?: number; y?: number; z?: number; ry?: number; s?: number; sq?: number; yaw?: number; pitch?: number; roll?: number; eye?: number; lx?: number; ly?: number; m?: number; anger?: number; brow?: number; ear?: number; smile?: number; pant?: number; sweat?: number; tear?: number; puff?: number; swing?: number; shades?: number; toy?: boolean; big?: number};
-const cat = (l: Lion, t: number, o: P) => {
+export type CatP = {x?: number; y?: number; z?: number; ry?: number; s?: number; sq?: number; yaw?: number; pitch?: number; roll?: number; eye?: number; lx?: number; ly?: number; m?: number; anger?: number; brow?: number; ear?: number; smile?: number; pant?: number; sweat?: number; tear?: number; puff?: number; swing?: number; shades?: number; toy?: boolean; big?: number};
+export const cat = (l: Lion, t: number, o: CatP) => {
   const {x = 0, y = 0, z = 0, ry = 0, s = 1, sq = 0, yaw = 0, pitch = 0, roll = 0, eye = 0.9, lx = 0, ly = 0, m = 0, anger = 0, brow = 0, ear = 0, smile = 0, pant = 0, sweat = 0, tear = -1, puff = 0, swing = 0, shades = 0, toy = false, big = 0} = o;
   const v = toy ? 0 : 1, br = Math.sin(t * (pant ? 13 : 2.6)) * (pant ? 0.022 : 0.012) * v;
   l.root.visible = true; l.root.position.set(x, y + (toy ? 0.37 : 0), z); l.root.rotation.set(0, ry, 0); l.root.scale.set(s * (1 + sq * 0.5), s * (1 - sq), s * (1 + sq * 0.5));

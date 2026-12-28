@@ -142,32 +142,35 @@ export const taper = (c: T.Curve<T.Vector3>, rad: (k: number) => number, seg: nu
 
 const LION: V = [-1.75, 0.62, 2.2], ELE: V = [1.45, 0, -0.7], ES = 1.12;
 
+/** colours + light of the savanna; the default is the locked v4 look, `DEEP` in JungleRaja3D.tsx is the darker one (owner, 2026-12-28) */
+export type Look = {tone: T.ToneMapping; exp: number; fog: string; env: number; hemi: [string, string, number]; key: [string, number]; rim: [string, number]; glow: string; ground: string; hills: [string, string]; grass: string[]; leaf: [string, string]; bark: string; sky: string};
+export const LOOK: Look = {tone: T.AgXToneMapping, exp: 1.22, fog: '#e0a95c', env: 0.28, hemi: ['#c9d8e6', '#8f7a52', 1.0], key: ['#ffe6c4', 2.5], rim: ['#ffc98c', 1.9], glow: '1.,.85,.62)*pow(s,8.)*.16', ground: '#75761f', hills: ['#7c8a3a', '#4f7f86'], grass: ['#a8921f', '#7f8a1e', '#5f8420', '#bd9a26', '#4c7a1f'], leaf: ['#24501c', '#6b9427'], bark: '#6d4a30', sky: '0.02,.62'};
 /** Savanna + light + lens (LOCKED look). `clear` = circles [x, z, r] without grass. */
-export const makeWorld = (canvas: HTMLCanvasElement, w: number, h: number, clear: V[] = [[LION[0], LION[2], 1.5]], rock = true, horizon = '.98,.66,.30', zenith = '.03,.25,.62') => {
+export const makeWorld = (canvas: HTMLCanvasElement, w: number, h: number, clear: V[] = [[LION[0], LION[2], 1.5]], rock = true, horizon = '.98,.66,.30', zenith = '.03,.25,.62', bare?: (x: number, z: number) => boolean, K: Look = LOOK) => {
   const gl = new T.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true}); gl.setSize(w, h, false);
-  gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.toneMapping = T.AgXToneMapping; gl.toneMappingExposure = 1.22;
-  const S = new T.Scene(), r = rng(99); S.fog = new T.Fog('#e0a95c', 26, 150);
-  const pm = new T.PMREMGenerator(gl); S.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; S.environmentIntensity = 0.28;
+  gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.toneMapping = K.tone; gl.toneMappingExposure = K.exp;
+  const S = new T.Scene(), r = rng(99); S.fog = new T.Fog(K.fog, 26, 150);
+  const pm = new T.PMREMGenerator(gl); S.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; S.environmentIntensity = K.env;
   // sky
   S.add(new T.Mesh(new T.SphereGeometry(120, 32, 24), new T.ShaderMaterial({side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'varying vec3 p;void main(){vec3 d=normalize(p);float y=clamp(d.y*1.7,0.,1.);vec3 c=mix(vec3('+horizon+'),vec3('+zenith+'),smoothstep(0.02,.62,y));float s=max(dot(d,normalize(vec3(-.42,.2,-1.))),0.);c+=vec3(1.,.85,.62)*pow(s,8.)*.16;gl_FragColor=vec4(c,1.);}'})));
-  S.add(new T.HemisphereLight('#c9d8e6', '#8f7a52', 1.0));
-  const key = new T.DirectionalLight('#ffe6c4', 2.5); key.position.set(-6, 9, 9); key.target.position.set(0, 2, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03; key.shadow.radius = 9;
+    fragmentShader: 'varying vec3 p;void main(){vec3 d=normalize(p);float y=clamp(d.y*1.7,0.,1.);vec3 c=mix(vec3('+horizon+'),vec3('+zenith+'),smoothstep('+K.sky+',y));float s=max(dot(d,normalize(vec3(-.42,.2,-1.))),0.);c+=vec3('+K.glow+';gl_FragColor=vec4(c,1.);}'})));
+  S.add(new T.HemisphereLight(...K.hemi));
+  const key = new T.DirectionalLight(...K.key); key.position.set(-6, 9, 9); key.target.position.set(0, 2, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03; key.shadow.radius = 9;
   Object.assign(key.shadow.camera, {left: -9, right: 9, top: 9, bottom: -5, near: 1, far: 34}); S.add(key, key.target);
-  const rim = new T.DirectionalLight('#ffc98c', 1.9); rim.position.set(-7, 6, -12); S.add(rim);
+  const rim = new T.DirectionalLight(...K.rim); rim.position.set(-7, 6, -12); S.add(rim);
   // ground, hills
   const gg = new T.PlaneGeometry(160, 160, 120, 120); gg.rotateX(-Math.PI / 2); const gp = gg.getAttribute('position') as T.BufferAttribute;
   for (let i = 0; i < gp.count; i++) { const x = gp.getX(i), z = gp.getZ(i); gp.setY(i, Math.hypot(x, z) > 9 ? Math.sin(x * 0.21) * Math.cos(z * 0.17) * 0.5 : 0); } gg.computeVertexNormals();
-  add(S, gg, std({color: '#75761f', roughness: 1})).castShadow = false;
-  [[-30, -58, 22, 7, '#7c8a3a'], [22, -64, 30, 10, '#4f7f86'], [52, -52, 18, 6, '#7c8a3a'], [-62, -50, 22, 11, '#4f7f86']].forEach(([x, z, s, q, c]) => add(S, BALL, std({color: c as string}), [x as number, 0, z as number], [s as number, q as number, 6], false));
+  add(S, gg, std({color: K.ground, roughness: 1})).castShadow = false;
+  [[-30, -58, 22, 7, K.hills[0]], [22, -64, 30, 10, K.hills[1]], [52, -52, 18, 6, K.hills[0]], [-62, -50, 22, 11, K.hills[1]]].forEach(([x, z, s, q, c]) => add(S, BALL, std({color: c as string}), [x as number, 0, z as number], [s as number, q as number, 6], false));
   // grass
   const bl = new T.ConeGeometry(0.03, 1, 3, 3); bl.translate(0, 0.5, 0); const bp = bl.getAttribute('position') as T.BufferAttribute; for (let i = 0; i < bp.count; i++) bp.setZ(i, bp.getZ(i) + bp.getY(i) ** 2 * 0.3);
   const blades: Parameters<typeof instances>[2] = [];
-  for (let i = 0; i < 26000; i++) { const x = (r() - 0.5) * 44, z = 7 - Math.pow(r(), 1.5) * 42; if (clear.some((q) => Math.hypot(x - q[0], z - q[1]) < q[2])) continue; const near = Math.abs(x) < 3.5 && z > -3; blades.push({p: [x, 0, z], d: [(r() - 0.5) * 0.5, 1, (r() - 0.5) * 0.5], s: [1.1, (near ? 0.2 : 0.35) + r() * 0.35, 1.1], c: C(['#a8921f', '#7f8a1e', '#5f8420', '#bd9a26', '#4c7a1f'][Math.floor(r() * 5)]), roll: r() * 6.28}); }
+  for (let i = 0; i < 26000; i++) { const x = (r() - 0.5) * 44, z = 7 - Math.pow(r(), 1.5) * 42; if (clear.some((q) => Math.hypot(x - q[0], z - q[1]) < q[2]) || bare?.(x, z)) continue; const near = Math.abs(x) < 3.5 && z > -3; blades.push({p: [x, 0, z], d: [(r() - 0.5) * 0.5, 1, (r() - 0.5) * 0.5], s: [1.1, (near ? 0.2 : 0.35) + r() * 0.35, 1.1], c: C(K.grass[Math.floor(r() * 5)]), roll: r() * 6.28}); }
   const gr = instances(bl, std({side: T.DoubleSide, roughness: 0.9}), blades); gr.castShadow = false; S.add(gr);
   // acacias
-  const leaf = [0, 1, 2].map((k) => { const q = rng(30 + k * 7), parts = Array.from({length: 11}, () => ell([(q() - 0.5) * 4.6, (q() - 0.3) * 0.5, (q() - 0.5) * 3], [0.7 + q() * 0.7, 0.26 + q() * 0.22, 0.7 + q() * 0.5])); const s = blend(0.3, ...parts); return mesh((x, y, z) => s(x, y, z) + (Math.sin(x * 9) * Math.sin(y * 11) * Math.sin(z * 9)) * 0.055, [-4, -1, -3], [4, 1.4, 3], 0.13, (_, y) => C('#24501c').lerp(C('#6b9427'), ss(y, -0.2, 0.7))); });
-  const lm = std({vertexColors: true, roughness: 0.9}), bark = std({color: '#6d4a30', roughness: 1});
+  const leaf = [0, 1, 2].map((k) => { const q = rng(30 + k * 7), parts = Array.from({length: 11}, () => ell([(q() - 0.5) * 4.6, (q() - 0.3) * 0.5, (q() - 0.5) * 3], [0.7 + q() * 0.7, 0.26 + q() * 0.22, 0.7 + q() * 0.5])); const s = blend(0.3, ...parts); return mesh((x, y, z) => s(x, y, z) + (Math.sin(x * 9) * Math.sin(y * 11) * Math.sin(z * 9)) * 0.055, [-4, -1, -3], [4, 1.4, 3], 0.13, (_, y) => C(K.leaf[0]).lerp(C(K.leaf[1]), ss(y, -0.2, 0.7))); });
+  const lm = std({vertexColors: true, roughness: 0.9}), bark = std({color: K.bark, roughness: 1});
   [[-7.5, -9, 1.15, 0], [8.8, -12, 1.4, 1], [-15, -22, 1.5, 2], [2, -28, 1.4, 0], [18, -26, 1.6, 1], [-4.5, -34, 1.4, 1]].forEach(([x, z, s, k]) => {
     const t = grp(S, [x, 0, z]); t.scale.setScalar(s); add(t, leaf[k], lm, [0, 4.1, 0]);
     [[0, 0, 0, 0.1, 1.9, 0, 0.26, 0.18], [0.1, 1.9, 0, -1.5, 3.9, 0.2, 0.15, 0.07], [0.1, 1.9, 0, 1.4, 3.9, -0.3, 0.15, 0.07], [0.1, 1.9, 0, 0.2, 4, 0.5, 0.12, 0.06]].forEach(([a, b, c, d, e, f, r1, r2]) => { const A = new T.Vector3(a, b, c), B = new T.Vector3(d, e, f), m = add(t, new T.CylinderGeometry(r2, r1, A.distanceTo(B), 9), bark, A.clone().lerp(B, 0.5).toArray() as V); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), B.sub(A).normalize()); });
