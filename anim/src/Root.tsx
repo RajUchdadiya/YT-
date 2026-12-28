@@ -7,6 +7,7 @@ import {ShortContact} from './ShortContact';
 import {ZombieStill} from './parts/ZombieScenes';
 import {MonkeyStill} from './parts/MonkeyScenes';
 import {Long, LongThumb, LongProps} from './long/Long';
+import {Africa3D, TOTAL as AF_TOTAL} from './three/Africa3D';
 import {ElephantTest, ElTestProps} from './parts/ElephantScenes';
 
 export const FPS = 30;
@@ -43,6 +44,7 @@ export const Root: React.FC = () => (
       calculateMetadata={({props}) => ({durationInFrames: Math.ceil((props as LongProps).total * FPS)})}
     />
     <Still id="LongThumb" component={LongThumb as any} width={1280} height={720} defaultProps={{top: 'Samundar Ki Gehraai', big: '11 KM NEECHE'}} />
+    <Composition id="Africa3D" component={Africa3D} fps={FPS} width={1920} height={1080} durationInFrames={FPS * AF_TOTAL} />
     <Still id="MonkeyStill" component={MonkeyStill as any} width={1080} height={1920} defaultProps={{i: 0}} />
     <Still id="ZombieStill" component={ZombieStill as any} width={1080} height={1920} defaultProps={{i: 0}} />
   </>

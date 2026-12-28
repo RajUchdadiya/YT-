@@ -217,6 +217,15 @@ def _narrate_gemini(topic, lang, work, cfg):
             if lat and lat[-1] + 1 < i0:
                 print(f"  cut moved back to just after the last English word ({heard[lat[-1]][0].strip()!r})")
                 i0 = lat[-1] + 1
+        if lang != "en":
+            # English words still in front of the first Hindi word are left-over instructions ("the quick, lively pace"
+            # stayed in sherni_thukra_hi 2026-12-28 and the hook started 2.4 s late): cut them too.
+            lead = 0
+            while lead < min(12, len(heard)) and not re.search(r"[\u0900-\u097F]", heard[lead][0]):
+                lead += 1
+            if lead > i0 and any(re.search(r"[A-Za-z]", h[0]) for h in heard[:lead]):
+                print(f"  {lead - i0} more English word(s) before the script: cut later")
+                i0 = lead
         if i0 > 0:                                    # the model read the instructions first: cut them off
             cut = max(0.0, heard[i0][1] - 0.08)
             shutil.copy(raw, raw + ".orig.wav")       # keep the full take: a wrong cut must never lose the voice
