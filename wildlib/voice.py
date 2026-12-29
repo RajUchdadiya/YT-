@@ -160,6 +160,33 @@ TONES = {
 }
 
 
+def _late_start(raw, words, heard):
+    """Seconds to cut when the script's first word sits late and English was heard before it, else None.
+
+    script_start() compares spellings and can miss a long preamble when whisper writes the Hindi hook oddly
+    (chhat_kaun_1_hi 2026-12-29: 17 s of "Read this Hindi night suspense story aloud" stayed in, hook at 17.6 s).
+    Cuts at the end of the longest pause around the first word, so the hook's first sound is never clipped."""
+    t = words[0][1] if words else 0.0
+    before = [h[0] for h in heard if h[2] < t]
+    if t < 2.0 or sum(bool(re.search(r"[A-Za-z]", w)) for w in before) < max(3, len(before) * 0.4):
+        return None
+    with wave.open(raw, "rb") as w:
+        sr = w.getframerate()
+        x = np.abs(np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float))
+    win = int(sr * 0.02)
+    e = x[:len(x) // win * win].reshape(-1, win).mean(1)
+    quiet = e < e.max() * 0.03
+    best, run = (0, None), 0
+    for i in range(int((t - 1.2) / 0.02), min(len(e), int((t + 1.2) / 0.02))):
+        if quiet[i]:
+            run += 1
+        else:
+            if run > best[0]:
+                best = (run, i)
+            run = 0
+    return max(0.0, (best[1] * 0.02 if best[1] else t) - 0.08)
+
+
 def _narrate_gemini(topic, lang, work, cfg):
     """Natural Gemini voice for the whole script in one take; word timings via align.py."""
     from . import gemini_tts, align
@@ -241,6 +268,14 @@ def _narrate_gemini(topic, lang, work, cfg):
             words2 = align.align(tokens, align.transcribe(raw, lang), dur)
             if words2[0][1] < words[0][1]:
                 words = words2
+        cut = _late_start(raw, words, heard) if lang != "en" and i0 == 0 else None
+        if cut:                                       # instructions the checks above missed (chhat_kaun_1_hi, 17 s)
+            shutil.copy(raw, raw + ".orig.wav")
+            tmp = raw + ".cut.wav"
+            subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{cut:.3f}", "-i", raw, tmp], check=True)
+            os.replace(tmp, raw)
+            print(f"  cut {cut:.1f}s of read-aloud instructions (found by the word timing), timing the clean take again")
+            words = align.align(tokens, align.transcribe(raw, lang), dur - cut)
         json.dump(words, open(wj, "w", encoding="utf-8"), ensure_ascii=False)
     words = json.load(open(wj, encoding="utf-8"))
     pcm = _pcm(raw)                                   # resampled to SR

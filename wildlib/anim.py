@@ -373,18 +373,17 @@ def do_anim(topic, preview=False):
     props = dict(total=round(total + 0.3, 2), voice=f"{slug}/voice.wav", music=f"{slug}/music.wav",
                  musicVol=st.get("music_vol", 0.22), drums=drums, scenes=scenes, thumb=topic.get("thumb"),
                  particles=st.get("particles", "ember"), captions=st.get("captions", lang != "hi"),
-                 finish=st.get("finish", True), look=st.get("look"), three=bool(st.get("three")))  # Hindi channel: no on-screen subtitles (owner 2026-12-09)
+                 finish=st.get("finish", True), look=st.get("look"))  # Hindi channel: no on-screen subtitles (owner 2026-12-09)
     pfile = os.path.join(work, "props.json")
     json.dump(props, open(pfile, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Script length {total:.1f}s, {len(scenes)} scenes")
 
     raw = os.path.join(work, "render_raw.mp4")
-    gl = " --gl=angle" if st.get("three") else ""      # 3D scenes (anim/src/three) need the graphics chip
     scale = " --scale=0.5" if preview else ""
     n = os.cpu_count() or 4                          # normal mode: 1/4 of the cores; --fast: 1/2 (owner 2026-12-14)
     cores = int(os.environ.get("WILD_CONCURRENCY") or max(1, n // 2 if os.environ.get("WILD_FAST") else n // 4))
     print("Rendering animation (Remotion)...")
-    _npx(f'remotion render src/index.ts Story "{raw}" --props="{pfile}" --concurrency={cores}{scale} --crf=18 --log=warn{gl}')
+    _npx(f'remotion render src/index.ts Story "{raw}" --props="{pfile}" --concurrency={cores}{scale} --crf=18 --log=warn')
 
     video = os.path.join(out, f"{slug}{'_preview' if preview else ''}.mp4")
     subprocess.run([FFMPEG, "-y", "-v", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5",
@@ -395,7 +394,7 @@ def do_anim(topic, preview=False):
     if not preview and not external and st.get("thumbnail", True):  # one best thumbnail with EVERY video (owner 2026-12-22)
         tf = os.path.join(work, "thumb_props_0.json")
         json.dump(dict(props, thumb=topic.get("thumb")), open(tf, "w", encoding="utf-8"), ensure_ascii=False)
-        _npx(f'remotion still src/index.ts Thumbnail "{os.path.join(out, "thumbnail.png")}" --props="{tf}" --log=warn{gl}')
+        _npx(f'remotion still src/index.ts Thumbnail "{os.path.join(out, "thumbnail.png")}" --props="{tf}" --log=warn')
     if not preview and external:                      # our own Shorts: only <slug>.mp4 + upload.md (owner 2026-12-11)
         if lang != "hi":
             write_srt(segs, os.path.join(out, "subtitles.srt"))

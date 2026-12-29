@@ -6,7 +6,6 @@ import {ALL_LONG_VISUALS, LongThumbArt} from './SeaScenes';
 import {AMAZON_VISUALS, AmazonThumb} from './AmazonScenes';
 import {DINO_VISUALS, DinoThumb} from './DinoScenes';
 import {ICE_VISUALS, IceThumb} from './IceScenes';
-import {CrownBadge, JUNGLE_VISUALS, JungleThumb} from '../three/JungleRaja3D';
 
 // 16:9 long cartoon video composition (1920x1080, 30 fps).
 // Persistent overlays (label pill at top centre, depth meter on the right) are drawn by the composition,
@@ -64,7 +63,7 @@ export type LongVisualProps = {
   sc: LongScene;
 };
 
-export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = {...ALL_LONG_VISUALS, ...AMAZON_VISUALS, ...DINO_VISUALS, ...ICE_VISUALS, ...JUNGLE_VISUALS};
+export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = {...ALL_LONG_VISUALS, ...AMAZON_VISUALS, ...DINO_VISUALS, ...ICE_VISUALS};
 
 // Placeholder shown until scene art is registered in LONG_VISUALS.
 const PlaceholderVisual: React.FC<LongVisualProps> = ({sc}) => (
@@ -177,8 +176,7 @@ const LongSceneView: React.FC<{
       )}
       {s.label && <LabelPill text={s.label} f={f} fps={fps} dur={len} first={i === 0} />}
       {showMeter && <DepthMeter depth={dispDepth} />}
-      {route && typeof s.stop === 'number' && s.visual.startsWith('jr_') && <CrownBadge route={route} stop={s.stop} prev={typeof s.prevStop === 'number' ? s.prevStop : s.stop} f={f} sc={s} />}
-      {route && typeof s.stop === 'number' && !s.visual.startsWith('jr_') && <RouteBadge route={route} stop={s.stop} prev={typeof s.prevStop === 'number' ? s.prevStop : s.stop} f={f} fps={fps} />}
+      {route && typeof s.stop === 'number' && <RouteBadge route={route} stop={s.stop} prev={typeof s.prevStop === 'number' ? s.prevStop : s.stop} f={f} fps={fps} />}
       {i === n - 1 && null}
     </AbsoluteFill>
   );
@@ -328,7 +326,7 @@ export const DepthMeter: React.FC<{depth: number}> = ({depth}) => {
 
 // 1280x720 custom cartoon thumbnail (Peelu + huge anglerfish + glowing lure circled in red).
 export const LongThumb: React.FC<LongThumbProps> = (props) =>
-  props.visual === 'jr_thumb' ? <JungleThumb {...props} /> : props.visual === 'amz_thumb' ? <AmazonThumb {...props} /> : props.visual === 'dino_thumb' ? <DinoThumb {...props} /> : props.visual === 'ice_thumb' ? <IceThumb {...props} /> : <LongThumbArt {...props} />;
+  props.visual === 'amz_thumb' ? <AmazonThumb {...props} /> : props.visual === 'dino_thumb' ? <DinoThumb {...props} /> : props.visual === 'ice_thumb' ? <IceThumb {...props} /> : <LongThumbArt {...props} />;
 
 // Journey badge (bottom-right, inside the 16:9 safe area): the stops of the trip, current one lit.
 export const RouteBadge: React.FC<{route: string[]; stop: number; prev: number; f: number; fps: number}> = ({route, stop, prev, f, fps}) => {

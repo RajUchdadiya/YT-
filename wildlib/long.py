@@ -357,10 +357,9 @@ def do_long(topic, prep=False, frames=None, scale=None, sections=None):
     is_preview = bool(scale and float(scale) < 1.0) and not is_partial
     raw_name = "render_part.mp4" if frames else ("render_partA.mp4" if sections else ("render_preview.mp4" if is_preview else "render_raw.mp4"))
     raw = os.path.join(work, raw_name)
-    gl = " --gl=angle" if topic.get("style", {}).get("three") else ""      # 3D scenes (anim/src/three)
     extra = (f" --frames={frames}" if frames else "") + (f" --scale={scale}" if scale else "")
     print(f"Rendering (Remotion, {LW}x{LH}, scale={scale or 1}, cores={cores})...")
-    _npx(f'remotion render src/index.ts Long "{raw}" --props="{pfile}" --concurrency={cores} --crf=18 --log=warn{gl}{extra}')
+    _npx(f'remotion render src/index.ts Long "{raw}" --props="{pfile}" --concurrency={cores} --crf=18 --log=warn{extra}')
 
     out_name = f"{slug}_part.mp4" if frames else (f"{slug}_partA.mp4" if sections else (f"{slug}_preview.mp4" if is_preview else f"{slug}.mp4"))
     video = os.path.join(out, out_name)
@@ -399,7 +398,7 @@ def do_long(topic, prep=False, frames=None, scale=None, sections=None):
         tf = os.path.join(work, "thumb_props.json")
         json.dump(topic["thumb"], open(tf, "w", encoding="utf-8"), ensure_ascii=False)
         thumb_out = os.path.join(out, "thumbnail.png")
-        _npx(f'remotion still src/index.ts LongThumb "{thumb_out}" --props="{tf}" --log=warn{gl}')
+        _npx(f'remotion still src/index.ts LongThumb "{thumb_out}" --props="{tf}" --log=warn')
         print(f"  thumbnail: {thumb_out}")
 
     print(f"{video} ({total / 60:.2f} min)")

@@ -30,7 +30,7 @@ const rehookScene = (scenes: Scene[]) => {
   return best;
 };
 
-export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.22, drums, total, particles, captions = true, finish = true, look, three}) => {
+export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.22, drums, total, particles, captions = true, finish = true, look}) => {
   const bright = look === 'bright'; // acted cartoon look (2026-12-21): yellow titles, no dark edges, gentle camera so nobody is cut off
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -55,7 +55,7 @@ export const Story: React.FC<StoryProps> = ({scenes, voice, music, musicVol = 0.
             <SceneView idx={i} n={N} len={len} fps={fps} kin={kind(i)} kout={i < N - 1 ? kind(i + 1) : 'fade'}>
               {(f: number) => (
                 <>
-                  <AbsoluteFill style={{transform: bright ? brightCam(i, f, len, fps) : camera(i, f, len, fps, move, i === rehook, !!s.clip), filter: i === 0 && !three ? hookPop(f, fps) : undefined}}>
+                  <AbsoluteFill style={{transform: bright ? brightCam(i, f, len, fps) : camera(i, f, len, fps, move, i === rehook, !!s.clip), filter: i === 0 ? hookPop(f, fps) : undefined}}>
                     {s.clip && <Footage src={s.clip} />}
                     <Vis f={f} dur={len} sc={s} fps={fps} />
                   </AbsoluteFill>
