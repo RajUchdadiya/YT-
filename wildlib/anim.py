@@ -238,7 +238,7 @@ def hinglish_check(topic):
             if top.match(line):
                 inside = any(re.match(rf"^(export )?(const|function) {c}\b", line) for c in comps)
             code = line.split("//")[0]
-            code = re.sub(r"\bat\(sc, '[^']*'", "at(sc, ''", code)  # spoken-word timing lookup, never drawn on screen
+            code = re.sub(r"\b(at|wd)\(sc, '[^']*'", "at(sc, ''", code)  # spoken-word timing lookup, never drawn on screen
             if inside and _DEVA.search(code):
                 errs.append(f"{fn}:{n} {code.strip()[:70]}")
     return errs

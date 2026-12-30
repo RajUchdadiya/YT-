@@ -6,6 +6,7 @@ import {ALL_LONG_VISUALS, LongThumbArt} from './SeaScenes';
 import {AMAZON_VISUALS, AmazonThumb} from './AmazonScenes';
 import {DINO_VISUALS, DinoThumb} from './DinoScenes';
 import {ICE_VISUALS, IceThumb} from './IceScenes';
+import {HAVELI_VISUALS, HaveliThumb} from './HaveliScenes';
 
 // 16:9 long cartoon video composition (1920x1080, 30 fps).
 // Persistent overlays (label pill at top centre, depth meter on the right) are drawn by the composition,
@@ -22,6 +23,7 @@ const HIDE_METER_VISUALS = new Set(['globe_trench', 'question', 'outro_surface',
 const cl = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 
 export type LongScene = {
+  mute?: boolean; who?: string; hold?: number;
   start: number;
   dur: number;
   words: [string, number, number][];
@@ -63,7 +65,7 @@ export type LongVisualProps = {
   sc: LongScene;
 };
 
-export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = {...ALL_LONG_VISUALS, ...AMAZON_VISUALS, ...DINO_VISUALS, ...ICE_VISUALS};
+export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = {...ALL_LONG_VISUALS, ...AMAZON_VISUALS, ...DINO_VISUALS, ...ICE_VISUALS, ...HAVELI_VISUALS};
 
 // Placeholder shown until scene art is registered in LONG_VISUALS.
 const PlaceholderVisual: React.FC<LongVisualProps> = ({sc}) => (
@@ -74,6 +76,9 @@ const PlaceholderVisual: React.FC<LongVisualProps> = ({sc}) => (
     </div>
   </AbsoluteFill>
 );
+
+// scenes marked "mute" (a silent flight) play without music; 0.25 s fades at both ends
+const musicGate = (scenes: LongScene[], t: number) => scenes.reduce((g, s) => s.mute ? Math.min(g, Math.max(0, Math.min(1, Math.max(s.start - t, t - s.start - s.dur) / 0.25))) : g, 1);
 
 export const Long: React.FC<LongProps> = ({scenes, voice, music, musicVol = 0.16, total, route}) => {
   const {fps} = useVideoConfig();
@@ -93,7 +98,7 @@ export const Long: React.FC<LongProps> = ({scenes, voice, music, musicVol = 0.16
         );
       })}
       {voice && <Audio src={staticFile(voice)} />}
-      {music && <Audio src={staticFile(music)} volume={musicVol} />}
+      {music && <Audio src={staticFile(music)} volume={f => musicVol * musicGate(scenes, f / fps)} />}
       {scenes.flatMap((s, i) =>
         (s.sfx || []).map(([at, name, vol], j) => (
           <Sequence key={`x${i}-${j}`} from={Math.max(0, Math.round((s.start + at) * fps))} durationInFrames={Math.round(2.5 * fps)}>
@@ -326,7 +331,7 @@ export const DepthMeter: React.FC<{depth: number}> = ({depth}) => {
 
 // 1280x720 custom cartoon thumbnail (Peelu + huge anglerfish + glowing lure circled in red).
 export const LongThumb: React.FC<LongThumbProps> = (props) =>
-  props.visual === 'amz_thumb' ? <AmazonThumb {...props} /> : props.visual === 'dino_thumb' ? <DinoThumb {...props} /> : props.visual === 'ice_thumb' ? <IceThumb {...props} /> : <LongThumbArt {...props} />;
+  props.visual === 'haveli_thumb' ? <HaveliThumb {...props} /> : props.visual === 'amz_thumb' ? <AmazonThumb {...props} /> : props.visual === 'dino_thumb' ? <DinoThumb {...props} /> : props.visual === 'ice_thumb' ? <IceThumb {...props} /> : <LongThumbArt {...props} />;
 
 // Journey badge (bottom-right, inside the 16:9 safe area): the stops of the trip, current one lit.
 export const RouteBadge: React.FC<{route: string[]; stop: number; prev: number; f: number; fps: number}> = ({route, stop, prev, f, fps}) => {

@@ -1,0 +1,74 @@
+{
+ "slug": "ulta_bhoot_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-tts",
+    "max_gap": 0.3,
+    "style": "Read this Hindi script aloud like a playful, surprised Indian storyteller talking to a friend, full of energy:"
+   }
+  },
+  "tone": "funny",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.24,
+  "particles": "none"
+ },
+ "title": {
+  "hi": "पेड़ पर उल्टा लटका भूत",
+  "en": "The upside-down ghost in the tree"
+ },
+ "scenes": [
+  {
+   "who": "narr",
+   "hi": "दादी के पेड़ पर ये उल्टा कौन लटका है?",
+   "en": "Who is hanging upside down in Dadi's tree?",
+   "title": "Ulta Kaun Latka Hai?",
+   "visual": "ub_hook"
+  },
+  {
+   "who": "Dadi",
+   "hi": "भूत है, भूत! रोज़ रात मेरे अमरूद खा जाता है!",
+   "en": "A ghost, a ghost! It eats my guavas every night!",
+   "title": "Bhoot Hai, Bhoot!",
+   "visual": "ub_dadi"
+  },
+  {
+   "who": "narr",
+   "hi": "गोपू ने टॉर्च मारी, तो भूत ने अपना काला कंबल खोल दिया!",
+   "en": "Gopu shone a torch, and the ghost opened its black blanket!",
+   "title": "Kambal Khul Gaya!",
+   "visual": "ub_open"
+  },
+  {
+   "who": "narr",
+   "hi": "पर वो कंबल नहीं, पंख थे। चेहरा लोमड़ी जैसा, और मुँह में दादी का अमरूद!",
+   "en": "But those were wings, not a blanket. A face like a fox, and Dadi's guava in its mouth!",
+   "title": "Lomdi Jaisa Chehra!",
+   "visual": "ub_face"
+  },
+  {
+   "who": "narr",
+   "hi": "ये है बड़ा चमगादड़। खून नहीं, फल खाता है, और उल्टा लटक कर ही सोता है।",
+   "en": "This is a big fruit bat. It eats fruit, not blood, and it sleeps hanging upside down.",
+   "title": "Khoon Nahi, Phal!",
+   "visual": "ub_sleep"
+  },
+  {
+   "who": "Dadi",
+   "hi": "अच्छा? तो फिर दूसरे पेड़ पर",
+   "en": "Really? Then in the other tree",
+   "title": "To Phir Wo Kaun?",
+   "visual": "ub_loop"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Indian_flying_fox"
+ ]
+}

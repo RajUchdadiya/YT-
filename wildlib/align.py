@@ -14,14 +14,11 @@ def _norm(s):
     return "".join(ch for ch in s if (ch.isalnum() or "ऀ" <= ch <= "ॿ") and ch not in "।॥़")
 
 
-CHUNK = 30.0  # seconds; longer takes drift (makaradhwaj_janm 2:26, 2026-12-11: ~5 s late over 68-82 s, 25 min run)
-
-
 def transcribe(wav, lang="hi", size="small"):
-    """Word timings. A long take (> 45 s) is cut into 30 s pieces, timed in parallel processes and joined:
-    whisper drifts and loops on long audio, the pieces are both accurate and faster."""
+    """Word timings. A long take (> 45 s) is timed in short pieces cut in its pauses: whisper drifts on long audio,
+    and fixed 30 s pieces (cut through words) still garbled 20 s stretches and hid read-aloud instructions
+    (haveli_chudail_hi, 2026-12-30)."""
     import os, subprocess, wave as _w
-    from concurrent.futures import ThreadPoolExecutor
     with _w.open(wav, "rb") as w:
         total = w.getnframes() / w.getframerate()
     if total <= 45:
@@ -47,19 +44,7 @@ def transcribe(wav, lang="hi", size="small"):
                 os.remove(out)
             print(f"  whisper stopped at {stop0:.1f}s of {total:.1f}s: re-timed the rest in short pieces, now to {last:.1f}s")
         return heard
-    from .config import FFMPEG
-    parts, t = [], 0.0
-    while t < total - 0.5:
-        out = f"{wav}.part{len(parts)}.wav"
-        subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{t:.3f}", "-t", f"{CHUNK:.3f}", "-i", wav, out], check=True)
-        parts.append((t, out)); t += CHUNK
-    with ThreadPoolExecutor(max_workers=1) as ex:   # one piece at a time: keeps half the PC free (owner 2026-12-14)
-        res = list(ex.map(lambda p: _transcribe_proc(p[1], lang, size), parts))
-    heard = []
-    for (t0, f), ws in zip(parts, res):
-        heard += [(w, a + t0, b + t0) for w, a, b in ws]
-        os.remove(f)
-    return heard
+    return _transcribe_proc(wav, lang, size, pieces=True)
 
 
 def _quiet_cut(wav, t0, total, lo=5.0, hi=8.0):
@@ -78,11 +63,11 @@ def _quiet_cut(wav, t0, total, lo=5.0, hi=8.0):
     return lo + (int(np.argmin(e)) + win / 2) / sr
 
 
-def _transcribe_proc(wav, lang="hi", size="small"):
+def _transcribe_proc(wav, lang="hi", size="small", pieces=False):
     """Runs whisper in a separate process: its native libraries otherwise crash the later Remotion render."""
     import json, os, subprocess, sys
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    run = lambda sz: subprocess.run([sys.executable, "-m", "wildlib.align", os.path.abspath(wav), lang, sz], capture_output=True,
+    run = lambda sz: subprocess.run([sys.executable, "-m", "wildlib.align", os.path.abspath(wav), lang, sz, *(["pieces"] if pieces else [])], capture_output=True,
                                     text=True, encoding="utf-8", cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                     env=env)
     r = run(size)
@@ -102,6 +87,31 @@ def _transcribe_here(wav, lang, size):
     segs, _ = _MODEL[size].transcribe(wav, language=lang, word_timestamps=True, beam_size=5, vad_filter=False,
                                      condition_on_previous_text=False)  # no repeat loops
     return [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
+
+
+def _transcribe_pieces(wav, lang, size, lo=4.5, hi=9.0):
+    """Like _transcribe_here, but in 4.5-9 s pieces that end in the quietest spot, with one loaded model."""
+    import wave as _w
+    from faster_whisper import WhisperModel
+    with _w.open(wav, "rb") as w:
+        sr, ch = w.getframerate(), w.getnchannels()
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, ch)[:, 0].astype(np.float32) / 32768
+    total, e = len(x) / sr, np.convolve(x * x, np.ones(int(0.25 * sr), np.float32), "same")
+    m = WhisperModel(size, device="cpu", compute_type="int8", cpu_threads=4 if os.environ.get("WILD_FAST") else 3)
+    out, t = [], 0.0
+    while t < total - 0.4:
+        if t + hi >= total:
+            u = total
+        else:
+            a = int((t + lo) * sr)
+            u = (a + int(np.argmin(e[a:int((t + hi) * sr)]))) / sr
+        seg = x[int(t * sr):int(u * sr)]
+        y = np.interp(np.arange(int(len(seg) * 16000 / sr)) * sr / 16000, np.arange(len(seg)), seg)
+        y = np.concatenate([np.zeros(3200), y, np.zeros(8000)]).astype(np.float32)     # 0.2 s before, 0.5 s after
+        ss, _ = m.transcribe(y, language=lang, word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+        out += [(w.word.strip(), max(t, w.start - 0.2 + t), min(u, w.end - 0.2 + t)) for s in ss for w in s.words if len(w.word) < 30]
+        t = u
+    return out
 
 
 def script_start(script_words, heard, k=8):
@@ -226,4 +236,5 @@ def align(script_words, heard, total):
 if __name__ == "__main__":
     import json, sys, warnings
     warnings.filterwarnings("ignore")
-    print(json.dumps(_transcribe_here(sys.argv[1], sys.argv[2], sys.argv[3]), ensure_ascii=False))
+    fn = _transcribe_pieces if sys.argv[4:] == ["pieces"] else _transcribe_here
+    print(json.dumps(fn(sys.argv[1], sys.argv[2], sys.argv[3]), ensure_ascii=False))

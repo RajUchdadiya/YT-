@@ -210,12 +210,64 @@ def meow(rng):
     return sum(_tone(f * k, t) * a for k, a in [(1, 1), (2, .5), (3, .25)]) * np.sin(np.pi * t / 0.7) ** 0.8
 
 
+def _band(rng, n, f0, w):
+    """Noise around f0 Hz (w = width in log units)."""
+    sp = np.fft.rfft(rng.standard_normal(n)); fr = np.fft.rfftfreq(n, 1 / SR)
+    x = np.fft.irfft(sp * np.exp(-((np.log(fr + 1) - np.log(f0)) ** 2) / w), n)
+    return x / (np.std(x) + 1e-9)
+
+
+def shriek(rng):
+    """Barn owl: a long, hoarse, rising screech."""
+    t = _t(1.5); f = 1500 + 900 * np.minimum(1, t / 0.5) - 350 * np.clip((t - 1.0) / 0.5, 0, 1) + 70 * np.sin(2 * np.pi * 41 * t)
+    x = np.tanh(1.6 * (_tone(f, t) + 0.6 * _tone(2 * f, t))) * 0.5 + _band(rng, len(t), 2600, 0.12) * 0.55
+    return x * (0.8 + 0.2 * np.sin(2 * np.pi * 57 * t)) * np.minimum(1, t / 0.07) * np.clip((1.5 - t) / 0.3, 0, 1)
+
+
+def rasp(rng):
+    """Hungry owl chick: a hissing snore, "khrrr"."""
+    t = _t(0.85); x = _band(rng, len(t), 1500, 0.35)
+    return x * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 34 * t))) * np.sin(np.pi * t / 0.85) ** 0.8
+
+
+def phoo(rng):
+    """Blowing out a lamp."""
+    t = _t(0.6); return _band(rng, len(t), 900, 0.6) * np.minimum(1, t / 0.04) * np.exp(-t / 0.18)
+
+
+def chhap(rng):
+    """A rubber slipper slapping a roof."""
+    t = _t(0.35); return _band(rng, len(t), 1100, 0.5) * np.exp(-t / 0.028) + _tone(150 * np.exp(-t * 9) + 60, t) * np.exp(-t / 0.07) * 1.1
+
+
+def tap(rng):
+    """A bare paw on the same roof: softer and duller."""
+    t = _t(0.3); return _tone(230 * np.exp(-t * 14) + 70, t) * np.exp(-t / 0.05) + _band(rng, len(t), 420, 0.4) * np.exp(-t / 0.02) * 0.4
+
+
+def heart(rng):
+    """Two heartbeats."""
+    t = _t(1.6); x = np.zeros(len(t))
+    for d in (0, 0.22, 0.85, 1.07):
+        k = int(d * SR); tt = t[:len(t) - k]; x[k:] += _tone(75 * np.exp(-tt * 7) + 42, tt) * np.exp(-tt / 0.08)
+    return x
+
+
+def bark(rng):
+    t = _t(0.62); x = np.zeros(len(t))
+    for d in (0, 0.3):
+        k = int(d * SR); tt = t[:len(t) - k]; f = 520 * np.exp(-tt * 5) + 190
+        x[k:] += np.tanh(2 * sum(_tone(f * j, tt) / j for j in range(1, 6))) * np.minimum(1, tt / 0.01) * np.exp(-tt / 0.07)
+    return x + _band(rng, len(t), 1400, 0.5) * np.abs(x) * 0.25
+
+
 def make_all(folder):
     os.makedirs(folder, exist_ok=True)
     rng = np.random.default_rng(7)
     for name, fn in [("impact", impact), ("whoosh", whoosh), ("chime", chime), ("buzz", buzz), ("sting", sting), ("wobble", wobble),
                      ("pop", pop), ("boing", boing), ("click", click), ("stone", stone), ("kick", kick), ("flyaway", flyaway), ("groan", groan),
-                     ("glass", glass), ("snore", snore), ("gulp", gulp), ("rewind", rewind), ("creak", creak), ("crunch", crunch), ("ding", ding), ("gavel", gavel), ("howl", howl), ("siren", siren), ("meow", meow)]:
+                     ("glass", glass), ("snore", snore), ("gulp", gulp), ("rewind", rewind), ("creak", creak), ("crunch", crunch), ("ding", ding), ("gavel", gavel), ("howl", howl), ("siren", siren), ("meow", meow),
+                     ("shriek", shriek), ("rasp", rasp), ("phoo", phoo), ("chhap", chhap), ("tap", tap), ("heart", heart), ("bark", bark)]:
         p = os.path.join(folder, f"{name}.wav")
         if not os.path.exists(p):
             _save(fn(rng), p)

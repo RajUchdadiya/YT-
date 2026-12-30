@@ -67,7 +67,7 @@ def check_hinglish(topic):
                 if top.match(line):
                     inside = any(re.match(rf"^(export )?(const|function) {c}\b", line) for c in comps)
                 code = line.split("//")[0]
-                code = re.sub(r"\bat\(sc, '[^']*'", "at(sc, ''", code)
+                code = re.sub(r"\b(at|wd)\(sc, '[^']*'", "at(sc, ''", code)
                 if inside and _DEVA.search(code):
                     errs.append(f"long/{fn}:{n} {code.strip()[:70]}")
     return errs
@@ -81,6 +81,21 @@ def _resolve_parts(topic):
         return [[i] for i in range(nsec)]
     parts = [[idx for idx in p if 0 <= idx < nsec] for p in raw]
     return [p for p in parts if p]
+
+
+def _add_holds(pcm, segs, total, holds):
+    """Acted silence: scene "hold" = extra seconds without speech at the end of that scene (a scream, a silent flight)."""
+    out, segs2, pos, add = [], [], 0, 0.0
+    for i, (g, h) in enumerate(zip(segs, holds)):
+        end = segs[i + 1]["start"] if i + 1 < len(segs) else total
+        cut = len(pcm) if i + 1 == len(segs) else int(end * SR)
+        out.append(pcm[pos:cut])
+        pos = cut
+        segs2.append(dict(g, start=g["start"] + add, dur=end - g["start"] + h, words=[[w, a + add, b + add] for w, a, b in g["words"]]))
+        if h:
+            out.append(np.zeros(int(h * SR), np.int16))
+            add += h
+    return np.concatenate(out), segs2, total + add
 
 
 def narrate(topic, work):
@@ -137,7 +152,9 @@ def narrate(topic, work):
             raise
 
         with wave.open(wav, "rb") as w:
-            pcm_chunks.append(np.frombuffer(w.readframes(w.getnframes()), np.int16))
+            pcm_p = np.frombuffer(w.readframes(w.getnframes()), np.int16)
+        pcm_p, ss, total_p = _add_holds(pcm_p, ss, total_p, [sc.get("hold", 0) for sc in part_scenes])
+        pcm_chunks.append(pcm_p)
         part_durs.append((pi, sec_idxs, total_p, m_ov or pcfg.get("model", "default")))
 
         pos = 0
