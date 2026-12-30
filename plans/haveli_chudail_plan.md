@@ -172,3 +172,86 @@ Rules for all three: original characters, no blood, never show the owl clearly (
 | 8.3 | Kahani | तभी ऊपर छत से आवाज़ आई। छप, टप। छप, टप। जैसे कोई चल रहा हो, सिर्फ़ एक चप्पल पहन कर। | Chhat se dhool girti hai, kadmon ke saath thartharahat |
 | 8.4 | Dadi | गोपू! छुटकी! उठो! मेरी चप्पल चल रही है! | Dadi ki aankhein phat jaati hain, chashma ulta |
 | 8.5 | Kahani | आपको क्या लगता है, छत पर कौन है? कोई चोर, या कोई जानवर? कमेंट में लिखो। जवाब अगले एपिसोड में! | Chhat par chaand ke saamne ek lambi poonchh wali parchhai, muh mein laal chappal |
+
+---
+
+# Upload pack: haveli_chudail_hi (Hindi LONG video, Dadi + Gopu + Chutki, Episode 1)
+
+| | |
+|---|---|
+| **Channel** | जानवर के राज़ (@JaanwarKeRaaz) |
+| **Schedule** | **Sunday 3 Jan 2027, 12:00 PM IST** (Visibility → Schedule) |
+| **Video file** | `haveli_chudail_hi.mp4` (7:16, 16:9, 1920x1080) |
+| **📍 Location** | **Mandawa, Rajasthan** (purani haveliyon wala shehar) |
+| **Category** | Education |
+| **Made for kids** | No (family video for everyone; Yes would turn off comments and notifications) |
+| **Playlist** | Dadi Aur Raaz Ki Kahaniyan (nayi playlist banao, aage ke episode bhi isi mein) |
+
+## 1. Title (copy the ⭐ one)
+1. Purani Haveli Ki Safed Chudail 😱 Khidki Mein Kaun Tha?  ⭐ recommended
+2. Haveli Se Raat 12 Baje Cheekh Kyun Aati Hai?
+3. Dadi Aur Haveli Ki Chudail | Jaanwar Ke Raaz
+
+## 2. Description
+Copy all of it:
+```
+Raat ke theek 12 baje purani haveli se ek cheekh aati hai, aur khidki mein dikhta hai ek safed chehra. Poora gaon kehta hai chudail hai. Par Dadi, Gopu aur Chutki andar jaate hain, kyunki Dadi ki nayi chappal wahin reh gayi hai! Andar unhe kya milta hai, ye dekh kar aap bhi chaunk jaoge.
+
+0:00 Raat Ki Cheekh
+0:33 Dadi Ki Raat
+1:19 Haveli Ke Andar
+2:24 Bina Awaaz
+3:12 Band Kamra
+4:02 Asli Raaz
+5:22 Eentein Aa Gayi
+6:34 Chhat Par Kaun Hai?
+
+Aapko kya lagta hai, Dadi ki chhat par kaun chal raha hai? Chor ya jaanwar? Comment mein bataiye.
+
+#kahani #cartoon #haveli #jaanwarkeraaz
+```
+
+## 3. Tags
+```
+haveli ki chudail, chudail ki kahani, bhootiya haveli, purani haveli, hindi kahani, horror cartoon hindi, dadi ki kahani, cartoon kahani, gaon ki kahani, chudail cartoon, raat ki kahani, rahasya kahani, dadi gopu chutki, jaanwar ke raaz
+```
+
+## 4. Thumbnail
+Upload `thumbnail.png` (this folder). Neeche 3 aur prompts hain, unse bana ke **Test & compare** mein lagao.
+
+## 5. End screen + cards
+- End screen (last 5-20 s): **Subscribe button** + **Video → Best for viewer**. Aakhri 5 second mein sirf chhat wala scene chalta hai, wahi jagah hai.
+- Koi card mat lagao: raaz khulne se pehle viewer bahar nahi jaana chahiye.
+
+## 6. Pinned comment
+Post this as a comment, then pin it:
+```
+Dadi ki chhat par kaun hai? CHOR 🥷 ya JAANWAR 🐾? 👇
+```
+
+## 7. Thumbnail prompts (image AI, for YouTube "Test & compare")
+Upload karte waqt **Experiments** chuno aur 3 thumbnails lagao: `thumbnail.png` + in 3 mein se koi 2.
+Kisi bhi thumbnail mein ullu saaf mat dikhana, warna raaz khul jaayega.
+
+**Prompt 1: Khidki ka chehra (hook wala)**
+```
+YouTube thumbnail, 16:9, detailed 2D Indian cartoon style with thick dark outlines, night scene. In the broken upstairs window of an old ruined Indian haveli glows a huge pale white heart-shaped ghostly face with big hollow black eyes, no mouth and no beak. Full moon behind the haveli. In front, looking up in shock: an Indian grandmother in a maroon and yellow saree with round glasses holding a glowing lantern, a boy in a teal zigzag sweater with a red scarf, and a girl with two hair buns in a mustard frock and blue jacket. Deep blue night with warm lantern light, high contrast, a red circle around the face in the window. Large bold rounded text with a thick black outline at the top left: white line "Raat 12 Baje..." and below it huge yellow "KAUN HAI?". Family-friendly, no blood.
+```
+
+**Prompt 2: Haddiyon wala hall**
+```
+YouTube thumbnail, 16:9, detailed 2D Indian cartoon style with thick dark outlines. Inside a dark blue abandoned haveli hall, a glowing lantern lights a floor covered with tiny white bones. An Indian grandmother in a maroon and yellow saree with round glasses holds the lantern with a shocked face, a boy in a teal zigzag sweater with a red scarf hides behind her, a girl with two hair buns picks up one tiny bone. Above them passes a huge soft white wing shape, its owner not visible. High contrast, warm light against blue darkness. Large bold rounded text with a thick black outline at the top left: white line "Haveli Ke Andar" and below it huge yellow "ITNI HADDIYAN?". Family-friendly, no blood, no gore.
+```
+
+**Prompt 3: Dus aankhein**
+```
+YouTube thumbnail, 16:9, detailed 2D Indian cartoon style with thick dark outlines. On the left, an Indian grandmother in a maroon and yellow saree with round glasses slowly opens an old wooden door, holding a lantern, eyes wide with fear, two scared children behind her. On the right, the room behind the door is pitch black with exactly five pairs of glowing yellow eyes at different heights looking straight at them, bodies not visible. Very high contrast, dark blue and warm orange. Large bold rounded text with a thick black outline at the top left: white line "Dadi, Ruk Jao!" and below it huge yellow "MAT KHOLO!". Family-friendly, no blood.
+```
+
+## Sources (facts, not for the description)
+- https://allaboutbirds.org/guide/barn_owl
+- https://www.audubon.org/magazine/10-fun-facts-about-barn-owls
+- https://web.stanford.edu/group/stanfordbirds/text/uessays/uHow_Owls_Hunt.html
+- https://www.ulsterwildlife.org/node/1584
+- https://barnowltrust.org.uk/barn-owl-facts/owlets-young-barn-owls
+- https://india.mongabay.com/2022/01/artificial-nests-for-barn-owls-help-farmers-befriend-these-natural-rodent-killers/
