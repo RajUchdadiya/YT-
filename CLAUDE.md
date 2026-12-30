@@ -52,6 +52,13 @@ YouTube tests each Short on a small seed audience (~1-1.3k views for us) and wid
 ## 3D REMOVED (owner 2026-12-29)
 The owner stopped the 3D format after the 3D Haathi Short started slowly (26 views at ~3 h) and had all 3D code, packages and files removed. Every new video is **2D animation + facts** (2D BRIGHT ACTED CARTOON LOOK below). Our three best Hindi Shorts are all 2D (hornbill 2.8k, chhipkali_zehar 2.4k, zombie_cockroach 2.1k). Never offer 3D again unless the owner asks; the old code is in git (`3e49294`, folder `anim/src/three`).
 
+## GAON LONG EPISODES (2D, 2026-12-30; template `git show cf7f721:topics/haveli_chudail_hi.json`)
+Main long format: a village "ghost" turns out to be a real animal, solved by Dadi + Gopu + Chutki. Episode 1 = `haveli_chudail_hi` (barn owl, 7:16, for Sun 3 Jan 2027 12 PM); episode 2 answers "chhat par kaun?" (one slipper, long tail). On hold: bat Short `topics/ulta_bhoot_hi.json` (stills approved).
+- Art: `parts/GaonArt.tsx` (`Person` walks with `step`, blinks by itself), `long/HaveliArt.tsx`, `long/HaveliProps.tsx` (sets, props, `Cam` camera path, `wd()` = frame of a spoken word, `talk()`), scenes `HaveliScenes.tsx`, `HaveliMoreA/B.tsx`.
+- Two voices: `speakers` {"Kahani": "Algenib", "Dadi": "Gacrux"} + `who` per scene. Scene `hold` = acted silence after the words, `mute` = no music. Sounds: shriek, rasp, phoo, chhap, tap, heart, bark.
+- Any scene over ~9 s needs a `Cam` move or a second beat, the hook most of all. Never cut a character at the frame edge in a close shot.
+- Check order: `anim/tools/stills_fake.cjs` (before the voice) -> `--prep` -> `anim/tools/stills_real.cjs` (real timing) -> full render (~24 min).
+
 ## BRIGHT ACTED CARTOON LOOK (2026-12-21; CURRENT TEMPLATES for both channels, topics cleared 2026-12-22: Hindi share test `git show f2f933c:topics/kutta_rota_hi.json` (scenes `KuttaScenes.tsx`: desi `Dog`, `Cat`, `Human` kinds dadi/boy, share line "dadi ya mummy ko bhejo"), Hindi `git show f2f933c:topics/zombie_cockroach_hi.json` (71% stayed, ~81% viewed, 0 shares, 1.7k), English `git show f2f933c:topics/drunk_raccoon_en.json` (`RaccoonRig.tsx`/`RaccoonScenes.tsx`, English caption box: keep faces between y 680 and 1370))
 Owner's orders: **no moral, motivation or lesson**, only fun stories (theft, trickery, comedy, fear, a twist). Order of work: story OK -> 6 still pictures with **every character fully inside the frame** -> owner's yes -> animate.
 - `style.look: "bright"`: yellow `BrightTitle`, no vignette/finish, gentle camera, scenes slide (`whip`, or `"in": "down"` into a burrow) instead of a double-image crossfade. `music: "sneaky"` = funny-spooky plucks.
