@@ -1,6 +1,6 @@
 # Long video plan: "Purani Haveli Ki Safed Chudail" (episode 1, Hindi, 16:9, 2D)
 
-**Upload target:** Sunday 3 January 2027, 12:00 PM IST. Haveli Short with a link: same day, 2:00 PM.
+**Upload target:** Friday 1 January 2027, 5:00 PM IST (owner 2026-12-31: Friday evening + the full weekend; was Sunday 12 PM, then Saturday).
 **Status (30 Dec 2026):** story and stills approved, all 60 scenes drawn, two-voice narration done (7:16), final render made the same day. Next: owner uploads; linked haveli Short still to make.
 **Files:** script `topics/haveli_chudail_hi.json`, art kit `anim/src/parts/GaonArt.tsx`, sets/props/timing helpers `anim/src/long/HaveliProps.tsx`, scenes `HaveliScenes.tsx`, `HaveliMoreA.tsx`, `HaveliMoreB.tsx`.
 **Length:** 60 scenes, about 1,055 words = about 6.2 min of speech, about 7 min with the silent action beats.
@@ -180,7 +180,7 @@ Rules for all three: original characters, no blood, never show the owl clearly (
 | | |
 |---|---|
 | **Channel** | जानवर के राज़ (@JaanwarKeRaaz) |
-| **Schedule** | **Sunday 3 Jan 2027, 12:00 PM IST** (Visibility → Schedule) |
+| **Schedule** | **Friday 1 Jan 2027, 5:00 PM IST** (Visibility → Schedule) |
 | **Video file** | `haveli_chudail_hi.mp4` (7:16, 16:9, 1920x1080) |
 | **📍 Location** | **Mandawa, Rajasthan** (purani haveliyon wala shehar) |
 | **Category** | Education |

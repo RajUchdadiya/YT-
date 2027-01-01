@@ -1,0 +1,9 @@
+// from anim/: node tools/stills_story.cjs <slug> <seconds | scene@fraction> ...  Short stills (build/<slug>/t_*.png) + the thumbnail.
+// Real timing from props.json after a preview; before the voice exists, made-up word times (scenes counted from 0, e.g. 2@0.6)
+const {bundle}=require('@remotion/bundler'),{renderStill,selectComposition,openBrowser}=require('@remotion/renderer'),path=require('path'),fs=require('fs');
+(async()=>{const [slug,...L]=process.argv.slice(2),D=path.resolve('../build',slug),T=JSON.parse(fs.readFileSync(path.resolve('../topics',slug+'.json'),'utf8')),J0=path.join(D,'props.json');fs.mkdirSync(D,{recursive:true});
+let p,cur=0;if(fs.existsSync(J0))p=JSON.parse(fs.readFileSync(J0,'utf8'));else{const scenes=T.scenes.map(c=>{const w=c.hi.replace(/<[^>]*>\s*/g,'').split(/\s+/),dur=w.length*.33+.3,s={mood:'day',highlight:[],...c,text:c.hi,sfx:[],start:cur,dur,words:w.map((x,i)=>[x,cur+i*.33,cur+i*.33+.3])};cur+=dur;return s;});p={total:cur,voice:'',music:'',scenes,particles:'none',captions:T.lang!=='hi',finish:true,look:T.style.look};}p.thumb=T.thumb;
+const serveUrl=await bundle({entryPoint:path.resolve('src/index.ts')}),b=await openBrowser('chrome'),o={serveUrl,inputProps:p,puppeteerInstance:b},c=await selectComposition({...o,id:'Story'}),h=await selectComposition({...o,id:'Thumbnail'});
+const J=[['thumb',h,0],...L.map(t=>{const [i,q]=t.split('@');return ['t_'+t.replace('@','_'),c,Math.round((q?p.scenes[+i].start+q*p.scenes[+i].dur:+t)*30)];})];
+await Promise.all([0,1].map(async()=>{while(J.length){const [n,k,frame]=J.shift();await renderStill({...o,composition:k,frame,scale:.35,output:path.join(D,n+'.png')}).catch(e=>console.log('ERR',n,String(e).slice(0,400)));}}));
+await b.close({silent:true});require('fs').rmSync(serveUrl,{recursive:true,force:true});process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});

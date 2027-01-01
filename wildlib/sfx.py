@@ -261,13 +261,55 @@ def bark(rng):
     return x + _band(rng, len(t), 1400, 0.5) * np.abs(x) * 0.25
 
 
+def purr(rng):
+    t = _t(1.5)
+    amp = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 24 * t))
+    breath = np.clip(np.sin(2 * np.pi * 0.7 * t) * 0.5 + 0.6, 0, 1)
+    return _band(rng, len(t), 180, 160) * amp * breath * _env(len(t), 0.1, 0.4) * 1.2
+
+
+def moo(rng):
+    """A buffalo: low, nasal, falling at the end."""
+    t = _t(1.5); f = 118 + 46 * np.sin(np.pi * np.minimum(1, t / 1.1)) - 22 * t + 3 * np.sin(2 * np.pi * 6 * t)
+    x = sum(_tone(f * k, t) * a for k, a in [(1, 1), (2, .9), (3, .8), (4, .5), (5, .35), (6, .2), (7, .15)])
+    return np.tanh(x * 0.6) * np.minimum(1, t / 0.16) * np.clip((1.5 - t) / 0.45, 0, 1)
+
+
+def cry(rng):
+    """Something in the dark that sounds like a small child: two soft wails (no words)."""
+    t = _t(2.3); x = np.zeros(len(t))
+    for d, L in ((0, 0.95), (1.15, 1.1)):
+        k = int(d * SR); tt = t[:min(len(t) - k, int(L * SR))]; u = tt / L
+        f = 430 + 170 * np.sin(np.pi * np.minimum(1, u * 1.5)) - 130 * u + 9 * np.sin(2 * np.pi * 6.5 * tt)
+        x[k:k + len(tt)] += sum(_tone(f * m, tt) * a for m, a in [(1, 1), (2, .75), (3, .4), (4, .18)]) * np.sin(np.pi * u) ** 0.6
+    return x
+
+
+def flutter(rng):
+    """Wings beating close by."""
+    t = _t(1.1); b = np.clip(np.sin(2 * np.pi * (15 - 3 * t) * t), 0, 1) ** 2
+    return _band(rng, len(t), 620, 0.7) * b * np.minimum(1, t / 0.03) * np.clip((1.1 - t) / 0.35, 0, 1)
+
+
+def engine(rng):
+    """An old jeep coming up and stopping."""
+    t = _t(2.4); f = 46 + 26 * np.sin(np.pi * np.minimum(1, t / 2.0)) ** 2
+    x = np.tanh(1.8 * (_tone(f, t) + 0.7 * _tone(2 * f, t) + 0.4 * _tone(3.02 * f, t))) + _band(rng, len(t), 240, 0.5) * 0.35
+    return x * (0.8 + 0.2 * np.sin(2 * np.pi * f / 2 * t)) * np.minimum(1, t / 0.5) * np.clip((2.4 - t) / 0.6, 0, 1)
+
+
+def splash(rng):
+    t = _t(0.9); return _band(rng, len(t), 1500, 0.9) * (np.exp(-t / 0.12) + 0.35 * np.exp(-((t - 0.28) / 0.1) ** 2)) * np.minimum(1, t / 0.01)
+
+
 def make_all(folder):
     os.makedirs(folder, exist_ok=True)
     rng = np.random.default_rng(7)
     for name, fn in [("impact", impact), ("whoosh", whoosh), ("chime", chime), ("buzz", buzz), ("sting", sting), ("wobble", wobble),
                      ("pop", pop), ("boing", boing), ("click", click), ("stone", stone), ("kick", kick), ("flyaway", flyaway), ("groan", groan),
                      ("glass", glass), ("snore", snore), ("gulp", gulp), ("rewind", rewind), ("creak", creak), ("crunch", crunch), ("ding", ding), ("gavel", gavel), ("howl", howl), ("siren", siren), ("meow", meow),
-                     ("shriek", shriek), ("rasp", rasp), ("phoo", phoo), ("chhap", chhap), ("tap", tap), ("heart", heart), ("bark", bark)]:
+                     ("shriek", shriek), ("rasp", rasp), ("phoo", phoo), ("chhap", chhap), ("tap", tap), ("heart", heart), ("bark", bark), ("purr", purr),
+                     ("moo", moo), ("cry", cry), ("flutter", flutter), ("engine", engine), ("splash", splash)]:
         p = os.path.join(folder, f"{name}.wav")
         if not os.path.exists(p):
             _save(fn(rng), p)

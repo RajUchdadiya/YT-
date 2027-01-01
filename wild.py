@@ -146,11 +146,11 @@ def low_cpu(fast):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "render", "all", "anim", "preview", "long", "upload", "ideas"])
+    ap.add_argument("cmd", choices=["fetch", "render", "all", "anim", "preview", "long", "upload", "ideas", "check"])
     ap.add_argument("topic")
     ap.add_argument("--voice", default="hi", help="spoken language (default hi)")
     ap.add_argument("--text", default="en", help="subtitle/on-screen language (default en)")
-    ap.add_argument("--prep", action="store_true", help="long: voice + music + props only")
+    ap.add_argument("--prep", action="store_true", help="anim/long: voice + music + props only")
     ap.add_argument("--frames", help="long: render only these frames, e.g. 0-300")
     ap.add_argument("--scale", help="long: render scale, e.g. 0.5")
     ap.add_argument("--sections", help="long: only the first N sections")
@@ -162,8 +162,13 @@ def main():
         from wildlib import ideas
         print(ideas.run(a.topic, os.path.dirname(os.path.abspath(__file__))))
         return
-    topic = json.load(open(a.topic, encoding="utf-8"))
+    from wildlib import voice
+    topic = voice.prepare(json.load(open(a.topic, encoding="utf-8")))
     t0 = time.time()
+    if a.cmd == "check":                     # script check before any voice request
+        from wildlib import check
+        print("\n".join(check.script(topic)) or "script OK")
+        return
     if a.cmd == "upload":
         from wildlib import upload
         out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", topic["slug"])
@@ -174,7 +179,7 @@ def main():
         long.do_long(topic, prep=a.prep, frames=a.frames, scale=a.scale, sections=a.sections)
     if a.cmd in ("anim", "preview"):
         from wildlib import anim
-        anim.do_anim(topic, preview=a.cmd == "preview")
+        anim.do_anim(topic, preview=a.cmd == "preview", prep=a.prep)
     if a.cmd in ("fetch", "all"):
         do_fetch(topic)
     if a.cmd in ("render", "all"):

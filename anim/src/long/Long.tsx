@@ -7,6 +7,8 @@ import {AMAZON_VISUALS, AmazonThumb} from './AmazonScenes';
 import {DINO_VISUALS, DinoThumb} from './DinoScenes';
 import {ICE_VISUALS, IceThumb} from './IceScenes';
 import {HAVELI_VISUALS, HaveliThumb} from './HaveliScenes';
+import {CHHAT_VISUALS} from './ChhatScenes';
+import {KUAN_VISUALS} from './KuanScenes';
 
 // 16:9 long cartoon video composition (1920x1080, 30 fps).
 // Persistent overlays (label pill at top centre, depth meter on the right) are drawn by the composition,
@@ -29,6 +31,7 @@ export type LongScene = {
   words: [string, number, number][];
   visual: string;
   label?: string;
+  labelAt?: number;   // seconds into the scene (topic: "label_at": "@word"), so a label never tells the reveal early
   depth?: number;
   prevDepth?: number;
   meter?: boolean;
@@ -65,7 +68,7 @@ export type LongVisualProps = {
   sc: LongScene;
 };
 
-export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = {...ALL_LONG_VISUALS, ...AMAZON_VISUALS, ...DINO_VISUALS, ...ICE_VISUALS, ...HAVELI_VISUALS};
+export const LONG_VISUALS: Record<string, React.FC<LongVisualProps>> = {...ALL_LONG_VISUALS, ...AMAZON_VISUALS, ...DINO_VISUALS, ...ICE_VISUALS, ...HAVELI_VISUALS, ...CHHAT_VISUALS, ...KUAN_VISUALS};
 
 // Placeholder shown until scene art is registered in LONG_VISUALS.
 const PlaceholderVisual: React.FC<LongVisualProps> = ({sc}) => (
@@ -179,7 +182,7 @@ const LongSceneView: React.FC<{
           />
         </AbsoluteFill>
       )}
-      {s.label && <LabelPill text={s.label} f={f} fps={fps} dur={len} first={i === 0} />}
+      {s.label && <LabelPill text={s.label} f={f - Math.round((s.labelAt || 0) * fps)} fps={fps} dur={len - Math.round((s.labelAt || 0) * fps)} first={i === 0} />}
       {showMeter && <DepthMeter depth={dispDepth} />}
       {route && typeof s.stop === 'number' && <RouteBadge route={route} stop={s.stop} prev={typeof s.prevStop === 'number' ? s.prevStop : s.stop} f={f} fps={fps} />}
       {i === n - 1 && null}

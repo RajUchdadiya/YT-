@@ -1,0 +1,272 @@
+{
+ "slug": "chamgadar_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-lite-tts",
+    "max_gap": 0.3,
+    "speakers": {
+     "Kahani": "Algenib",
+     "Dadi": "Gacrux"
+    },
+    "speaker_styles": {
+     "Dadi": "funny, bossy old Indian grandmother, lively pace"
+    }
+   }
+  },
+  "tone": "funny",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.24,
+  "particles": "none"
+ },
+ "title": {
+  "hi": "पेड़ पर उल्टा कौन लटका है",
+  "en": "Who hangs upside down in the tree"
+ },
+ "scenes": [
+  {
+   "who": "Kahani",
+   "act": "urgent, stopping a friend",
+   "hi": "रुको! पत्थर मत मारो, पहले इसका कंबल खुलने दो!",
+   "en": "Stop! Don't throw that stone, let its blanket open first!",
+   "title": "Patthar Mat Maaro!",
+   "visual": "um_hook",
+   "sfx": [
+    [
+     0,
+     "impact",
+     0.3
+    ],
+    [
+     "@मत",
+     "whoosh",
+     0.22
+    ],
+    [
+     "@कंबल",
+     "creak",
+     0.3
+    ]
+   ],
+   "intensity": 0.9
+  },
+  {
+   "who": "Dadi",
+   "act": "plain",
+   "hi": "अरे भूत है, भूत! रोज़ रात मेरे अमरूद खा जाता है!",
+   "en": "It's a ghost, a ghost! It eats my guavas every night!",
+   "title": "Bhoot Hai, Bhoot!",
+   "visual": "um_dadi",
+   "sfx": [
+    [
+     "@भूत",
+     "shriek",
+     0.15
+    ],
+    [
+     "@खा+0.1",
+     "boing",
+     0.32
+    ]
+   ],
+   "intensity": 0.8
+  },
+  {
+   "who": "Kahani",
+   "act": "plain",
+   "hi": "तभी गोपू ने टॉर्च मारी, और कंबल खुल गया! पर वो कंबल था ही नहीं, पंख थे!",
+   "en": "Then Gopu switched on his torch, and the blanket opened! But it was no blanket, it was wings!",
+   "title": "Kambal Khul Gaya!",
+   "visual": "um_open",
+   "sfx": [
+    [
+     "@टॉर्च",
+     "click",
+     0.5
+    ],
+    [
+     "@खुल",
+     "whoosh",
+     0.42
+    ],
+    [
+     "@पंख",
+     "flyaway",
+     0.14
+    ]
+   ],
+   "intensity": 0.95
+  },
+  {
+   "who": "Kahani",
+   "act": "plain",
+   "hi": "चेहरा बिल्कुल लोमड़ी का, और मुँह में दादी का अमरूद!",
+   "en": "The face of a fox, and Dadi's guava in its mouth!",
+   "title": "Lomdi Ka Chehra?!",
+   "visual": "um_face",
+   "sfx": [
+    [
+     "@लोमड़ी+0.42",
+     "boing",
+     0.18
+    ],
+    [
+     "@अमरूद+0.3",
+     "crunch",
+     0.4
+    ]
+   ],
+   "intensity": 0.75
+  },
+  {
+   "who": "Kahani",
+   "act": "amused, revealing a surprise",
+   "hi": "पर ये चमगादड़ चोर नहीं, माली है! फल यहाँ खाता है, और बीज सात किलोमीटर दूर तक गिरा आता है, फिर वहीं नए पेड़ उगते हैं!",
+   "en": "But this bat is no thief, it's a gardener! It eats the fruit here, drops the seeds up to seven kilometres away, and new trees grow there!",
+   "title": "Chor Ya Maali?",
+   "visual": "um_maali",
+   "sfx": [
+    [
+     "@माली+0.47",
+     "pop",
+     0.35
+    ],
+    [
+     "@फल",
+     "whoosh",
+     0.3
+    ],
+    [
+     "@सात",
+     "rewind",
+     0.15
+    ],
+    [
+     "@नए",
+     "chime",
+     0.18
+    ],
+    [
+     "@पेड़+0.1",
+     "pop",
+     0.3
+    ]
+   ],
+   "intensity": 0.7
+  },
+  {
+   "who": "Kahani",
+   "act": "plain",
+   "hi": "क्या पता, दादी का पेड़ भी इसी ने लगाया हो!",
+   "en": "Who knows, maybe it planted Dadi's tree too!",
+   "title": "Ye Ped Kisne Lagaya?",
+   "visual": "um_ped",
+   "sfx": [
+    [
+     "@दादी",
+     "ding",
+     0.25
+    ],
+    [
+     "@लगाया+0.3",
+     "wobble",
+     0.25
+    ]
+   ],
+   "intensity": 0.6
+  },
+  {
+   "who": "Dadi",
+   "act": "plain",
+   "hi": "अच्छा? तो फिर दूसरे पेड़ पर ये कौन लटका है?",
+   "en": "Really? Then who is hanging in the other tree?",
+   "title": "Ab Ye Kaun?",
+   "visual": "um_loop",
+   "sfx": [
+    [
+     "@दूसरे",
+     "sting",
+     0.22
+    ],
+    [
+     "@कौन+0.05",
+     "creak",
+     0.16
+    ]
+   ],
+   "intensity": 0.9,
+   "pause": 0.12
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Indian_flying_fox",
+  "https://journals.tubitak.gov.tr/zoology/vol40/iss3/17 (Lahore: P. giganteus disperses seeds; guava among the fruits)",
+  "https://india.mongabay.com/2024/05/understanding-roosting-habits-of-the-indian-flying-fox-to-improve-conservation/amp/ (mahua seeds carried as far as 7 km)"
+ ],
+ "thumb": {
+  "title": "Ulta Kaun Latka Hai?",
+  "sub": "",
+  "visual": "um_hook",
+  "mood": "night",
+  "scene": 0,
+  "f": 12,
+  "top": "Patthar Mat Maaro!",
+  "big": "Ulta Kaun?",
+  "ring": [
+   530,
+   1175,
+   175
+  ],
+  "arrow": [
+   745,
+   1060,
+   50
+  ]
+ },
+ "upload": {
+  "titles": [
+   "Raat Ko Ped Par Ulta Kaun Latka Hai? 😱",
+   "Ruko! Ped Ke Bhoot Ko Patthar Mat Maaro 😱",
+   "Dadi Ke Amrood Roz Raat Kaun Khata Hai? 😱"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#bhoot",
+   "#dadi"
+  ],
+  "hashtags": [
+   "#jaanwarkeraaz",
+   "#cartoon",
+   "#facts"
+  ],
+  "description": "Ruko, patthar mat maaro! 😱 Dadi ke amrood ke ped par roz raat koi ulta latka rehta hai. Gopu ne torch maari to kaala kambal khula, aur phir jo nikla us par Dadi ko bhi yakeen nahi hua.\n\nRaat ko aapke ped par ye dikhe to: PATTHAR ya TORCH? 👇\n\n#shorts #bhoot #dadi #jaanwarkeraaz",
+  "tags": [
+   "chamgadar",
+   "chamgadar ki kahani",
+   "chamgadar cartoon",
+   "chamgadar kya khata hai",
+   "chamgadar ulta kyu latakta hai",
+   "bhoot ki kahani",
+   "bhoot wala cartoon",
+   "ped par bhoot",
+   "dadi ki kahani",
+   "gaon ki kahani",
+   "fruit bat",
+   "indian flying fox",
+   "bat facts in hindi",
+   "jaanwar ke raaz",
+   "hindi cartoon"
+  ],
+  "location": "India",
+  "playlist": "Dadi Aur Raaz Ki Kahaniyan",
+  "pinned_comment": "Raat ko ped par ye dikhe to: PATTHAR 🪨 ya TORCH 🔦? 👇"
+ },
+ "_note": "Remake (2027-01-01) of ulta_bhoot_hi on the makdi opening: 'Ruko!' order + stone about to be thrown, ghost -> bat -> gardener."
+}

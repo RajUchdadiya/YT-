@@ -275,35 +275,21 @@ def _like(spec, sg):
 
 def quality_gate(video, topic, scenes, lang, total, vc):
     """Small things that quietly fail a Short, checked on the FINAL file (owner 2026-12-23: "chote chote effect hee
-    daily hmare video ko fail kar rahe he"). Prints PASS or a list of problems to fix before delivering."""
-    from . import align
+    daily hmare video ko fail kar rahe he"). The shared checks (Shorts + long) live in check.py."""
+    from . import check
+    out = check.video(video, scenes, lang)
     bad = []
     if float(vc.get("tempo", 1.0)) > 1.0:
-        bad.append(f"voice sped up (tempo {vc['tempo']})")
-    nwords = sum(len(sc[lang].split()) for sc in topic["scenes"])
-    wpm = nwords / max(total, 1) * 60
+        bad.append(f"FIX voice sped up (tempo {vc['tempo']})")
+    wpm = sum(len(sc[lang].split()) for sc in topic["scenes"]) / max(total, 1) * 60
     if lang == "en" and wpm > 175:
-        bad.append(f"English speech {wpm:.0f} words/min (aim 150-165)")
-    w0 = scenes[0]["words"][0][1] if scenes[0]["words"] else 0
-    if w0 > 0.35:
-        bad.append(f"voice starts late at {w0:.2f}s (hook must speak from 0.0 s)")
-    gaps = [(b[1] - a[2], a[0]) for sc in scenes for a, b in zip(sc["words"], sc["words"][1:]) if b[1] - a[2] > 0.9]
-    if gaps:
-        bad.append(f"{len(gaps)} long silence(s) inside the speech (longest {max(gaps)[0]:.1f}s)")
-    try:                                            # can the words still be heard over music + sfx?
-        tmp = os.path.join(os.path.dirname(video), "_qc.wav")
-        subprocess.run([FFMPEG, "-y", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", tmp], check=True)
-        heard = align.transcribe(tmp, lang)
-        os.remove(tmp)
-        q = align.quality([w for sc in topic["scenes"] for w in sc[lang].split()], heard)
-        if q < (0.6 if lang == "en" else 0.5):
-            bad.append(f"speech hard to hear in the final mix (only {q:.0%} recognised): lower music/sfx")
-    except Exception as e:
-        bad.append(f"could not check speech clarity ({type(e).__name__})")
-    return [f"QUALITY GATE: {'PASS' if not bad else 'FIX BEFORE DELIVERING'} ({wpm:.0f} wpm, {total:.1f}s)"] + ["  - " + b for b in bad]
+        bad.append(f"FIX English speech {wpm:.0f} words/min (aim 150-165)")
+    if bad:
+        out[0] = out[0].replace("PASS", "FIX BEFORE DELIVERING")
+    return out + ["  - " + b for b in bad]
 
 
-def do_anim(topic, preview=False):
+def do_anim(topic, preview=False, prep=False):
     slug = topic["slug"]
     work = os.path.join(ROOT, "build", slug); out = os.path.join(ROOT, "output", slug)
     pub = os.path.join(ANIM, "public", slug)
@@ -324,6 +310,10 @@ def do_anim(topic, preview=False):
             raise RuntimeError("Hindi channel on-screen text must be Hinglish (English letters), found Devanagari in: "
                                + "; ".join(errs[:12]) + (f" ... (+{len(errs) - 12} more)" if len(errs) > 12 else ""))
 
+    if not external:
+        from . import check
+        for line in check.script(topic):
+            print("  script: " + line)
     print("Voice...")
     vcfg = topic.setdefault("style", {}).setdefault("voice", {})
     vcfg[lang] = {**MANDATORY_VOICE, **vcfg.get(lang, {})}
@@ -377,6 +367,8 @@ def do_anim(topic, preview=False):
     pfile = os.path.join(work, "props.json")
     json.dump(props, open(pfile, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Script length {total:.1f}s, {len(scenes)} scenes")
+    if prep:                                         # voice + timing only; then anim/tools/stills_story.cjs shows real moments
+        return print(f"  prepared: {pfile}")
 
     raw = os.path.join(work, "render_raw.mp4")
     scale = " --scale=0.5" if preview else ""

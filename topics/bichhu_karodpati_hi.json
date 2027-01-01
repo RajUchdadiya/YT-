@@ -1,0 +1,330 @@
+{
+ "slug": "bichhu_karodpati_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-lite-tts",
+    "max_gap": 0.3,
+    "speakers": {
+     "Kahani": "Algenib",
+     "Dadi": "Gacrux"
+    },
+    "speaker_styles": {
+     "Dadi": "funny bossy old Indian grandmother, quick and lively, hardly pausing"
+    }
+   }
+  },
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.24,
+  "particles": "none"
+ },
+ "title": {
+  "hi": "बिच्छू का ज़हर कितने रुपये लीटर है",
+  "en": "How much does a litre of scorpion venom cost"
+ },
+ "scenes": [
+  {
+   "who": "Kahani",
+   "act": "urgent, stopping someone",
+   "hi": "रुको! इसे मत मारो, ये बिच्छू करोड़पति है!",
+   "en": "Stop! Don't hit it, this scorpion is a millionaire!",
+   "title": "Ye Karodpati Hai!",
+   "visual": "bk_hook",
+   "sfx": [
+    [
+     0,
+     "impact",
+     0.3
+    ],
+    [
+     "@मारो",
+     "whoosh",
+     0.35
+    ],
+    [
+     "@करोड़पति",
+     "ding",
+     0.35
+    ],
+    [
+     "@करोड़पति+0.15",
+     "pop",
+     0.4
+    ]
+   ],
+   "intensity": 0.9
+  },
+  {
+   "who": "Kahani",
+   "act": "plain",
+   "hi": "कहते हैं इसका एक लीटर ज़हर, करीब सौ करोड़ रुपये का है!",
+   "en": "They say one litre of its venom costs about a hundred crore rupees!",
+   "title": "1 Litre Zehar?!",
+   "visual": "bk_daam",
+   "sfx": [
+    [
+     "@लीटर",
+     "pop",
+     0.35
+    ],
+    [
+     "@ज़हर",
+     "gulp",
+     0.3
+    ],
+    [
+     "@सौ",
+     "ding",
+     0.4
+    ],
+    [
+     "@सौ+0.15",
+     "chime",
+     0.25
+    ]
+   ],
+   "intensity": 0.85
+  },
+  {
+   "who": "Kahani",
+   "act": "trying not to laugh",
+   "hi": "बस, चाचा ने बाल्टी उठाई, और बिच्छू को गाय समझ कर दुहने बैठ गए!",
+   "en": "So uncle grabbed a bucket and sat down to milk the scorpion like a cow!",
+   "title": "Balti Lao!",
+   "visual": "bk_dudh",
+   "sfx": [
+    [
+     "@बाल्टी",
+     "click",
+     0.4
+    ],
+    [
+     "@उठाई",
+     "whoosh",
+     0.3
+    ],
+    [
+     "@गाय",
+     "boing",
+     0.4
+    ],
+    [
+     "@दुहने",
+     "pop",
+     0.3
+    ],
+    [
+     "@दुहने+0.25",
+     "pop",
+     0.3
+    ]
+   ],
+   "intensity": 0.8
+  },
+  {
+   "who": "Kahani",
+   "act": "plain",
+   "hi": "पर एक बार में निकला कितना? चुटकी भर नमक से भी कम!",
+   "en": "But how much came out in one go? Less than a pinch of salt!",
+   "title": "Kitna Nikla?",
+   "visual": "bk_boond",
+   "sfx": [
+    [
+     "@निकला",
+     "gulp",
+     0.25
+    ],
+    [
+     "@कितना",
+     "wobble",
+     0.28
+    ],
+    [
+     "@चुटकी",
+     "pop",
+     0.35
+    ],
+    [
+     "@नमक",
+     "creak",
+     0.25
+    ],
+    [
+     "@कम+0.42",
+     "ding",
+     0.22
+    ]
+   ],
+   "intensity": 0.6
+  },
+  {
+   "who": "Kahani",
+   "act": "plain",
+   "hi": "मतलब एक लीटर के लिए पाँच लाख बार दुहो। रोज़ एक बार, तो लगेंगे तेरह सौ साल!",
+   "en": "So for one litre, milk it five lakh times. Once a day, that takes thirteen hundred years!",
+   "title": "Hisaab Lagao!",
+   "visual": "bk_saal",
+   "sfx": [
+    [
+     "@पाँच",
+     "rewind",
+     0.2
+    ],
+    [
+     "@लाख",
+     "ding",
+     0.35
+    ],
+    [
+     "@रोज़",
+     "whoosh",
+     0.3
+    ],
+    [
+     "@तेरह",
+     "impact",
+     0.35
+    ],
+    [
+     "@साल",
+     "groan",
+     0.25
+    ]
+   ],
+   "intensity": 0.85
+  },
+  {
+   "who": "Kahani",
+   "act": "amused, sharing gossip",
+   "hi": "और असली झटका तो अब है। वो करोड़ों वाला बिच्छू रेगिस्तान में रहता है, चाचा तो किसी और को पकड़े बैठे हैं!",
+   "en": "And now the real shock. The one worth crores lives in the desert, uncle is sitting with somebody else!",
+   "title": "Asli Jhatka!",
+   "visual": "bk_jhatka",
+   "sfx": [
+    [
+     "@झटका",
+     "sting",
+     0.25
+    ],
+    [
+     "@करोड़ों",
+     "chime",
+     0.25
+    ],
+    [
+     "@रेगिस्तान",
+     "whoosh",
+     0.25
+    ],
+    [
+     "@चाचा",
+     "rewind",
+     0.2
+    ],
+    [
+     "@और:2",
+     "boing",
+     0.4
+    ],
+    [
+     "@पकड़े",
+     "tap",
+     0.35
+    ]
+   ],
+   "intensity": 0.9
+  },
+  {
+   "who": "Dadi",
+   "act": "plain",
+   "hi": "अच्छा? तो फिर लाओ मेरी चप्पल!",
+   "en": "Is that so? Then bring me my slipper!",
+   "title": "Chappal Ya Balti?",
+   "visual": "bk_loop",
+   "sfx": [
+    [
+     "@लाओ",
+     "whoosh",
+     0.22
+    ],
+    [
+     "@मेरी",
+     "sting",
+     0.1
+    ],
+    [
+     "@मेरी+0.1",
+     "pop",
+     0.22
+    ]
+   ],
+   "intensity": 0.85,
+   "pause": 0.12
+  }
+ ],
+ "thumb": {
+  "title": "1 Litre Zehar",
+  "sub": "",
+  "visual": "bk_hook",
+  "mood": "day",
+  "scene": 0,
+  "f": 12,
+  "top": "1 Litre Zehar",
+  "big": "₹100 Crore?",
+  "ring": [
+   545,
+   1205,
+   205
+  ]
+ },
+ "sources": [
+  "https://science.howstuffworks.com/most-expensive-liquid.htm",
+  "https://news.yahoo.com/why-scorpion-venom-most-expensive-160636185.html",
+  "https://animaldiversity.org/accounts/Leiurus_quinquestriatus",
+  "https://tradingeconomics.com/india/currency"
+ ],
+ "upload": {
+  "titles": [
+   "Bichhu Ka Zehar Kitne Rupaye Litre Hai? 🦂",
+   "Is Bichhu Ko Mat Maaro, Karodpati Hai 🦂",
+   "1 Litre Bichhu Ka Zehar Kitne Ka? 🦂"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#bichhu",
+   "#scorpion"
+  ],
+  "hashtags": [
+   "#jaanwarkeraaz",
+   "#cartoon",
+   "#facts"
+  ],
+  "description": "Kehte hain bichhu ka ek litre zehar kareeb sau crore rupaye ka hota hai! 🦂 Ye sunte hi Chacha balti lekar bichhu duhne baith gaye. Phir jo hisaab nikla, wo sun kar Dadi ne seedha chappal maang li. (Ye keemat ek andaaza hai. Bichhu ko kabhi haath mat lagana.)\n\nAap hote to kya uthaate, CHAPPAL ya BALTI? 👇\n\n#shorts #bichhu #scorpion #jaanwarkeraaz",
+  "tags": [
+   "bichhu ka zehar",
+   "bichhu ka jahar kitne rupaye litre hai",
+   "bichhu ka jahar ki kimat",
+   "bichhu ki kimat",
+   "bichhu",
+   "bichhu cartoon",
+   "bichhu ki kahani",
+   "scorpion",
+   "scorpion venom price",
+   "scorpion facts in hindi",
+   "sabse mehnga zehar",
+   "jaanwar ke raaz",
+   "animal facts hindi",
+   "hindi cartoon"
+  ],
+  "location": "Rajasthan, India",
+  "playlist": "Ghar Ke Jaanwar",
+  "pinned_comment": "Aap hote to kya uthaate? CHAPPAL 🩴 ya BALTI 🪣? 👇"
+ }
+}

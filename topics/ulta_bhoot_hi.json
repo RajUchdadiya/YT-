@@ -10,7 +10,11 @@
     "voice": "Algenib",
     "model": "gemini-3.8-flash-tts",
     "max_gap": 0.3,
-    "style": "Read this Hindi script aloud like a playful, surprised Indian storyteller talking to a friend, full of energy:"
+    "style": "Read this funny Hindi cartoon story aloud with natural comic timing, lively and clear. Kahani is a playful, surprised Indian storyteller talking to a friend. Dadi is a dramatic, bossy old Indian grandmother. Speak only the lines:",
+    "speakers": {
+     "Kahani": "Algenib",
+     "Dadi": "Gacrux"
+    }
    }
   },
   "tone": "funny",
@@ -26,49 +30,225 @@
  },
  "scenes": [
   {
-   "who": "narr",
+   "who": "Kahani",
    "hi": "दादी के पेड़ पर ये उल्टा कौन लटका है?",
    "en": "Who is hanging upside down in Dadi's tree?",
    "title": "Ulta Kaun Latka Hai?",
-   "visual": "ub_hook"
+   "visual": "ub_hook",
+   "sfx": [
+    [
+     0,
+     "impact",
+     0.3
+    ],
+    [
+     "@उल्टा",
+     "creak",
+     0.3
+    ],
+    [
+     "@कौन",
+     "sting",
+     0.2
+    ]
+   ],
+   "intensity": 0.85
   },
   {
    "who": "Dadi",
    "hi": "भूत है, भूत! रोज़ रात मेरे अमरूद खा जाता है!",
    "en": "A ghost, a ghost! It eats my guavas every night!",
    "title": "Bhoot Hai, Bhoot!",
-   "visual": "ub_dadi"
+   "visual": "ub_dadi",
+   "sfx": [
+    [
+     "@भूत",
+     "shriek",
+     0.18
+    ],
+    [
+     "@भूत:2",
+     "impact",
+     0.25
+    ],
+    [
+     "@खा",
+     "boing",
+     0.35
+    ]
+   ],
+   "intensity": 0.8
   },
   {
-   "who": "narr",
+   "who": "Kahani",
    "hi": "गोपू ने टॉर्च मारी, तो भूत ने अपना काला कंबल खोल दिया!",
    "en": "Gopu shone a torch, and the ghost opened its black blanket!",
    "title": "Kambal Khul Gaya!",
-   "visual": "ub_open"
+   "visual": "ub_open",
+   "sfx": [
+    [
+     "@टॉर्च",
+     "click",
+     0.5
+    ],
+    [
+     "@खोल",
+     "whoosh",
+     0.45
+    ],
+    [
+     "@खोल+0.15",
+     "impact",
+     0.35
+    ]
+   ],
+   "intensity": 0.95
   },
   {
-   "who": "narr",
+   "who": "Kahani",
    "hi": "पर वो कंबल नहीं, पंख थे। चेहरा लोमड़ी जैसा, और मुँह में दादी का अमरूद!",
    "en": "But those were wings, not a blanket. A face like a fox, and Dadi's guava in its mouth!",
    "title": "Lomdi Jaisa Chehra!",
-   "visual": "ub_face"
+   "visual": "ub_face",
+   "sfx": [
+    [
+     "@पंख",
+     "flyaway",
+     0.12
+    ],
+    [
+     "@पंख",
+     "whoosh",
+     0.35
+    ],
+    [
+     "@लोमड़ी",
+     "boing",
+     0.25
+    ],
+    [
+     "@अमरूद",
+     "crunch",
+     0.42
+    ]
+   ],
+   "intensity": 0.75
   },
   {
-   "who": "narr",
+   "who": "Kahani",
    "hi": "ये है बड़ा चमगादड़। खून नहीं, फल खाता है, और उल्टा लटक कर ही सोता है।",
    "en": "This is a big fruit bat. It eats fruit, not blood, and it sleeps hanging upside down.",
    "title": "Khoon Nahi, Phal!",
-   "visual": "ub_sleep"
+   "visual": "ub_sleep",
+   "sfx": [
+    [
+     "@खून",
+     "stone",
+     0.25
+    ],
+    [
+     "@फल",
+     "pop",
+     0.4
+    ],
+    [
+     "@उल्टा",
+     "whoosh",
+     0.3
+    ],
+    [
+     "@उल्टा+0.35",
+     "boing",
+     0.35
+    ]
+   ],
+   "intensity": 0.55
   },
   {
    "who": "Dadi",
    "hi": "अच्छा? तो फिर दूसरे पेड़ पर",
    "en": "Really? Then in the other tree",
    "title": "To Phir Wo Kaun?",
-   "visual": "ub_loop"
+   "visual": "ub_loop",
+   "sfx": [
+    [
+     "@अच्छा",
+     "tap",
+     0.25
+    ],
+    [
+     "@दूसरे",
+     "sting",
+     0.28
+    ],
+    [
+     "@दूसरे+0.1",
+     "creak",
+     0.3
+    ]
+   ],
+   "intensity": 0.9,
+   "pause": 0.12
   }
  ],
  "sources": [
   "https://en.wikipedia.org/wiki/Indian_flying_fox"
- ]
+ ],
+ "thumb": {
+  "title": "Ulta Kaun Latka Hai?",
+  "sub": "",
+  "visual": "ub_hook",
+  "mood": "night",
+  "scene": 0,
+  "f": 20,
+  "top": "Dadi Ke Ped Par...",
+  "big": "ULTA KAUN?",
+  "ring": [
+   530,
+   1175,
+   175
+  ],
+  "arrow": [
+   745,
+   1060,
+   50
+  ]
+ },
+ "upload": {
+  "titles": [
+   "Dadi Ke Ped Par Ulta Kaun Latka Hai? 😱",
+   "Raat Ko Ped Par Ulta Bhoot? 😱",
+   "Dadi Ke Amrood Roz Raat Kaun Khata Hai? 😱"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#chamgadar",
+   "#bhoot"
+  ],
+  "hashtags": [
+   "#jaanwarkeraaz",
+   "#cartoon",
+   "#facts"
+  ],
+  "description": "Dadi ke amrood ke ped par roz raat koi ulta latka rehta hai! 😱 Gopu ne torch maari, to kaale kambal ke andar se nikla kuch aur hi.\n\nRaat ko aapke ped par ye dikhe to: BHAAGOGE ya TORCH maaroge? 👇\n\n#shorts #chamgadar #bhoot #jaanwarkeraaz",
+  "tags": [
+   "chamgadar",
+   "chamgadar ki kahani",
+   "chamgadar cartoon",
+   "chamgadar kya khata hai",
+   "bhoot ki kahani",
+   "bhoot wala cartoon",
+   "ulta latka bhoot",
+   "dadi ki kahani",
+   "gaon ki kahani",
+   "fruit bat",
+   "indian flying fox",
+   "bat facts in hindi",
+   "jaanwar ke raaz",
+   "hindi cartoon"
+  ],
+  "location": "India",
+  "playlist": "Dadi Aur Raaz Ki Kahaniyan",
+  "pinned_comment": "Raat ko ped par ye dikhe to: BHAAGOGE 🏃 ya TORCH maaroge 🔦? 👇"
+ }
 }

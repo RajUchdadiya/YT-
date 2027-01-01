@@ -227,16 +227,16 @@ export const HandG: React.FC<{x: number; y: number; r?: number; kind?: Hand; s?:
     </g>
   );
 };
-export type PersonP = HeadP & {x: number; y: number; s?: number; lean?: number; L?: Pt; Rr?: Pt; lh?: Hand; rh?: Hand; lr?: number; rr?: number; hold?: React.ReactNode; wear?: [string, string]; step?: number; back?: React.ReactNode};
+export type PersonP = HeadP & {x: number; y: number; s?: number; lean?: number; L?: Pt; Rr?: Pt; lh?: Hand; rh?: Hand; lr?: number; rr?: number; hold?: React.ReactNode; wear?: [string, string]; step?: number; back?: React.ReactNode; air?: boolean};
 // full body, about 560 high (dadi 600); origin between the feet. L / Rr = hand positions (left / right on screen)
-export const Person: React.FC<PersonP> = ({x, y, s = 1, lean = 0, L = [-104, -150], Rr = [104, -150], lh = 'open', rh = 'open', lr = 180, rr = 180, hold, wear, step = 0, back, ...h}) => {
+export const Person: React.FC<PersonP> = ({x, y, s = 1, lean = 0, L = [-104, -150], Rr = [104, -150], lh = 'open', rh = 'open', lr = 180, rr = 180, hold, wear, step = 0, back, air, ...h}) => {
   const f = h.f || 0, br = Math.sin(f * 0.13) * 2.5, w = h.who, old = w === 'dadi', man = w === 'man', SK = h.pale ? {base: '#f4f1fa', shade: '#b9aed0', deep: '#7d6c98'} : SKIN;
   const C = {gopu: ['#1fa39a', '#0f6670'], chutki: ['#4f7fe0', '#2f4b9e'], dadi: ['#a31f4a', '#651338'], man: ['#f4ead2', '#b9a58e']}[w].map((c, i) => wear?.[i] || c), sh = old || man ? 72 : 58, sy = old || man ? -318 : -276, aw = old || man ? 46 : 42;
   const arm = (d: 1 | -1, to: Pt): [Pt, Pt, Pt] => { const a: Pt = [d * sh, sy + 12]; return [a, [(a[0] + to[0]) / 2 + d * 34, (a[1] + to[1]) / 2 + 26], to]; };
   const hy = old || man ? -440 : -396;
   return (
     <g transform={T(x, y, s)} strokeLinejoin="round" strokeLinecap="round">
-      <ellipse cx={0} cy={2} rx={old ? 150 : 120} ry={20} fill="#08182c" opacity={0.45} />
+      {!air && <ellipse cx={0} cy={2} rx={old ? 150 : 120} ry={20} fill="#08182c" opacity={0.45} />}
       <g transform={`rotate(${lean})`}>{back}
         {old && h.pale && <Cel d="M-60,-590 L-110,-560 L-150,-580 L-140,-500 L-184,-470 L-146,-420 L-176,-350 L-130,-330 L-140,-250 L-80,-290 H80 L140,-250 L130,-330 L176,-350 L146,-420 L184,-470 L140,-500 L150,-580 L110,-560 L60,-590 L20,-566 L-20,-600Z" base="#cfc8dc" shade="#8f84aa"><path d="M-110,-540 C-140,-460 -130,-380 -120,-300 M110,-540 C140,-460 130,-380 120,-300 M-130,-480 L-150,-380 M130,-480 L150,-380" stroke="#fff" strokeWidth={6} fill="none" opacity={0.8} /></Cel>}
         {old && !h.pale && <Cel d="M-122,-452 C-132,-566 -66,-592 0,-592 C66,-592 132,-566 122,-452 C122,-380 104,-330 92,-300 L-92,-300 C-104,-330 -122,-380 -122,-452Z" base={C[0]} shade={C[1]} />}

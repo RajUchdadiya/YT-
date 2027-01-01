@@ -18,13 +18,6 @@ from .anim import MANDATORY_VOICE, ANIM, _npx, _probe, _sfx_times, hinglish_chec
 
 LW, LH = 1920, 1080
 LSAFE_X, LSAFE_TOP, LSAFE_BOTTOM = 96, 60, 130  # bottom 130 px kept clear for YouTube player bar
-STYLE = (
-    "Read the following Hindi script aloud as a warm, curious Indian male storyteller narrating a cartoon "
-    "ocean documentary for YouTube: full of wonder, friendly and conversational, a little playful on the "
-    "funny lines, smooth continuous flow with only short natural pauses. Speak only the script."
-)
-
-
 def _fmt_ts(sec):
     sec = max(0, int(round(sec)))
     m, s = divmod(sec, 60)
@@ -98,13 +91,38 @@ def _add_holds(pcm, segs, total, holds):
     return np.concatenate(out), segs2, total + add
 
 
+def _well_echo(pcm, segs, flags):
+    """Scene "echo": true = said by the well: hollow body (soft low-pass) plus fading stone repeats; same loudness as the dry line."""
+    x = pcm.astype(np.float64)
+    out = x.copy()
+    k = np.hanning(25); k /= k.sum()                                    # soft low-pass, about 3 kHz
+    for g, on in zip(segs, flags):
+        if not on:
+            continue
+        a, b = int(g["start"] * SR), min(len(x), int((g["start"] + g["dur"]) * SR))
+        end = min(len(x), b + int(0.5 * SR))
+        dry = np.zeros(end - a); dry[:b - a] = x[a:b]
+        dark = np.convolve(dry, k, "same")
+        wet = 0.62 * dry + 0.38 * dark
+        for d, v in ((0.055, 0.30), (0.13, 0.34), (0.24, 0.25), (0.38, 0.17), (0.55, 0.11), (0.76, 0.06)):
+            n = int(d * SR)
+            wet[n:] += v * dark[:-n]
+            dark = np.convolve(dark, k, "same")                         # every repeat is darker than the last
+        loud = np.abs(dry) > 300
+        if loud.any():
+            wet *= np.sqrt((dry[loud] ** 2).mean() / max(1.0, (wet[loud] ** 2).mean()))
+        out[a:b] = wet[:b - a]
+        tail = wet[b - a:] * np.linspace(1, 0, end - b) if end > b else wet[:0]
+        out[b:end] += tail
+    return np.clip(out, -32767, 32767).astype(np.int16)
+
+
 def narrate(topic, work):
     """One Gemini TTS request per voice_part (cached per part). Returns (wav, segs, total, part_durs)."""
     cfg = {
         **LANGS["hi"],
         **MANDATORY_VOICE,
         "max_gap": 0.55,
-        "style": STYLE,
         **topic.get("style", {}).get("voice", {}).get("hi", {}),
     }
     gap = topic.get("style", {}).get("gap", 0.7)
@@ -178,6 +196,9 @@ def narrate(topic, work):
         segs.extend(segs_by_sec[si])
 
     pcm = np.concatenate(pcm_chunks)
+    echo = [bool(sc.get("echo")) for sec in topic["sections"] for sc in sec["scenes"]]
+    if any(echo):
+        pcm = _well_echo(pcm, segs, echo)
     raw = os.path.join(work, "voice_raw.wav")
     with wave.open(raw, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
@@ -313,14 +334,17 @@ def do_long(topic, prep=False, frames=None, scale=None, sections=None):
                 + "; ".join(errs[:12]) + (f" ... (+{len(errs) - 12} more)" if len(errs) > 12 else "")
             )
 
+    from . import check
+    for line in check.script(topic):
+        print("  script: " + line)
     print("Voice (grouped by voice_parts)...")
     wav, segs, total, part_durs = narrate(topic, work)
     shutil.copy(wav, os.path.join(pub, "voice.wav"))
     print_pacing(topic, segs, total, part_durs)
     # whisper can lose a 30 s stretch of a long take: the scenes there shrink to ~1 s (jungle_raja_hi, 2026-12-28)
-    names = [sc.get("visual", "?") for sec in topic["sections"] for sc in sec["scenes"]]
-    bad = [f"{v} {len(g['words'])} words in {g['dur']:.1f}s" for v, g in zip(names, segs)
-           if g["words"] and not 0.9 < len(g["words"]) / max(0.01, g["dur"]) < 7]
+    names = [(sc.get("visual", "?"), sc.get("hold", 0)) for sec in topic["sections"] for sc in sec["scenes"]]
+    bad = [f"{v} {len(g['words'])} words in {g['dur']:.1f}s" for (v, h), g in zip(names, segs)
+           if g["words"] and not 0.9 < len(g["words"]) / max(0.01, g["dur"] - h) < 7]
     if bad:
         raise RuntimeError("word timing is broken (voice is fine, re-time that part, no new request): " + "; ".join(bad))
 
@@ -336,8 +360,10 @@ def do_long(topic, prep=False, frames=None, scale=None, sections=None):
         if sec["name"] != cur_sec:
             cur_sec = sec["name"]
             chapters.append({"time": _fmt_ts(0 if idx == 0 else sg["start"]), "start": round(sg["start"], 2), "name": cur_sec})
-        d = {k: v for k, v in sc.items() if k not in ("hi", "sfx")}
+        d = {k: v for k, v in sc.items() if k not in ("hi", "say_hi", "act", "sfx")}
         sc_sfx = _sfx_times(sc.get("sfx", []), sg) if sc.get("sfx") else []
+        if d.get("label_at") is not None:
+            d["labelAt"] = _sfx_times([[d.pop("label_at"), ""]], sg)[0][0]
         prev_depth = scenes[-1].get("depth") if scenes else sc.get("depth", 0)
         prev_stop = scenes[-1].get("stop") if scenes else sc.get("stop")
         scenes.append(dict(
@@ -410,6 +436,9 @@ def do_long(topic, prep=False, frames=None, scale=None, sections=None):
     if size != (LW, LH):
         raise RuntimeError(f"Wrong format {size}, expected {(LW, LH)} (16:9)")
     print(f"  format {size[0]}x{size[1]} (16:9) OK")
+
+    for line in check.video(video, scenes, topic.get("lang", "hi")):   # sound, silences, black / frozen, unheard lines
+        print("  " + line)
 
     if topic.get("thumb"):
         tf = os.path.join(work, "thumb_props.json")

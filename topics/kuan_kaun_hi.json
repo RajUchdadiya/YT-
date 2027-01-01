@@ -1,0 +1,1568 @@
+{
+ "slug": "kuan_kaun_hi",
+ "lang": "hi",
+ "format": "long",
+ "title": "Kuen Ka Bhoot Laddoo Kyun Maangta Hai?",
+ "_note": "Script approved by the owner 2027-01-01, 8 stills approved the same day. echo = said by the well (see _well_echo in wildlib/long.py).",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-lite-tts",
+    "speakers": {
+     "Kahani": "Algenib",
+     "Dadi": "Gacrux"
+    },
+    "speaker_styles": {
+     "Dadi": "funny bossy old Indian grandmother, quick and lively, hardly pausing"
+    },
+    "max_gap": 0.4
+   }
+  },
+  "music": "sneaky",
+  "gap": 0.7,
+  "captions": "none"
+ },
+ "voice_parts": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ]
+ ],
+ "sections": [
+  {
+   "name": "Kuen Ki Pukaar",
+   "scenes": [
+    {
+     "visual": "kk_1_1",
+     "who": "Kahani",
+     "hi": "सूखा कुआँ बोल रहा है! बीस साल से उसमें कोई नहीं उतरा, और वो आधी रात को लड्डू माँग रहा है।",
+     "act": "plain",
+     "pic": "Chaandni mein sookha kuan, andar se do chamakti aankhein, awaaz ki leharein upar uthti hui",
+     "label": "Kuan Bol Raha Hai!",
+     "sfx": [
+      [
+       0,
+       "impact",
+       0.35
+      ],
+      [
+       "@लड्डू+0.45",
+       "pop",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_1_2",
+     "who": "Kahani",
+     "hi": "दादी, मेरे लड्डू कहाँ हैं?",
+     "act": "small pleading voice",
+     "pic": "Kuen ke andar se upar: gol aasmaan, chaand, goonj ke ghere",
+     "echo": true,
+     "hold": 0.5,
+     "sfx": [
+      [
+       "@लड्डू+0.4",
+       "chime",
+       0.22
+      ]
+     ]
+    },
+    {
+     "visual": "kk_1_3",
+     "who": "Dadi",
+     "hi": "सुन भाई कुएँ, लड्डू ख़त्म हो गए। कल आना!",
+     "act": "plain",
+     "pic": "Dadi khidki se bahar ungli dikhati hui, laddoo ka dabba peeth ke peeche",
+     "sfx": [
+      [
+       "@ख़त्म+0.4",
+       "pop",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_1_4",
+     "who": "Kahani",
+     "hi": "दादी ने चादर ओढ़ ली। पर कुआँ फिर बोला, और इस बार उसमें से दादी की ही आवाज़ आई!",
+     "act": "building suspense",
+     "pic": "Chaadar ke neeche se Dadi ki ek aankh khulti hai, khidki ke paar kuan",
+     "hold": 0.5,
+     "sfx": [
+      [
+       "@चादर",
+       "whoosh",
+       0.22
+      ],
+      [
+       "@आवाज़+0.45",
+       "sting",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_1_5",
+     "who": "Dadi",
+     "hi": "लड्डू? लड्डू तो गोपू खा गया!",
+     "act": "plain",
+     "pic": "Kuen se nikalti goonj, pedh ke patte kaampte hain",
+     "echo": true,
+     "hold": 0.6,
+     "sfx": [
+      [
+       "@गोपू+0.4",
+       "boing",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_1_6",
+     "who": "Kahani",
+     "hi": "दादी का मुँह बंद था। गोपू ने दादी को देखा, फिर खिड़की को, और बोला, दादी, आप दो हैं क्या?",
+     "act": "plain",
+     "pic": "Gopu ka sir Dadi aur khidki ke beech ghoomta hai",
+     "sfx": [
+      [
+       "@दो+0.45",
+       "pop",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_1_7",
+     "who": "Dadi",
+     "hi": "अरे, एक मैं ही महँगी पड़ती हूँ, दूसरी को कौन खिलाएगा!",
+     "act": "plain",
+     "pic": "Dadi kamar par haath rakh kar",
+     "sfx": [
+      [
+       "@दूसरी+0.35",
+       "pop",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_1_8",
+     "who": "Kahani",
+     "hi": "पर असली डर अभी बाक़ी था। ये कुआँ पूरे गाँव के राज़ खोलने वाला था। और उनमें एक आवाज़ ऐसी थी, जो इस गाँव में किसी की थी ही नहीं।",
+     "act": "building suspense",
+     "pic": "Upar se soya hua gaon, kuen se leharein ghar ghar tak; aakhri lehar laal ho jaati hai",
+     "label": "Ye Aawaaz Kiski?",
+     "label_at": "@आवाज़",
+     "sfx": [
+      [
+       "@राज़+0.4",
+       "tap",
+       0.35
+      ],
+      [
+       "@आवाज़+0.5",
+       "heart",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kuen Wale Baba",
+   "scenes": [
+    {
+     "visual": "kk_2_1",
+     "who": "Kahani",
+     "hi": "सुबह आधा गाँव कुएँ के चारों तरफ़ खड़ा था, पूरे दस क़दम दूर। सब एक दूसरे से कह रहे थे, पहले आप।",
+     "act": "plain",
+     "pic": "Kuen ke gird gol ghera, sab ek doosre ko aage dhakelte hue",
+     "sfx": [
+      [
+       "@दस+0.3",
+       "tap",
+       0.3
+      ],
+      [
+       "@पहले+0.4",
+       "pop",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_2_2",
+     "who": "Kahani",
+     "hi": "तब मुखिया जी आगे आए। मूँछ पर ताव दिया, सीना फुलाया, और बोलने के लिए मुँह खोला। पर उनका डायलॉग कुएँ ने पहले बोल दिया!",
+     "act": "plain",
+     "pic": "Mukhiya ki chaal, moochh, khula muh; bheed jhukti hai",
+     "sfx": [
+      [
+       "@मूँछ+0.3",
+       "ding",
+       0.2
+      ],
+      [
+       "@डायलॉग+0.45",
+       "sting",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_2_3",
+     "who": "Kahani",
+     "hi": "मैं किसी से नहीं डरता!",
+     "act": "pompous village chief",
+     "pic": "Kuan akela, goonj; mukhiya ki pagdi hawa se uthti hai",
+     "echo": true,
+     "hold": 0.5,
+     "sfx": [
+      [
+       "@डरता+0.5",
+       "boing",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_2_4",
+     "who": "Kahani",
+     "hi": "और मुखिया जी इतनी तेज़ भागे, कि उनकी परछाईं पीछे रह गई।",
+     "act": "plain",
+     "pic": "Mukhiya dhool ban kar gayab; parchhai khadi rehti hai, phir bhaagti hai",
+     "sfx": [
+      [
+       "@भागे",
+       "whoosh",
+       0.35
+      ],
+      [
+       "@परछाईं+0.45",
+       "pop",
+       0.28
+      ],
+      [
+       "@पीछे+0.8",
+       "whoosh",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_2_5",
+     "who": "Kahani",
+     "hi": "पर हलवाई को डर नहीं, धंधा दिखा। दोपहर तक कुएँ पर माला थी, अगरबत्ती थी, और एक बोर्ड। कुएँ वाले बाबा, एक सवाल, एक डिब्बा लड्डू।",
+     "act": "plain",
+     "pic": "Kuan ek ek karke sajta hai; board 'Kuen Wale Baba'",
+     "label": "1 Sawaal = 1 Dabba!",
+     "label_at": "@सवाल",
+     "sfx": [
+      [
+       "@माला",
+       "pop",
+       0.28
+      ],
+      [
+       "@अगरबत्ती",
+       "pop",
+       0.28
+      ],
+      [
+       "@बोर्ड+0.3",
+       "stone",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_2_6",
+     "who": "Dadi",
+     "hi": "वाह! लड्डू तू बेचे, और जवाब बेचारा कुआँ दे?",
+     "act": "plain",
+     "pic": "Dadi halwai ko ghoorti hui, haath phir bhi dabbe mein",
+     "sfx": [
+      [
+       "@लड्डू+0.4",
+       "pop",
+       0.26
+      ]
+     ]
+    },
+    {
+     "visual": "kk_2_7",
+     "who": "Kahani",
+     "hi": "पहला सवाल एक किसान का था। बाबा, तीन दिन से मेरी भैंस नहीं मिल रही। सब साँस रोक कर खड़े थे। और फिर, बाबा बोले।",
+     "act": "plain",
+     "pic": "Kisaan haath jode; sab kaan lagaye; Dadi chaunk kar khud ko chhooti hain",
+     "sfx": [
+      [
+       "@भैंस+0.45",
+       "moo",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_2_8",
+     "who": "Dadi",
+     "hi": "पहले हाथ धो कर आ!",
+     "act": "scolding a child",
+     "pic": "Goonj kisaan ke baal uda deti hai",
+     "echo": true,
+     "hold": 0.4,
+     "sfx": [
+      [
+       0.1,
+       "whoosh",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_2_9",
+     "who": "Kahani",
+     "hi": "किसान डर के मारे तालाब पर हाथ धोने भागा। और तालाब में कौन बैठी थी? उसकी भैंस!",
+     "act": "plain",
+     "pic": "Taalaab mein sirf seeng aur naak; phir poori bhains, sir par mendhak",
+     "label": "Mil Gayi!",
+     "label_at": "@भैंस",
+     "sfx": [
+      [
+       "@तालाब:2+0.3",
+       "gulp",
+       0.3
+      ],
+      [
+       "@भैंस+0.35",
+       "splash",
+       0.35
+      ],
+      [
+       "@भैंस+0.9",
+       "moo",
+       0.4
+      ]
+     ]
+    },
+    {
+     "visual": "kk_2_10",
+     "who": "Kahani",
+     "hi": "बस, बाबा मशहूर। शाम तक तीन गाँव की लाइन लग गई। सिर्फ़ छुटकी लाइन में नहीं थी। वो सोच रही थी, कि बाबा की डाँट बिल्कुल दादी जैसी क्यों है?",
+     "act": "plain",
+     "pic": "Lambi tedhi line, Chutki munder ke paas akeli sochti hui",
+     "sfx": [
+      [
+       "@डाँट+0.3",
+       "pop",
+       0.28
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sabke Raaz",
+   "scenes": [
+    {
+     "visual": "kk_3_1",
+     "who": "Kahani",
+     "hi": "अगली सुबह किसी ने कुछ पूछा भी नहीं था, और कुआँ अपने आप शुरू हो गया। सबसे पहले, दूधवाले की आवाज़ में।",
+     "act": "plain",
+     "pic": "Subah ki line, sab jamhaai lete hue; doodhwale ka lota haath se girta hai",
+     "sfx": [
+      [
+       "@दूधवाले+0.75",
+       "glass",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_2",
+     "who": "Kahani",
+     "hi": "एक लोटा दूध, दो लोटा पानी। एक लोटा दूध, दो लोटा पानी।",
+     "act": "humming while working",
+     "pic": "Goonj ke andar lote ki ginti: 1 safed, 2 neele",
+     "echo": true,
+     "sfx": [
+      [
+       "@दूध",
+       "gulp",
+       0.25
+      ],
+      [
+       "@पानी",
+       "gulp",
+       0.28
+      ],
+      [
+       "@दूध:2",
+       "gulp",
+       0.25
+      ],
+      [
+       "@पानी:2",
+       "gulp",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_3",
+     "who": "Kahani",
+     "hi": "पूरी लाइन धीरे से दूधवाले की तरफ़ मुड़ी। वो बोला, अरे नहीं नहीं, वो तो मैं भैंस को नहलाता हूँ! दूध से?",
+     "act": "plain",
+     "pic": "Saare sir ek saath mudte hain; doodhwala paseene mein",
+     "sfx": [
+      [
+       "@मुड़ी",
+       "creak",
+       0.25
+      ],
+      [
+       "@भैंस+0.4",
+       "moo",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_4",
+     "who": "Kahani",
+     "hi": "कुआँ रुका नहीं। अब हलवाई की बारी थी।",
+     "act": "plain",
+     "pic": "Halwai dheere dheere board ke peeche chhupta hai",
+     "sfx": [
+      [
+       "@हलवाई+0.5",
+       "tap",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_5",
+     "who": "Kahani",
+     "hi": "कल वाले लड्डू ऊपर रख दे, ताज़े नीचे!",
+     "act": "sly shopkeeper",
+     "pic": "Goonj; laddoo ka dabba, upar wale laddoo par makdi ka jaala",
+     "echo": true,
+     "sfx": [
+      [
+       "@ऊपर",
+       "stone",
+       0.35
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_6",
+     "who": "Dadi",
+     "hi": "तभी मैं कहूँ, ये लड्डू है या पत्थर! मेरा आधा दाँत इसी में है!",
+     "act": "plain",
+     "pic": "Dadi laddoo munder par thokti hain: thak thak",
+     "sfx": [
+      [
+       "@लड्डू+0.15",
+       "stone",
+       0.35
+      ],
+      [
+       "@लड्डू+0.5",
+       "stone",
+       0.35
+      ],
+      [
+       "@दाँत+0.4",
+       "ding",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_7",
+     "who": "Kahani",
+     "hi": "नाई पेट पकड़ कर हँस रहा था। हा हा, सबकी पोल खुल गई! और उसी पल कुएँ से नाई की आवाज़ आई।",
+     "act": "plain",
+     "pic": "Nai zameen par lot-pot; phir hasi jam jaati hai",
+     "hold": 0.5,
+     "sfx": [
+      [
+       "@उसी",
+       "rewind",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_8",
+     "who": "Kahani",
+     "hi": "मुखिया जी के बाल नक़ली हैं! नक़ली हैं!",
+     "act": "giggling, telling a secret",
+     "pic": "Goonj sabko kaat-ti hui mukhiya tak",
+     "echo": true,
+     "hold": 0.9,
+     "sfx": [
+      [
+       "@हैं:2+0.4",
+       "sting",
+       0.35
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_9",
+     "who": "Kahani",
+     "hi": "कोई नहीं हिला। मुखिया जी ने धीरे से अपनी पगड़ी पकड़ी। और पगड़ी के नीचे, कुछ खिसक गया।",
+     "act": "dry comic timing",
+     "pic": "Pagdi ke neeche se baalon ka guchha maathe par sarakta hai",
+     "sfx": [
+      [
+       "@खिसक+0.35",
+       "wobble",
+       0.35
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_10",
+     "who": "Kahani",
+     "hi": "फिर जो हुआ, उसे लोग आज भी लड्डू वाली लड़ाई कहते हैं। दूधवाले ने हलवाई को मारा, हलवाई ने नाई को, और कल वाले लड्डू सच में बहुत सख़्त थे!",
+     "act": "plain",
+     "pic": "Hawa mein laddoo, ek laddoo thaali mein gaddha bana deta hai",
+     "label": "Laddoo Yudh!",
+     "label_at": "@लड़ाई",
+     "sfx": [
+      [
+       "@लड़ाई+0.4",
+       "boing",
+       0.3
+      ],
+      [
+       "@दूधवाले+0.3",
+       "kick",
+       0.3
+      ],
+      [
+       "@हलवाई+0.3",
+       "kick",
+       0.3
+      ],
+      [
+       "@सख़्त+0.45",
+       "stone",
+       0.45
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_11",
+     "who": "Dadi",
+     "hi": "अरे मारो मारो, बस थोड़ा मेरी तरफ़ मारो!",
+     "act": "plain",
+     "pic": "Dadi pallu phaila kar laddoo lapakti hain",
+     "sfx": [
+      [
+       "@मारो:2+0.3",
+       "pop",
+       0.3
+      ],
+      [
+       "@तरफ़+0.3",
+       "pop",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_12",
+     "who": "Kahani",
+     "hi": "और तभी कुएँ से एक और आवाज़ निकली। भारी, ठंडी, और एकदम अनजान।",
+     "act": "low and tense",
+     "pic": "Laddoo hawa mein ruk jaate hain; kuen ka andhera paas aata hai",
+     "hold": 0.5,
+     "sfx": [
+      [
+       "@आवाज़+0.4",
+       "rewind",
+       0.22
+      ],
+      [
+       "@भारी",
+       "heart",
+       0.5
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_13",
+     "who": "Kahani",
+     "hi": "चुप हो जा, वरना कपड़ा डाल दूँगा।",
+     "act": "cold, threatening man",
+     "pic": "Kaala kuan, laal goonj",
+     "echo": true,
+     "hold": 1.0,
+     "sfx": [
+      [
+       "@कपड़ा+0.4",
+       "whoosh",
+       0.35
+      ]
+     ]
+    },
+    {
+     "visual": "kk_3_14",
+     "who": "Kahani",
+     "hi": "सबने एक दूसरे का मुँह देखा। ये आवाज़ गाँव में किसी की नहीं थी।",
+     "act": "plain",
+     "pic": "Ek ek chehra 'main nahi' mein sir hilata hai; Chutki ka sir nahi hilta",
+     "label": "Ye Kaun Tha?",
+     "label_at": "@किसी",
+     "sfx": [
+      [
+       "@किसी+0.45",
+       "sting",
+       0.28
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Das Hazaar Ka Kuan",
+   "scenes": [
+    {
+     "visual": "kk_4_1",
+     "who": "Kahani",
+     "hi": "मुखिया जी ने फ़ैसला सुना दिया। आज शाम इस कुएँ पर पत्थर रख दो! और पहली बार दूधवाला, हलवाई और नाई एक साथ बोले, हाँ हाँ, अभी रख दो!",
+     "act": "plain",
+     "pic": "Mukhiya pagdi pakde hue hukm dete hain; teeno chor saath sir hilate hain",
+     "sfx": [
+      [
+       "@पत्थर+0.3",
+       "stone",
+       0.35
+      ],
+      [
+       "@हाँ:2+0.3",
+       "ding",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_4_2",
+     "who": "Kahani",
+     "hi": "इतने में धूल उड़ाती एक जीप आ कर रुकी। काला चश्मा, गले में मफ़लर, मुँह पर हाथ। वो आदमी इतना धीरे बोला, जैसे अपनी ही आवाज़ छुपा रहा हो।",
+     "act": "building suspense",
+     "pic": "Dhool, jeep, joote, phir chashme mein ulta dikhta kuan",
+     "label": "Ye Kaun Hai?",
+     "label_at": "@आदमी",
+     "sfx": [
+      [
+       0.1,
+       "engine",
+       0.5
+      ],
+      [
+       "@चश्मा+0.35",
+       "sting",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_4_3",
+     "who": "Kahani",
+     "hi": "ये सूखा कुआँ मुझे बेच दो। दस हज़ार दूँगा।",
+     "act": "hushed, hoarse voice",
+     "pic": "Noton ki gaddi kuen ki munder par",
+     "sfx": [
+      [
+       "@दस",
+       "chhap",
+       0.4
+      ]
+     ]
+    },
+    {
+     "visual": "kk_4_4",
+     "who": "Dadi",
+     "hi": "दस हज़ार? उसमें पानी नहीं, भूत है! और भूत के पैसे अलग लगेंगे!",
+     "act": "plain",
+     "pic": "Dadi ungliyon par hisaab lagati hui",
+     "sfx": [
+      [
+       "@पानी+0.2",
+       "tap",
+       0.3
+      ],
+      [
+       "@अलग+0.4",
+       "ding",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_4_5",
+     "who": "Kahani",
+     "hi": "सौदा पक्का। सूरज डूबते ही कुआँ उसका। पर कोई सूखे कुएँ के दस हज़ार क्यों देगा?",
+     "act": "plain",
+     "pic": "Haath milte hain; peeche sooraj neeche khisakta hai, kuen ki parchhai lambi",
+     "label": "Sooraj Doobne Tak!",
+     "label_at": "@डूबते",
+     "sfx": [
+      [
+       "@पक्का+0.3",
+       "chime",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_4_6",
+     "who": "Kahani",
+     "hi": "छुटकी चुपके से जीप के पीछे गई। अंदर ख़ाली पिंजरे थे, ढेर सारे, और हर पिंजरे पर काला कपड़ा। कपड़ा डाल दूँगा। याद आया?",
+     "act": "plain",
+     "pic": "Chutki panjon par; jeep ke andar pinjre, kapda hawa se hilta hai",
+     "label": "Kaala Kapda!",
+     "label_at": "@कपड़ा",
+     "sfx": [
+      [
+       "@कपड़ा+0.45",
+       "whoosh",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_4_7",
+     "who": "Kahani",
+     "hi": "और कुएँ की मुँडेर पर पड़ा था एक काला पंख। टूटा हुआ नहीं, कटा हुआ। जैसे किसी ने कैंची चलाई हो।",
+     "act": "plain",
+     "pic": "Chutki ki hatheli par pankh, seedha kata sira bada dikhta hai",
+     "sfx": [
+      [
+       "@कटा+0.35",
+       "sting",
+       0.28
+      ],
+      [
+       "@कैंची+0.35",
+       "click",
+       0.45
+      ],
+      [
+       "@कैंची+0.65",
+       "click",
+       0.45
+      ]
+     ]
+    },
+    {
+     "visual": "kk_4_8",
+     "who": "Dadi",
+     "hi": "हैं? मतलब भूत भी नाई के पास जाता है?",
+     "act": "plain",
+     "pic": "Dadi nai ko shak se dekhti hain; nai dono haath upar",
+     "sfx": [
+      [
+       "@नाई+0.45",
+       "glass",
+       0.18
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kuen Ki Pariksha",
+   "scenes": [
+    {
+     "visual": "kk_5_1",
+     "who": "Kahani",
+     "hi": "सूरज डूबने में बस एक घंटा बचा था, और छुटकी ने कुएँ की परीक्षा ले ली। बाबा, मेरा नाम क्या है? कुआँ चुप। बाबा, दो और दो कितने? कुआँ फिर चुप।",
+     "act": "plain",
+     "pic": "Chutki copy-pencil ke saath; kuen se sirf ek patta udta hai",
+     "sfx": [
+      [
+       "@चुप+0.3",
+       "phoo",
+       0.3
+      ],
+      [
+       "@चुप:2+0.3",
+       "phoo",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_5_2",
+     "who": "Kahani",
+     "hi": "फिर उसने बस इतना कहा, राम राम। और अंदर से फ़ौरन जवाब आया।",
+     "act": "plain",
+     "pic": "Chutki haath jodti hai, Gopu uske peeche chhupa hua",
+     "sfx": [
+      [
+       "@अंदर",
+       "pop",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_5_3",
+     "who": "Kahani",
+     "hi": "राम राम! राम राम! चाय पिएगा?",
+     "act": "cheerful old villager",
+     "pic": "Goonj; Gopu haan mein sir hila deta hai",
+     "echo": true,
+     "hold": 0.4,
+     "sfx": [
+      [
+       "@चाय+0.4",
+       "pop",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_5_4",
+     "who": "Kahani",
+     "hi": "छुटकी की आँखें गोल हो गईं। ये बाबा सोचता नहीं है! जो सुनता है, बस वही दोहराता है।",
+     "act": "plain",
+     "pic": "Chutki ke peeche saari awaazein bulbulon mein judti hain",
+     "label": "Sirf Nakal!",
+     "label_at": "@दोहराता",
+     "sfx": [
+      [
+       "@सुनता",
+       "pop",
+       0.28
+      ],
+      [
+       "@दोहराता+0.45",
+       "chime",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_5_5",
+     "who": "Kahani",
+     "hi": "तो फिर इसने सबके राज़ सुने कहाँ? ये पूछते ही, पूरा गाँव ज़मीन देखने लगा।",
+     "act": "plain",
+     "pic": "Line mein sab ki nazrein jooton par; ek aadmi seeti bajata hai",
+     "sfx": [
+      [
+       "@पूछते",
+       "whoosh",
+       0.2
+      ]
+     ]
+    },
+    {
+     "visual": "kk_5_6",
+     "who": "Kahani",
+     "hi": "क्योंकि सब चोरी छुपे यहीं आते थे! सूखा कुआँ, ना कोई देखे, ना कोई सुने। दूधवाला यहीं पानी मिलाता था। और नाई के पेट में राज़ पचता नहीं था, तो वो रोज़ कुएँ को सुना जाता था।",
+     "act": "plain",
+     "pic": "Raat ke teen flashback: doodhwala, halwai, nai kuen mein muh daale hue",
+     "sfx": [
+      [
+       "@दूधवाला",
+       "pop",
+       0.25
+      ],
+      [
+       "@नाई",
+       "pop",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_5_7",
+     "who": "Kahani",
+     "hi": "गोपू बोला, और दादी, आप यहाँ क्या करती थीं?",
+     "act": "plain",
+     "pic": "Sab dheere se Dadi ki taraf mudte hain",
+     "sfx": [
+      [
+       "@दादी+0.4",
+       "sting",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_5_8",
+     "who": "Dadi",
+     "hi": "मैं? मैं तो बस हवा खाती थी! और हवा के साथ, थोड़े गोपू के लड्डू।",
+     "act": "caught, innocent",
+     "pic": "Flashback: Dadi kuen ki aad mein, gaal laddoo se phoole",
+     "label": "Laddoo Chor Mil Gayi!",
+     "label_at": "@लड्डू",
+     "sfx": [
+      [
+       "@लड्डू+0.45",
+       "boing",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_5_9",
+     "who": "Kahani",
+     "hi": "तो वो पहली आवाज़ गोपू की ही थी! रोज़ यही तो पूछता था, दादी, मेरे लड्डू कहाँ हैं? और दादी रोज़ कहती थीं, लड्डू तो गोपू खा गया!",
+     "act": "plain",
+     "pic": "Pehli raat ka scene wapas, is baar andar Gopu aur Dadi ki purani baat chalti hai",
+     "sfx": [
+      [
+       "@दादी+0.1",
+       "pop",
+       0.22
+      ]
+     ]
+    },
+    {
+     "visual": "kk_5_10",
+     "who": "Kahani",
+     "hi": "गोपू ने दादी को घूरा। दादी ने आसमान देखा, पेड़ देखा, और सीटी बजाने लगीं।",
+     "act": "plain",
+     "pic": "Gopu haath baandhe; Dadi idhar-udhar dekhti hui",
+     "sfx": [
+      [
+       "@आसमान",
+       "creak",
+       0.2
+      ],
+      [
+       "@पेड़",
+       "creak",
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Balti Mein Mukhiya",
+   "scenes": [
+    {
+     "visual": "kk_6_1",
+     "who": "Kahani",
+     "hi": "पर दोहराने वाला है कौन? नीचे किसी को उतरना था। और पूरा गाँव एक साथ बोला, मुखिया जी! आप तो किसी से नहीं डरते!",
+     "act": "plain",
+     "pic": "Sab ek saath ungli karte hain; mukhiya peeche dekhte hain, peeche koi nahi",
+     "sfx": [
+      [
+       "@मुखिया+0.4",
+       "sting",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_6_2",
+     "who": "Kahani",
+     "hi": "तो मुखिया जी बाल्टी में बैठे। हाँ, वही बाल्टी, जो पिछली बार उनका जूता थी।",
+     "act": "plain",
+     "pic": "Balti mein thunse hue mukhiya, sirf sir aur ghutne bahar",
+     "sfx": [
+      [
+       "@बाल्टी",
+       "creak",
+       0.3
+      ],
+      [
+       "@जूता+0.3",
+       "pop",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_6_3",
+     "who": "Kahani",
+     "hi": "दस लोगों ने रस्सी पकड़ी, और बाल्टी अँधेरे में उतरने लगी। नीचे से आवाज़ आती रही, मैं किसी से नहीं डरता, मैं किसी से नहीं डरता!",
+     "act": "plain",
+     "pic": "Kate hue kuen ka drishya: balti laalten ke saath neeche jaati hui",
+     "sfx": [
+      [
+       "@अँधेरे",
+       "creak",
+       0.35
+      ]
+     ]
+    },
+    {
+     "visual": "kk_6_4",
+     "who": "Kahani",
+     "hi": "फिर मुखिया जी चुप हो गए। पर आवाज़ चुप नहीं हुई।",
+     "act": "low and tense",
+     "pic": "Mukhiya ka muh band, aankhein badi; peeche se goonj",
+     "hold": 0.9,
+     "sfx": [
+      [
+       "@चुप:2+0.4",
+       "heart",
+       0.6
+      ]
+     ]
+    },
+    {
+     "visual": "kk_6_5",
+     "who": "Kahani",
+     "hi": "लालटेन काँपते हुए घूमी। और दीवार के एक छेद में, दो छोटी छोटी आँखें चमक रही थीं।",
+     "act": "plain",
+     "pic": "Roshni ka ghera patthar par sarakta hai, chhed, do aankhein",
+     "hold": 0.6,
+     "sfx": [
+      [
+       "@छेद",
+       "stone",
+       0.25
+      ],
+      [
+       "@आँखें+0.4",
+       "sting",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_6_6",
+     "who": "Kahani",
+     "hi": "फड़फड़ फड़फड़! वो चीज़ सीधे पगड़ी पर कूदी, लालटेन बुझी, और मुखिया जी चिल्लाए, खींचो खींचो खींचो!",
+     "act": "panicked",
+     "pic": "Andhera, sirf aankhein aur dhwani-shabd; upar rassi khinchti hai",
+     "sfx": [
+      [
+       0.05,
+       "flutter",
+       0.6
+      ],
+      [
+       "@कूदी",
+       "flutter",
+       0.55
+      ],
+      [
+       "@बुझी+0.3",
+       "phoo",
+       0.4
+      ]
+     ]
+    },
+    {
+     "visual": "kk_6_7",
+     "who": "Kahani",
+     "hi": "बाल्टी धड़ाम से बाहर आई। मुखिया जी का सिर चाँद जैसा चमक रहा था। और बाल्टी के किनारे बैठी थी, एक काली चिड़िया। नारंगी चोंच, पीले गाल, और चोंच में मुखिया जी के बाल!",
+     "act": "plain",
+     "pic": "Dhool hatti hai: ganja sir shaam ki dhoop mein chamakta hai; kinare par maina, chonch mein wig",
+     "hold": 0.8,
+     "sfx": [
+      [
+       "@धड़ाम+0.35",
+       "impact",
+       0.5
+      ],
+      [
+       "@चाँद+0.35",
+       "ding",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_6_8",
+     "who": "Kahani",
+     "hi": "मुखिया जी के बाल नक़ली हैं!",
+     "act": "cheeky little bird",
+     "pic": "Maina seedha camera ko dekh kar bolti hai"
+    },
+    {
+     "visual": "kk_6_9",
+     "who": "Dadi",
+     "hi": "हे भगवान, ये तो चिड़िया है! और मैंने इसके लिए पूरे दो घंटे का व्रत रखा था!",
+     "act": "shocked",
+     "pic": "Dadi maala utaar kar phenkti hain, phir ek laddoo khaa leti hain",
+     "sfx": [
+      [
+       "@व्रत+0.4",
+       "whoosh",
+       0.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anjaan Aawaaz",
+   "scenes": [
+    {
+     "visual": "kk_7_1",
+     "who": "Kahani",
+     "hi": "ये है पहाड़ी मैना। इंसान की नक़ल उतारने में, दुनिया की सबसे माहिर चिड़ियों में से एक।",
+     "act": "plain",
+     "pic": "Maina ka poora roop, kaale par mein jaamuni chamak",
+     "label": "Pahadi Maina",
+     "label_at": "@पहाड़ी",
+     "sfx": [
+      [
+       0.1,
+       "chime",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_2",
+     "who": "Kahani",
+     "hi": "और पता है, इसके गले में वो डोरियाँ होती ही नहीं, जिनसे हम बोलते हैं। ये सीने के अंदर से बोलती है, जहाँ साँस की नली दो हिस्सों में बँटती है।",
+     "act": "plain",
+     "pic": "Gopu ka gala aur maina ka seena saath-saath, dono mein awaaz ki jagah chamakti hai",
+     "sfx": [
+      [
+       "@हम+0.2",
+       "ding",
+       0.2
+      ],
+      [
+       "@सीने+0.3",
+       "ding",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_3",
+     "who": "Dadi",
+     "hi": "अच्छा, तभी इसकी हर बात सीधे दिल से निकलती है!",
+     "act": "plain",
+     "pic": "Dadi apne dil par haath rakhti hain; mukhiya ganja sir dhakte hain",
+     "sfx": [
+      [
+       "@दिल+0.4",
+       "heart",
+       0.4
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_4",
+     "who": "Kahani",
+     "hi": "पर जंगल में ये इंसान की तरह नहीं बोलती। वहाँ ये अपने पड़ोसियों से बोली सीखती है। और बस क़रीब चौदह किलोमीटर दूर जाओ, तो मैना की पूरी बोली ही बदल जाती है।",
+     "act": "plain",
+     "pic": "Do pahadiyan, dono par maina, alag alag rang ki awaazein, beech mein faasla",
+     "label": "14 Km = Nayi Boli!",
+     "label_at": "@चौदह",
+     "sfx": [
+      [
+       "@चौदह+0.3",
+       "whoosh",
+       0.22
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_5",
+     "who": "Kahani",
+     "hi": "तो इसे इंसान की बोली किसने सिखाई? और पहाड़ की चिड़िया, इस सूखे गाँव के कुएँ में पहुँची कैसे?",
+     "act": "plain",
+     "pic": "Naksha: hare pahad se sookhe gaon tak dotted line, beech mein sawaal",
+     "sfx": [
+      [
+       "@पहुँची+0.4",
+       "pop",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_6",
+     "who": "Kahani",
+     "hi": "छुटकी ने धीरे से उसका पंख खोला। सारे लंबे पर, कैंची से कटे हुए। वो कुएँ में रहने नहीं आई थी। वो किसी से भागी थी, उड़ नहीं पाई, और सीधे अंदर गिर गई।",
+     "act": "soft and warm",
+     "pic": "Pankh khulta hai, seedhe kate par; sab chup",
+     "hold": 0.6,
+     "sfx": [
+      [
+       "@कैंची+0.35",
+       "click",
+       0.45
+      ],
+      [
+       "@कैंची+0.65",
+       "click",
+       0.45
+      ],
+      [
+       "@भागी",
+       "flutter",
+       0.4
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_7",
+     "who": "Kahani",
+     "hi": "ऊपर पीपल से जो फल टपकते, वही खा कर ज़िंदा रही। और दिन भर अकेली बैठी, ऊपर वालों की बातें सुनती।",
+     "act": "plain",
+     "pic": "Kuen ke andar se: gol aasmaan, girta phal, maina sir tedha karke sunti hui",
+     "sfx": [
+      [
+       "@टपकते+0.3",
+       "tap",
+       0.35
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_8",
+     "who": "Kahani",
+     "hi": "तभी मैना थर थर काँपने लगी। सूरज डूब चुका था। और सबके पीछे, वो काले चश्मे वाला खड़ा था।",
+     "act": "low and tense",
+     "pic": "Aakhri laal kiran bujhti hai; chashme mein kaampti maina",
+     "hold": 0.6,
+     "sfx": [
+      [
+       "@पीछे+0.45",
+       "sting",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_9",
+     "who": "Kahani",
+     "hi": "वो बड़ा मीठा मुस्कुराया, और बोला, अरे, ये तो मेरी बच्ची है! मैं तो इससे बहुत प्यार करता हूँ।",
+     "act": "sweet, fake, oily",
+     "pic": "Haath aage badhta hai, peeche kaala kapda chhupa hua",
+     "sfx": [
+      [
+       "@प्यार+0.4",
+       "whoosh",
+       0.22
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_10",
+     "who": "Kahani",
+     "hi": "मैना ने उसे देखा। और उसी की आवाज़ में बोली।",
+     "act": "plain",
+     "pic": "Maina ka chehra, kaampna ruk jaata hai",
+     "hold": 0.5
+    },
+    {
+     "visual": "kk_7_11",
+     "who": "Kahani",
+     "hi": "चुप हो जा, वरना कपड़ा डाल दूँगा!",
+     "act": "cold, threatening man",
+     "pic": "Goonj ab khule mein; sabke sir aadmi ki taraf",
+     "hold": 0.9,
+     "sfx": [
+      [
+       "@कपड़ा+0.5",
+       "impact",
+       0.4
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_12",
+     "who": "Kahani",
+     "hi": "आदमी का रंग उड़ गया। पर मैना रुकी नहीं। आज उसके बोलने का दिन था।",
+     "act": "plain",
+     "pic": "Chashma naak par sarakta hai; maina seena taan kar",
+     "sfx": [
+      [
+       0.3,
+       "wobble",
+       0.28
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_13",
+     "who": "Kahani",
+     "hi": "पाँच मैना सीट के नीचे छुपा दे! और पुलिस पूछे, तो बोलना मुर्ग़ियाँ हैं!",
+     "act": "cold, threatening man",
+     "pic": "Maina uske kaan ke paas; aadmi ke paseene",
+     "label": "Pakda Gaya!",
+     "label_at": "@पुलिस",
+     "sfx": [
+      [
+       "@पुलिस+0.5",
+       "siren",
+       0.18
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_14",
+     "who": "Dadi",
+     "hi": "मुर्ग़ियाँ? रुक, आज तुझे मैं मुर्ग़ा बनाती हूँ!",
+     "act": "furious and funny",
+     "pic": "Dadi laathi ghumati hui",
+     "sfx": [
+      [
+       "@रुक",
+       "whoosh",
+       0.32
+      ],
+      [
+       "@मुर्ग़ा+0.45",
+       "boing",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_15",
+     "who": "Kahani",
+     "hi": "वो जीप की तरफ़ भागा। और हलवाई ने उठाया गाँव का सबसे ख़तरनाक हथियार। कल वाला लड्डू।",
+     "act": "plain",
+     "pic": "Halwai ka haath dheere se dabbe mein, laddoo par chamak",
+     "hold": 0.5,
+     "sfx": [
+      [
+       "@लड्डू+0.45",
+       "ding",
+       0.35
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_16",
+     "who": "Kahani",
+     "hi": "ठक! एक ही लड्डू में, चश्मा अलग, और आदमी अलग!",
+     "act": "plain",
+     "pic": "Laddoo camera ke paas se ghoomta hua; dhadaam, sir ke gird taare",
+     "sfx": [
+      [
+       "@ठक+0.1",
+       "whoosh",
+       0.3
+      ],
+      [
+       "@चश्मा+0.3",
+       "glass",
+       0.25
+      ],
+      [
+       "@अलग:2+0.3",
+       "impact",
+       0.45
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_17",
+     "who": "Kahani",
+     "hi": "और सीट के नीचे सच में पाँच पिंजरे थे। छुटकी ने एक एक करके कपड़ा हटाया, और हर पिंजरे से किसी ने धीरे से कहा, राम राम।",
+     "act": "plain",
+     "pic": "Kapde hatte hain, garam roshni, paanch jodi aankhein",
+     "hold": 0.5,
+     "sfx": [
+      [
+       "@हटाया",
+       "whoosh",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_7_18",
+     "who": "Kahani",
+     "hi": "रात तक वन विभाग की गाड़ी आ गई। अफ़सर दीदी बोलीं, पहाड़ी मैना को पकड़ना जुर्म है, सात साल तक की जेल! और इस बार, चुप रहने की बारी उस आदमी की थी।",
+     "act": "plain",
+     "pic": "Hari gaadi, afsar didi; aadmi jeep ki jaali ke peeche, maina bahar",
+     "label": "7 Saal Tak Jail!",
+     "label_at": "@सात",
+     "sfx": [
+      [
+       0.1,
+       "siren",
+       0.2
+      ],
+      [
+       "@सात+0.45",
+       "gavel",
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Khet Mein Kaun Rota Hai",
+   "scenes": [
+    {
+     "visual": "kk_8_1",
+     "who": "Kahani",
+     "hi": "कटे हुए पर फिर से उग आते हैं। बस थोड़ा वक़्त, और फिर सीधे अपने पहाड़। जाते जाते मैना ने मुड़ कर दादी को देखा, और बोली।",
+     "act": "plain",
+     "pic": "Gaadi ki khidki se maina, peeche haath hilata gaon",
+     "sfx": [
+      [
+       "@पहाड़+0.3",
+       "flutter",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_8_2",
+     "who": "Kahani",
+     "hi": "दादी, मेरे लड्डू कहाँ हैं?",
+     "act": "small pleading voice",
+     "pic": "Maina Gopu ki awaaz mein; Gopu turant Dadi ko dekhta hai",
+     "hold": 0.5
+    },
+    {
+     "visual": "kk_8_3",
+     "who": "Dadi",
+     "hi": "लड्डू? लड्डू तो गोपू खा गया!",
+     "act": "warm, laughing",
+     "pic": "Dadi ke gaal par laddoo ka choora; sab haste hain",
+     "sfx": [
+      [
+       "@गोपू+0.4",
+       "pop",
+       0.25
+      ]
+     ]
+    },
+    {
+     "visual": "kk_8_4",
+     "who": "Kahani",
+     "hi": "अगले दिन दूध गाढ़ा था, लड्डू नरम थे, और मुखिया जी बिना बालों के घूम रहे थे। और नाई? नाई अब अपने राज़ एक गधे को सुनाता था।",
+     "act": "plain",
+     "pic": "Teen jhalkiyan; gadha nai ki baat par aankhein badi karta hai",
+     "sfx": [
+      [
+       "@लड्डू",
+       "pop",
+       0.25
+      ],
+      [
+       "@मुखिया",
+       "ding",
+       0.25
+      ],
+      [
+       "@गधे+0.4",
+       "boing",
+       0.3
+      ]
+     ]
+    },
+    {
+     "visual": "kk_8_5",
+     "who": "Kahani",
+     "hi": "पर एक बात किसी ने नहीं सोची। जाने से पहले मैना ने एक आवाज़ और निकाली थी। किसी बच्चे के रोने की।",
+     "act": "low and tense",
+     "pic": "Wapas gaadi ka scene, dheema; maina ki chonch khulti hai, Chutki akeli sunti hai",
+     "hold": 0.6,
+     "sfx": [
+      [
+       "@रोने+0.5",
+       "cry",
+       0.45
+      ]
+     ]
+    },
+    {
+     "visual": "kk_8_6",
+     "who": "Kahani",
+     "hi": "उसी रात दो बजे, वही रोना फिर सुनाई दिया। मैना तो जा चुकी थी। और आवाज़ आ रही थी, सरसों के खेत से।",
+     "act": "plain",
+     "pic": "Chaandni mein peela khet, beech mein kuch hilta hai, sarson ki lakeer ghar ki taraf badhti hai",
+     "label": "Khet Mein Kaun?",
+     "label_at": "@खेत",
+     "sfx": [
+      [
+       "@रोना+0.5",
+       "cry",
+       0.5
+      ],
+      [
+       "@सरसों",
+       "rasp",
+       0.15
+      ]
+     ]
+    },
+    {
+     "visual": "kk_8_7",
+     "who": "Dadi",
+     "hi": "लो, कुआँ चुप हुआ, तो खेत शुरू!",
+     "act": "plain",
+     "pic": "Dadi chaadar sir tak; is baar chaadar ke andar Gopu aur Chutki pehle se hain",
+     "sfx": [
+      [
+       "@खेत+0.05",
+       "whoosh",
+       0.28
+      ],
+      [
+       "@शुरू+0.2",
+       "pop",
+       0.28
+      ],
+      [
+       "@शुरू+0.45",
+       "pop",
+       0.28
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "visual": "kk_8_8",
+     "who": "Kahani",
+     "hi": "आप होते तो क्या करते? लालटेन ले कर खेत में जाते, या दादी की चादर में घुस जाते? कमेंट में लिखो, आगे की कहानी अगले एपिसोड में!",
+     "act": "plain",
+     "pic": "Khet ke beech do hare-peele bindu chamakte hain, chaand, subscribe ki jagah khaali aasmaan",
+     "label": "Khet Ya Chaadar?",
+     "label_at": "@लालटेन",
+     "sfx": [
+      [
+       "@लालटेन",
+       "pop",
+       0.28
+      ],
+      [
+       "@चादर",
+       "pop",
+       0.28
+      ],
+      [
+       "@कमेंट+0.3",
+       "ding",
+       0.25
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

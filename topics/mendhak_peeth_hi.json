@@ -1,0 +1,295 @@
+{
+ "slug": "mendhak_peeth_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-tts",
+    "max_gap": 0.3,
+    "style": "Read this Hindi script aloud like a playful, surprised Indian storyteller talking to a friend, full of energy:"
+   }
+  },
+  "tone": "funny",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.24,
+  "particles": "none"
+ },
+ "title": {
+  "hi": "मेंढक की पीठ में क्या है",
+  "en": "What is inside this toad's back"
+ },
+ "scenes": [
+  {
+   "hi": "इस मेंढक की पीठ में कुछ हिल रहा है!",
+   "en": "Something is moving inside this toad's back!",
+   "title": "Peeth Mein Kya Hai?",
+   "visual": "mp_hook",
+   "sfx": [
+    [
+     0,
+     "wobble",
+     0.28
+    ],
+    [
+     "@हिल",
+     "sting",
+     0.22
+    ],
+    [
+     "@हिल+0.15",
+     "pop",
+     0.3
+    ]
+   ],
+   "intensity": 0.85
+  },
+  {
+   "hi": "ये दाने नहीं, इसके बच्चे हैं! सौ तक बच्चे, माँ की खाल के अंदर!",
+   "en": "These are not bumps, they are her babies! Up to a hundred babies, inside mom's skin!",
+   "title": "Ye Daane Nahi!",
+   "visual": "mp_pop",
+   "sfx": [
+    [
+     "@बच्चे",
+     "pop",
+     0.45
+    ],
+    [
+     "@बच्चे+0.2",
+     "boing",
+     0.35
+    ],
+    [
+     "@सौ",
+     "ding",
+     0.22
+    ],
+    [
+     "@खाल",
+     "whoosh",
+     0.3
+    ],
+    [
+     "@अंदर",
+     "pop",
+     0.35
+    ]
+   ],
+   "intensity": 0.9
+  },
+  {
+   "hi": "पर ये अंदर पहुँचे कैसे? पापा ने अंडे माँ की पीठ पर चिपका दिए।",
+   "en": "But how did they get in? Dad stuck the eggs on mom's back.",
+   "title": "Andar Kaise Gaye?",
+   "visual": "mp_papa",
+   "sfx": [
+    [
+     "@कैसे",
+     "rewind",
+     0.2
+    ],
+    [
+     "@पापा",
+     "pop",
+     0.35
+    ],
+    [
+     "@चिपका",
+     "tap",
+     0.45
+    ],
+    [
+     "@चिपका+0.2",
+     "tap",
+     0.4
+    ],
+    [
+     "@चिपका+0.4",
+     "tap",
+     0.35
+    ]
+   ],
+   "intensity": 0.6
+  },
+  {
+   "hi": "फिर ऊपर खाल चढ़ गई, और हर बच्चे को मिला अपना अलग कमरा!",
+   "en": "Then skin grew over them, and every baby got its own room!",
+   "title": "Sabka Apna Kamra!",
+   "visual": "mp_rooms",
+   "sfx": [
+    [
+     "@खाल",
+     "wobble",
+     0.25
+    ],
+    [
+     "@हर",
+     "whoosh",
+     0.3
+    ],
+    [
+     "@बच्चे",
+     "pop",
+     0.4
+    ],
+    [
+     "@मिला",
+     "pop",
+     0.3
+    ],
+    [
+     "@अलग",
+     "snore",
+     0.22
+    ]
+   ],
+   "intensity": 0.65
+  },
+  {
+   "hi": "तीन चार महीने तक, माँ पूरा हॉस्टल पीठ पर लेकर तैरती है।",
+   "en": "For three to four months mom swims with the whole hostel on her back.",
+   "title": "Peeth Par Hostel!",
+   "visual": "mp_swim",
+   "sfx": [
+    [
+     "@महीने",
+     "wobble",
+     0.2
+    ],
+    [
+     "@हॉस्टल",
+     "boing",
+     0.3
+    ],
+    [
+     "@तैरती",
+     "whoosh",
+     0.25
+    ]
+   ],
+   "intensity": 0.6
+  },
+  {
+   "hi": "और फिर एक दिन, सारे बच्चे पीठ से बाहर कूद पड़ते हैं!",
+   "en": "And then one day, all the babies jump out of her back!",
+   "title": "Sab Bahar!",
+   "visual": "mp_out",
+   "sfx": [
+    [
+     "@सारे",
+     "whoosh",
+     0.35
+    ],
+    [
+     "@सारे+0.15",
+     "pop",
+     0.45
+    ],
+    [
+     "@बाहर",
+     "boing",
+     0.4
+    ],
+    [
+     "@कूद",
+     "pop",
+     0.4
+    ]
+   ],
+   "intensity": 0.95
+  },
+  {
+   "hi": "ये है सूरीनाम टोड। यकीन नहीं हुआ? तो दोबारा देखो,",
+   "en": "This is the Surinam toad. Not convinced? Then look again,",
+   "title": "Yakeen Nahi Hua?",
+   "visual": "mp_again",
+   "sfx": [
+    [
+     "@टोड",
+     "chime",
+     0.22
+    ],
+    [
+     "@यकीन",
+     "click",
+     0.3
+    ],
+    [
+     "@दोबारा",
+     "pop",
+     0.35
+    ]
+   ],
+   "intensity": 0.8,
+   "pause": 0.12
+  }
+ ],
+ "thumb": {
+  "title": "Peeth Mein Kya Hai?",
+  "sub": "",
+  "visual": "mp_hook",
+  "mood": "day",
+  "scene": 0,
+  "f": 20,
+  "top": "Is Mendhak Ki Peeth Mein",
+  "big": "KYA HAI?",
+  "ring": [
+   540,
+   1175,
+   175
+  ],
+  "arrow": [
+   790,
+   1010,
+   50
+  ]
+ },
+ "sources": [
+  "https://www.nationalgeographic.com/animals/amphibians/facts/surinam-toad",
+  "https://en.wikipedia.org/wiki/Common_Surinam_toad",
+  "https://www.pbs.org/wgbh/nova/nature/surinam-toads.html"
+ ],
+ "upload": {
+  "titles": [
+   "Is Mendhak Ki Peeth Mein Kya Hai? 😱",
+   "Is Mendhak Ki Peeth Mein Kuch Hil Raha Hai 😱",
+   "Mendhak Ki Peeth Se Ye Kya Nikla? 😱"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#mendhak",
+   "#frog"
+  ],
+  "hashtags": [
+   "#jaanwarkeraaz",
+   "#facts",
+   "#animalfacts"
+  ],
+  "description": "Is mendhak ki peeth mein kuch hil raha hai! 😱 Papa ande maa ki peeth par chipka deta hai, aur uske baad jo hota hai wo yakeen karna mushkil hai.\n\nAap hote to itne bachche peeth par uthaate? HAAN ya NA 👇\n\n#shorts #mendhak #frog #jaanwarkeraaz",
+  "tags": [
+   "mendhak",
+   "mendhak ki peeth",
+   "mendhak ke bachche",
+   "mendhak ki kahani",
+   "mendhak cartoon",
+   "mendhak bachche kaise deta hai",
+   "surinam toad",
+   "surinam toad hindi",
+   "frog",
+   "frog facts in hindi",
+   "ajeeb jaanwar",
+   "jaanwar ke raaz",
+   "animal facts hindi",
+   "hindi cartoon"
+  ],
+  "location": "Suriname",
+  "playlist": "Jaanwaron Ki Maa",
+  "pinned_comment": "Aap hote to itne saare bachche peeth par uthaate? HAAN 💪 ya NA 🏃? 👇"
+ }
+}

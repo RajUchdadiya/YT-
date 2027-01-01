@@ -1,0 +1,277 @@
+{
+ "slug": "chhachhundar_hi",
+ "format": "anim",
+ "lang": "hi",
+ "channel": "hi",
+ "style": {
+  "voice": {
+   "hi": {
+    "engine": "gemini",
+    "voice": "Algenib",
+    "model": "gemini-3.8-flash-lite-tts",
+    "max_gap": 0.3,
+    "speakers": {
+     "Kahani": "Algenib",
+     "Dadi": "Gacrux"
+    },
+    "speaker_styles": {
+     "Dadi": "funny, bossy old Indian grandmother, lively pace"
+    }
+   }
+  },
+  "tone": "funny",
+  "look": "bright",
+  "loop_test": true,
+  "music": "sneaky",
+  "music_vol": 0.24,
+  "particles": "none"
+ },
+ "title": {
+  "hi": "इसे चूहा समझकर मत मारो",
+  "en": "Do not hit it, it is not a mouse"
+ },
+ "scenes": [
+  {
+   "who": "Kahani",
+   "act": "urgent, stopping a friend",
+   "hi": "इसे चूहा समझकर मत मारो, पहले इसके पीछे देखो!",
+   "en": "Do not hit it thinking it is a mouse, look behind it first!",
+   "title": "Peeche To Dekho!",
+   "visual": "cc_hook",
+   "sfx": [
+    [
+     0,
+     "impact",
+     0.25
+    ],
+    [
+     "@मत-0.25",
+     "whoosh",
+     0.14
+    ]
+   ],
+   "intensity": 0.9
+  },
+  {
+   "who": "Dadi",
+   "act": "plain",
+   "hi": "हे भगवान! एक चूहा नहीं, चूहों की पूरी रेलगाड़ी है!",
+   "en": "Oh God! Not one mouse, a whole train of mice!",
+   "title": "Poori Railgaadi?!",
+   "visual": "cc_dadi",
+   "sfx": [
+    [
+     "@एक",
+     "tap",
+     0.25
+    ],
+    [
+     "@रेलगाड़ी+0.45",
+     "phoo",
+     0.4
+    ]
+   ],
+   "intensity": 0.8
+  },
+  {
+   "who": "Kahani",
+   "act": "plain",
+   "hi": "पर ये चूहा है ही नहीं, छछूंदर है! और हर बच्चा आगे वाले के बाल दाँत से पकड़ता है, ताकि अँधेरे में कोई खो न जाए!",
+   "en": "But it is no mouse, it is a shrew! And every baby holds the fur of the one in front with its teeth, so that nobody gets lost in the dark!",
+   "title": "Chuha Hai Hi Nahi!",
+   "visual": "cc_train",
+   "sfx": [
+    [
+     "@छछूंदर+0.5",
+     "pop",
+     0.3
+    ],
+    [
+     "@दाँत+0.3",
+     "crunch",
+     0.18
+    ],
+    [
+     "@अँधेरे+0.5",
+     "phoo",
+     0.15
+    ]
+   ],
+   "intensity": 0.7
+  },
+  {
+   "who": "Kahani",
+   "act": "excited, trying not to laugh",
+   "hi": "तभी बिल्ली झपटी! पर छछूंदर इतनी ज़ोर से चीखी, और ऐसी बदबू छोड़ी, कि बिल्ली नाक पकड़कर भागी!",
+   "en": "Just then the cat pounced! But the shrew screamed so loudly and let out such a stink that the cat ran off holding its nose!",
+   "title": "Billi Aa Gayi!",
+   "visual": "cc_billi",
+   "sfx": [
+    [
+     "@झपटी",
+     "meow",
+     0.35
+    ],
+    [
+     "@चीखी+0.35",
+     "shriek",
+     0.2
+    ],
+    [
+     "@बदबू+0.3",
+     "phoo",
+     0.4
+    ],
+    [
+     "@भागी+0.2",
+     "flyaway",
+     0.2
+    ]
+   ],
+   "intensity": 0.95
+  },
+  {
+   "who": "Kahani",
+   "act": "plain",
+   "hi": "और पता है, रसोई में ये किसके पीछे भागती है? मोटे मोटे कॉकरोच के!",
+   "en": "And do you know what it chases in the kitchen? Big fat cockroaches!",
+   "title": "Rasoi Mein Kaun?",
+   "visual": "cc_rasoi",
+   "sfx": [
+    [
+     "@रसोई",
+     "tap",
+     0.15
+    ],
+    [
+     "@मोटे-0.3",
+     "sting",
+     0.12
+    ],
+    [
+     "@कॉकरोच+0.5",
+     "crunch",
+     0.45
+    ]
+   ],
+   "intensity": 0.75
+  },
+  {
+   "who": "Kahani",
+   "act": "plain",
+   "hi": "चलते चलते ये सिक्कों जैसी खनखन करती है! इसीलिए चीन में इसका नाम है पैसे वाली छछूंदर!",
+   "en": "As it walks it jingles like coins! That is why in China its name is the money shrew!",
+   "title": "Ye Khan Khan Kaisi?",
+   "visual": "cc_paisa",
+   "sfx": [
+    [
+     "@सिक्कों",
+     "ding",
+     0.25
+    ],
+    [
+     "@खनखन",
+     "ding",
+     0.2
+    ],
+    [
+     "@चीन",
+     "whoosh",
+     0.25
+    ],
+    [
+     "@पैसे+0.4",
+     "chime",
+     0.25
+    ]
+   ],
+   "intensity": 0.7
+  },
+  {
+   "who": "Dadi",
+   "act": "plain",
+   "hi": "पैसे वाली? अरे तो आने दो ना अंदर! और सब सुन लो, ख़बरदार!",
+   "en": "Money? Then let it come in! And listen everyone, beware!",
+   "title": "Ab To Aane Do!",
+   "visual": "cc_loop",
+   "sfx": [
+    [
+     "@आने",
+     "wobble",
+     0.25
+    ],
+    [
+     "@ख़बरदार",
+     "sting",
+     0.2
+    ]
+   ],
+   "intensity": 0.85,
+   "pause": 0.12
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Asian_house_shrew (not a rodent, eats cockroaches, musk, shriek said to repel cats, \"money shrew\" in China, caravan)",
+  "https://animaldiversity.org/accounts/Suncus_murinus (diet, musk gland, caravanning young)",
+  "https://www.animalia.bio/asian-house-shrew (predators rarely eat it because of the smell)"
+ ],
+ "thumb": {
+  "title": "Peeche Kya Hai?",
+  "sub": "",
+  "visual": "cc_hook",
+  "mood": "day",
+  "scene": 0,
+  "f": 10,
+  "top": "Ye Chuha Nahi Hai!",
+  "big": "Peeche Dekho!",
+  "ring": [
+   300,
+   1475,
+   228
+  ],
+  "arrow": [
+   300,
+   1232,
+   0
+  ]
+ },
+ "upload": {
+  "titles": [
+   "Chhachhundar Ghar Mein Aane Se Kya Hota Hai? 😱",
+   "Ise Chuha Samajhkar Mat Maaro! Peeche Dekho 😱",
+   "Dadi Ke Ghar Mein Ye Kiski Railgaadi Aayi? 😱"
+  ],
+  "title_hashtags": [
+   "#shorts",
+   "#dadi",
+   "#cartoon"
+  ],
+  "hashtags": [
+   "#jaanwarkeraaz",
+   "#chhachhundar",
+   "#facts"
+  ],
+  "description": "Ghar mein ye dikhe to jhaadu mat uthana, pehle iske peeche dekhna! 😱 Dadi ko laga chuhon ki poori railgaadi aa gayi, par ye chuha tha hi nahi. Billi bhi jhapti, aur phir naak pakadkar bhaagi.\n\nAapke ghar mein ye dikhe to: JHAADU ya RAASTA? 👇\n\n#shorts #chhachhundar #dadi #jaanwarkeraaz",
+  "tags": [
+   "chhachhundar",
+   "chhachhundar ghar me aane se kya hota hai",
+   "chhachhundar ki awaaz",
+   "chhachhundar ke katne se kya hota hai",
+   "chhachhundar aur chuha",
+   "chuha",
+   "chuhe ki kahani",
+   "billi aur chuha",
+   "dadi ki kahani",
+   "gaon ki kahani",
+   "cockroach",
+   "asian house shrew",
+   "money shrew",
+   "jaanwar ke raaz",
+   "hindi cartoon"
+  ],
+  "location": "India",
+  "playlist": "Dadi Aur Raaz Ki Kahaniyan",
+  "pinned_comment": "Ghar mein chhachhundar dikhe to: JHAADU 🧹 ya RAASTA 🚪? 👇"
+ },
+ "_note": "2027-01-01, for Sun 3 Jan 2 PM: searched home question, makdi opening without the word Ruko; caravan of babies instead of babies on the back."
+}

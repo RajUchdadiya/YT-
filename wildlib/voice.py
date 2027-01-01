@@ -48,27 +48,35 @@ def _trim(pcm, thr=300):
 
 
 def _cap_gaps(pcm, words, max_gap, thr=300, win=0.02):
-    """Shorten silences inside a line (e.g. the long stop after '।' / '?') so speech flows naturally.
+    """Ease long silences inside the speech without making them all alike.
+    Until 2026-12-31 every pause over max_gap was cut to exactly max_gap: all pauses came out the same length and the
+    owner heard at once that the voice was not a real person. Now a longer pause stays longer (max_gap 0.4: 0.5 s -> 0.44,
+    1.0 -> 0.62, 1.7 -> 0.86), the cut is made in the quietest spot so breaths survive, and the join is blended.
     Word timings after each cut are shifted to stay in sync."""
-    hop = int(win * SR)
+    hop, n0 = int(win * SR), int(0.012 * SR)
     n = len(pcm) // hop
     loud = np.array([np.abs(pcm[i * hop:(i + 1) * hop]).max() > thr for i in range(n)])
-    keep, cuts, i = [], [], 0          # cuts: (time_s, seconds_removed)
+    energy = np.concatenate([[0.0], np.cumsum(pcm.astype(float) ** 2)])
+    keep, cuts, pos, i = [], [], 0, 0          # cuts: (time_s, seconds_removed)
     while i < n:
         j = i
         while j < n and not loud[j]:
             j += 1
         run = (j - i) * win
-        if j > i and run > max_gap and i > 0 and j < n:
-            drop = run - max_gap
-            a = i * hop + int((max_gap / 2) * SR)
-            keep.append(pcm[i * hop:a]); keep.append(pcm[a + int(drop * SR):j * hop])
-            cuts.append((i * win + max_gap / 2, drop))   # silence removed from here, `drop` seconds long
-            i = j
-        else:
-            k = max(j, i + 1)
-            keep.append(pcm[i * hop:k * hop]); i = k
-    keep.append(pcm[n * hop:])
+        if run > max_gap and i > 0 and j < n:
+            d = int((run - max_gap) * 0.65 * SR)
+            lo, hi = i * hop + n0 * 3, j * hop - n0 * 3 - d
+            if d > n0 * 2 and hi > lo:
+                at = np.arange(lo, hi, 48)
+                a = int(at[np.argmin(energy[at + d] - energy[at])])
+                left = pcm[pos:a].astype(float)
+                f = np.linspace(0, 1, n0)
+                left[-n0:] = left[-n0:] * (1 - f) + pcm[a + d - n0:a + d] * f
+                keep.append(left.astype(np.int16))
+                cuts.append((a / SR, d / SR))
+                pos = a + d
+        i = max(j, i + 1)
+    keep.append(pcm[pos:])
     def shift(t):   # a time inside a removed stretch lands at its cut point (before 2026-12-23 it jumped back past it)
         return t - sum(min(d, t - at) for at, d in cuts if t > at)
     return np.concatenate(keep), [[w, shift(a), shift(b)] for w, a, b in words]
@@ -124,40 +132,89 @@ def _narrate_whole(topic, lang, work, cfg):
     return wav, segs, total
 
 
-GEMINI_STYLE = ("Read the following Hindi script aloud as a warm, natural Indian male storyteller talking frankly to a friend, "
-                "like a popular YouTube Shorts narrator: conversational, confident, a little suspense at the start, "
-                "smooth continuous flow with only short natural pauses. Speak only the script.")
-# English channel. Gemini may still read this aloud; _narrate_gemini cuts anything before the script.
-GEMINI_STYLE_EN = ("Say this like a warm, natural American storyteller talking frankly to a friend, the way a popular "
-                   "YouTube Shorts narrator would: conversational, confident, a little suspense at the start, smooth "
-                   "continuous flow with only short natural pauses:")
+# Who is speaking, in a few words. It goes in front of every scene's own "act". Short on purpose: long style texts
+# make the voice drift (Gemini docs), and instructions never go into the spoken text.
+# "smooth connected speech, hardly pausing" is what makes it sound like a person: measured 2026-12-31 on one story,
+# "narrator" or "casual, relaxed" styles were silent 38-41% of the time, this one 22% (good Shorts: 16-24%).
+GEMINI_STYLE = "lively Indian friend telling a funny scary true story, full of energy, smooth connected speech, hardly pausing"
+GEMINI_STYLE_EN = "lively American friend telling a true story, warm and clear, smooth connected speech"
+# Optional mood of the whole video: topic["style"]["tone"].
+TONES = {"dramatic": "gripping and suspenseful", "wonder": "amazed and curious", "funny": "playful and witty"}
+
+# Sounds a voice can make in the middle of a line, written in the script as <gasp>. Never drawn on screen.
+TAGS = {"gasp", "laugh", "chuckle", "giggle", "sigh", "scream", "shriek", "sob", "yawn", "sneeze", "phew", "groan",
+        "throat-clearing", "tsk", "short pause"}
+_TAG = re.compile(r"<([^<>]*)>\s*")
 
 
-# Per-topic delivery: topic["style"]["tone"]. Unset = the default styles above (old takes stay cached).
-# "dramatic" was tested on a mythology story (2026-12-09) and sounded more gripping for suspense stories.
-TONES = {
-    "dramatic": {
-        "hi": ("Read the following Hindi script aloud as a dramatic, gripping Indian male storyteller, like a popular "
-               "YouTube Shorts narrator: confident, full of suspense and wonder, conversational, smooth continuous flow "
-               "with only short natural pauses. Speak only the script."),
-        "en": ("Say this like a dramatic, gripping American storyteller, the way a popular YouTube Shorts narrator would: "
-               "confident, full of suspense and wonder, conversational, smooth continuous flow with only short natural pauses:"),
-    },
-    "wonder": {
-        "hi": ("Read the following Hindi script aloud as a warm Indian male storyteller who is amazed by what he is telling, "
-               "like a popular YouTube Shorts narrator: excited, curious, conversational, smooth continuous flow with only "
-               "short natural pauses. Speak only the script."),
-        "en": ("Say this like a warm American storyteller who is amazed by what he is telling, the way a popular YouTube "
-               "Shorts narrator would: excited, curious, conversational, smooth continuous flow with only short natural pauses:"),
-    },
-    "funny": {
-        "hi": ("Read the following Hindi script aloud as a playful, witty Indian male storyteller talking to a friend, like a "
-               "popular YouTube Shorts narrator: light, amused, a little cheeky, smooth continuous flow with only short "
-               "natural pauses. Speak only the script."),
-        "en": ("Say this like a playful, witty American storyteller talking to a friend, the way a popular YouTube Shorts "
-               "narrator would: light, amused, a little cheeky, smooth continuous flow with only short natural pauses:"),
-    },
-}
+def prepare(topic):
+    """Split the script into what is acted (say_hi, with <gasp> tags) and the plain words (hi) that everything else uses."""
+    for s in topic.get("scenes", []) + [c for sec in topic.get("sections", []) for c in sec.get("scenes", [])]:
+        for lang in ("hi", "en"):
+            if isinstance(s.get(lang), str) and "<" in s[lang]:
+                bad = [t for t in _TAG.findall(s[lang]) if t not in TAGS]
+                if bad:
+                    raise ValueError(f"unknown voice sound {bad}, use one of {sorted(TAGS)}")
+                s[f"say_{lang}"] = s[lang]
+                s[lang] = _TAG.sub("", s[lang]).strip()
+    return topic
+
+
+def _turns(scenes, lang, cfg, tone):
+    """One turn per scene (neighbours with the same speaker and act are joined), each with its own direction."""
+    base = cfg.get("style") or (GEMINI_STYLE if lang == "hi" else GEMINI_STYLE_EN)
+    who_style = cfg.get("speaker_styles", {})       # {"Dadi": "funny, bossy old Indian grandmother"}
+    out = []
+    for s in scenes:
+        style = ", ".join(x for x in (who_style.get(s.get("who"), base), TONES[tone] if tone and not s.get("act") else None, None if s.get("act") == "plain" else s.get("act")) if x)
+        text = s.get(f"say_{lang}", s[lang])
+        if lang == "hi":                            # the voice stops ~0.7 s at every comma, a person does not
+            text = text.replace(",", "")
+        t = {"text": text, "style": style}
+        if cfg.get("speakers"):
+            t["speaker"] = s["who"]
+        if out and (out[-1]["style"], out[-1].get("speaker")) == (style, t.get("speaker")):
+            out[-1]["text"] += " " + t["text"]
+        else:
+            out.append(t)
+    return out
+
+
+def _flow(pcm):
+    """(share of silence, seconds of talk between pauses): a halting voice sounds like a machine. Good takes: 16-24%, 1.4+ s."""
+    e = np.sqrt((pcm[:len(pcm) // 480 * 480].astype(float).reshape(-1, 480) ** 2).mean(1)) > 260
+    on = np.where(e)[0]
+    if not len(on):
+        return 1.0, 0.0
+    runs, k = [], 0
+    for v in e[on[0]:on[-1] + 1]:
+        if v:
+            runs += [k] if k >= 12 else []
+            k = 0
+        else:
+            k += 1
+    n = on[-1] + 1 - on[0]
+    return sum(runs) / n, (n - sum(runs)) * 0.02 / (len(runs) + 1)
+
+
+def _even_out(pcm, segs, limit=4.0):
+    """Lift lines spoken much quieter than the rest (hushed acting measured 8 dB down: lost on a phone speaker)
+    and calm lines that jump out. The acting stays, only its volume comes within `limit` dB of the middle."""
+    def level(g):
+        x = pcm[int(g["start"] * SR):int((g["start"] + g["dur"]) * SR)].astype(float) / 32768
+        e = np.sqrt((x[:len(x) // 480 * 480].reshape(-1, 480) ** 2).mean(1)) if len(x) >= 480 else np.zeros(1)
+        e = e[e > 0.01]
+        return 20 * np.log10(np.sqrt((e ** 2).mean())) if len(e) else None
+    lv = [level(g) for g in segs]
+    mid = np.median([v for v in lv if v is not None] or [0])
+    gain = np.array([0.0 if v is None else float(np.clip(mid - v, -99, 99) - np.clip(mid - v, -limit, limit)) for v in lv])
+    if np.abs(gain).max() < 0.5:
+        return pcm
+    t = np.concatenate([[g["start"], g["start"] + max(0.06, g["dur"] - 0.06)] for g in segs])
+    curve = np.interp(np.arange(len(pcm)) / SR, t, np.repeat(np.clip(gain, -10, 10), 2))
+    y = pcm.astype(float) * 10 ** (curve / 20)
+    print("  volume evened out: " + ", ".join(f"scene {i + 1} {g:+.0f} dB" for i, g in enumerate(gain) if abs(g) >= 0.5))
+    return np.clip(y, -32000, 32000).astype(np.int16)
 
 
 def _late_start(raw, words, heard):
@@ -195,13 +252,12 @@ def _narrate_gemini(topic, lang, work, cfg):
     tone = topic.get("style", {}).get("tone")
     if tone and tone not in TONES:
         raise ValueError(f"unknown tone {tone!r}, use one of {sorted(TONES)}")
-    default = TONES[tone][lang if lang == "hi" else "en"] if tone else (GEMINI_STYLE if lang == "hi" else GEMINI_STYLE_EN)
-    style = cfg.get("style", default)
+    acted = any(sc.get("act") for sc in topic["scenes"])
+    style = cfg.get("style", TONES[tone] if tone else (GEMINI_STYLE if lang == "hi" else GEMINI_STYLE_EN))
     model = cfg.get("model", gemini_tts.DEFAULT_MODEL)
     tempo = cfg.get("tempo", 1.0)                  # >1 = faster speech, same pitch (time-stretch)
     tk = f"|t{tempo}" if tempo != 1.0 else ""
     speakers = cfg.get("speakers")                  # character dialogue: {"Dadi": "Gacrux", "Ullu": "Algenib"}, scene "who"
-    prompt_text = text
     if speakers:
         lines = []
         for s in topic["scenes"]:
@@ -214,6 +270,9 @@ def _narrate_gemini(topic, lang, work, cfg):
                 lines.append((who, [s[lang]]))
         prompt_text = "\n".join(f"{w}: {' '.join(t)}" for w, t in lines)
         tk += "|sp" + json.dumps(speakers, sort_keys=True) + prompt_text
+    turns = _turns(topic["scenes"], lang, cfg, tone)
+    if acted:                                       # takes made before 2026-12-31 (no "act") keep their old cache name
+        tk += "|act" + json.dumps(turns, ensure_ascii=False, sort_keys=True)
     key = hashlib.md5(f"gemini|{model}|{cfg['voice']}|{style}|{text}{tk}".encode()).hexdigest()[:10]
     raw = os.path.join(work, f"vo_{lang}_gemini_{key}.wav")
     wj = raw + ".json"
@@ -224,7 +283,10 @@ def _narrate_gemini(topic, lang, work, cfg):
                 n_samples = w.getnframes() / (w.getframerate() / gemini_tts.SR)
             pcm_len = int(n_samples * 2 * tempo)      # file is already tempo-adjusted
         else:
-            pcm = gemini_tts.synth(prompt_text, voice=cfg["voice"], style=style, model=model, speakers=speakers)
+            missing = [i + 1 for i, sc in enumerate(topic["scenes"]) if not sc.get("act")]
+            if missing:                                # owner 2026-12-31: the listener must get lost in the voice
+                raise RuntimeError(f"no voice made: scenes {missing} have no \"act\" (how this line is spoken, 2-8 English words)")
+            pcm = gemini_tts.synth(turns, voice=cfg["voice"], model=model, speakers=speakers)
             with wave.open(raw, "wb") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(gemini_tts.SR)
                 w.writeframes(pcm)
@@ -311,6 +373,11 @@ def _narrate_gemini(topic, lang, work, cfg):
         starts.append(max(s, starts[-1] + 0.3))
     segs = [dict(start=starts[i], dur=(starts[i + 1] if i + 1 < len(groups) else total) - starts[i], words=g)
             for i, g in enumerate(groups)]
+    if acted:
+        quiet, talk = _flow(pcm)
+        print(f"  flow: silent {quiet:.0%}, talks {talk:.1f}s between pauses"
+              + ("  LOOK AT THIS: halting, sounds like a machine; fewer full stops, simpler acts" if quiet > 0.28 else ""))
+        pcm = _even_out(pcm, segs)
     wav = os.path.join(work, f"voice_{lang}.wav")
     with wave.open(wav, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

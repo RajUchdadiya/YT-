@@ -149,6 +149,16 @@ def quality(script_words, heard):
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() if a and b else 0.0
 
 
+def _skipped(script_words, heard):
+    """How many script words come before the place where `heard` begins (0 = it begins with the script)."""
+    own = [i for i, w in enumerate(script_words) for _ in _norm(w)]
+    a, b = "".join(_norm(w).lower() for w in script_words), "".join(_norm(w[0]).lower() for w in heard[:12])
+    if not b or len(own) != len(a):
+        return 0
+    i = max(range(0, max(1, len(a) - len(b))), key=lambda i: difflib.SequenceMatcher(None, a[i:i + len(b)], b, autojunk=False).ratio())
+    return own[i]
+
+
 def hear(wav, script_words, lang="hi", good=0.65, tries=6):
     """transcribe(), but checked against the script. When Gemini reads its English instructions before a Hindi script,
     whisper garbles the first ~25 s of the take and every timing is wrong (zombie_cockroach_hi, 2026-12-21: both takes).
@@ -180,6 +190,19 @@ def hear(wav, script_words, lang="hi", good=0.65, tries=6):
             best, q = h, k
         if q >= 0.8:
             break
+    # The best hearing may begin in the MIDDLE of the script: then the part before it is our own first line, only badly
+    # heard, not instructions (chhachhundar_hi 2027-01-01: the whole hook was cut off). Keep it and hear it by itself.
+    if best and best[0][1] > 1.0:
+        skipped = _skipped(script_words, best)
+        if skipped >= 4:
+            cut = best[0][1] - 0.05
+            part = wav + ".part.wav"
+            subprocess.run([FFMPEG, "-y", "-v", "error", "-i", wav, "-t", f"{cut:.2f}", part], check=True)
+            head = [(w, a, min(b, cut)) for w, a, b in transcribe(part, lang)]
+            os.remove(part)
+            if head and quality(script_words[:skipped], head) >= 0.35:
+                print(f"  the first {skipped} script words are in the part before {cut:.1f}s: nothing is cut")
+                return head + best
     # everything before the best cut is instructions, so make script_start cut there even if the words begin at once
     return [("\u2014", 0.0, 0.1)] * 2 + best if best and best[0][1] > 1.0 else best
 
